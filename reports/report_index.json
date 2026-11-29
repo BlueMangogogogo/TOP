@@ -1,7 +1,7 @@
 {
-  "last_updated": "2026-11-30T00:17:21",
-  "total": 420,
-  "daily_count": 335,
+  "last_updated": "2026-11-30T01:05:57",
+  "total": 421,
+  "daily_count": 336,
   "industry_count": 85,
   "reports": [
     {
@@ -13,6 +13,17 @@
       "type": "daily",
       "quality": "degraded",
       "size_kb": 286.6,
+      "date": "2026-11-29"
+    },
+    {
+      "relative_path": "reports/2026-11-29/周度盘前.html",
+      "id": "2026-11-29-周度盘前",
+      "display_date": "11月29日",
+      "title": "周度盘前",
+      "category": "日常复盘",
+      "type": "daily",
+      "quality": "degraded",
+      "size_kb": 24.6,
       "date": "2026-11-29"
     },
     {
