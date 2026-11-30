@@ -685,6 +685,11 @@ window.RADAR_REFERENCE={"as_of": "2026-11-27", "source": "OneChart公开资金�
       cell('<span class="days-badge" onclick="openDays(\''+r.code+'\',\''+panel+'\')">'+((panel==='atk'?r.aDays:r.oDays)??'—')+'</span>')+'</tr>';
   };
   openDrawer = function(code){
+    const actions=[...document.querySelectorAll('.drawer .hdr-btns button')].slice(0,2);
+    for(const action of actions){
+      action.disabled=category!=='概念板块';
+      action.title=action.disabled?'该分类尚未接入成分明细':'';
+    }
     if(category==='概念板块')return nativeDrawer(code);
     const r=ALL.find(v=>v.code===code);if(!r)return;
     drCode=null;
@@ -728,6 +733,9 @@ window.RADAR_REFERENCE={"as_of": "2026-11-27", "source": "OneChart公开资金�
   $('datePicker').setAttribute('aria-label','选择数据日期');
   const sectionNodes=[...document.querySelectorAll('body>section')];
   if(sectionNodes[0])sectionNodes[0].id='research-data';
+  const sourceLinks=document.querySelectorAll('.top-bar .btn-report');
+  sourceLinks[0]?.setAttribute('aria-current','page');
+  if(IS_EM && sourceLinks[0])sourceLinks[0].href='radar-em.html';
   for(const a of document.querySelectorAll('.btn-report'))a.textContent=a.textContent.replace(/[🌐📈📊📄]/gu,'').trim();
   document.querySelector('.future')?.remove();
   document.querySelector('.attack .panel-title').innerHTML='资金进攻榜 <span id="atkLabel">TOP 10%</span>';
