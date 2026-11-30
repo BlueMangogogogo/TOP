@@ -173,6 +173,18 @@ body>section a{color:var(--cyan)}details{margin:14px 0}summary{cursor:pointer;co
 @media(max-width:760px){.top-bar{padding:12px;align-items:flex-start;gap:10px;flex-direction:column}.top-bar .right{gap:0}.top-bar a.btn-report{padding:7px 9px}.radar-heading{padding:18px 12px 8px;gap:8px}.radar-heading input{width:100%;max-width:none;margin:4px 0}.search-bar{padding:10px 12px;gap:10px}.tax-buttons{width:100%}.mode-btns{padding-left:0;border:0;flex-wrap:wrap}.date-label{margin-left:0}.panels{padding:0 12px}.panel-header{padding-left:8px}.panel-body table{min-width:850px}.panel-body td{padding:11px 10px}body>section{padding:16px 12px!important}body>section table{min-width:650px}}
 
 .panel-body tbody tr,.panel-body tbody tr:nth-child(even),.panel-body tbody tr:nth-child(odd){background:transparent}
+
+/* 统一研究导航，与活跃度工作台保持同一信息层级。 */
+.top-bar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;min-height:64px;padding:0 max(24px,calc((100vw - 1696px)/2));height:64px}
+.research-nav{display:flex;align-items:center;justify-content:center;gap:4px;min-width:0}
+.research-nav a{padding:8px 12px;font-size:13px;color:var(--t2);border-radius:5px;white-space:nowrap}
+.research-nav a.active{background:var(--bg3);color:var(--text);font-weight:600}.research-nav a:hover{background:var(--ho);color:var(--text)}
+.source-switches{display:flex;gap:4px;margin-left:auto}.source-switch{font-size:12px;color:var(--t2);padding:5px 10px;border-radius:4px}.source-switch.active{background:var(--bg3);color:var(--text)}
+.macro-link{font-size:19px;color:var(--t2);padding:6px 8px}.radar-heading,.search-bar,.panels{max-width:1760px;margin-left:auto;margin-right:auto;padding-left:32px;padding-right:32px}body>section{max-width:1760px;margin-left:auto;margin-right:auto}
+.top-bar .right{justify-content:flex-end}.top-bar .theme-btn{font-size:16px;padding:6px 8px!important}
+@media(max-width:900px){.top-bar{height:auto;min-height:64px;grid-template-columns:1fr auto;padding:10px 14px;gap:8px}.research-nav{grid-row:2;grid-column:1/-1;justify-content:flex-start;overflow:auto}.research-nav a{padding:7px 10px;font-size:12px}.radar-heading,.search-bar,.panels{padding-left:14px;padding-right:14px}.source-switches{margin-left:0}}
+
+.quality-details{max-width:1696px;margin:10px auto 0;padding:0 10px;color:var(--t2);font-size:12px}.quality-details summary{padding:7px 0;color:#b58b3c}.quality-details p{margin:4px 0 10px;font-size:12px;line-height:1.9;max-width:1300px}.quality-details[hidden]{display:none!important}
 </style>
 </head>
 <body data-theme="light">
@@ -703,7 +715,7 @@ window.RADAR_REFERENCE={"as_of": "2026-11-27", "source": "OneChart公开资金�
   };
   toggleTheme = function(){
     nativeTheme();
-    try{localStorage.setItem('radar-theme',th);}catch{}
+    try{localStorage.setItem('radar-theme',th);localStorage.setItem('wb-research-theme',th);}catch{}
     document.querySelector('.theme-btn').setAttribute('aria-label',th==='light'?'切换至夜间模式':'切换至日间模式');
   };
   const bar=document.querySelector('.search-bar');
@@ -731,12 +743,30 @@ window.RADAR_REFERENCE={"as_of": "2026-11-27", "source": "OneChart公开资金�
   document.querySelector('.brand').textContent='投资小龙虾';
   $('searchInput').setAttribute('aria-label','搜索板块名称或代码');
   $('datePicker').setAttribute('aria-label','选择数据日期');
+  const oldQuality=$('qualityBanner');
+  if(oldQuality){
+    const message=oldQuality.textContent.replace(/降级发布\s*\(degraded\)/,'资金数据存在缺口').replace(/完整缺口清单见产物\s*manifest[^。]*。?/,'').trim();
+    const match=message.match(/资金覆盖\s*([\d,]+)\/([\d,]+)\s*只?\s*[（(]([\d.]+)%/);
+    const details=document.createElement('details');details.id='qualityBanner';details.className='quality-details';
+    const summary=document.createElement('summary');summary.textContent=match?'资金记录覆盖 '+match[1]+'/'+match[2]+'（'+match[3]+'%） · 查看数据缺口':'资金数据存在缺口 · 查看详情';
+    const paragraph=document.createElement('p');paragraph.textContent=message;
+    details.append(summary,paragraph);oldQuality.replaceWith(details);
+  }
   const sectionNodes=[...document.querySelectorAll('body>section')];
   if(sectionNodes[0])sectionNodes[0].id='research-data';
   const sourceLinks=document.querySelectorAll('.top-bar .btn-report');
   sourceLinks[0]?.setAttribute('aria-current','page');
   if(IS_EM && sourceLinks[0])sourceLinks[0].href='radar-em.html';
   for(const a of document.querySelectorAll('.btn-report'))a.textContent=a.textContent.replace(/[🌐📈📊📄]/gu,'').trim();
+  const top=document.querySelector('.top-bar'),right=top.querySelector('.right');
+  const navigation=document.createElement('nav');navigation.className='research-nav';navigation.setAttribute('aria-label','研究导航');
+  navigation.innerHTML='<a class="active" aria-current="page" href="'+(IS_EM?'radar-em.html':'index.html')+'">资金流</a><a href="#research-data">离散度</a><a href="amv.html">活跃度</a><a href="reports.html">研究</a><a href="https://calc.onechartlab.com/" target="_blank" rel="noopener" title="参考站工具">仓位计算 ↗</a><a href="https://simu.onechartlab.com/" target="_blank" rel="noopener" title="参考站工具">概率模拟 ↗</a>';
+  right.before(navigation);
+  const switches=document.createElement('div');switches.className='source-switches';switches.setAttribute('aria-label','资金数据源');
+  sourceLinks.forEach((a,i)=>{if(i<2){a.className='source-switch'+(i===0?' active':'');a.href=i===0?(IS_EM?'radar-em.html':'index.html'):(IS_EM?'index.html':'radar-em.html');a.textContent=i===0?(IS_EM?'东财':'通达信'):(IS_EM?'通达信':'东财');switches.append(a);}else a.remove();});
+  document.querySelector('.radar-heading').append(switches);
+  exportButton.before($('btnAll'));
+  const macro=document.createElement('a');macro.className='macro-link';macro.href='mti.html';macro.textContent='◎';macro.title='宏观择时';right.prepend(macro);
   document.querySelector('.future')?.remove();
   document.querySelector('.attack .panel-title').innerHTML='资金进攻榜 <span id="atkLabel">TOP 10%</span>';
   document.querySelector('.outflow .panel-title').innerHTML='资金撤离榜 <span id="otkLabel">BOTTOM 10%</span>';
@@ -759,7 +789,7 @@ window.RADAR_REFERENCE={"as_of": "2026-11-27", "source": "OneChart公开资金�
     ctx.fillStyle=colors.bg;ctx.fillRect(0,0,width,height);
     ctx.textBaseline='middle';ctx.fillStyle=colors.text;ctx.font='bold 25px Microsoft YaHei, sans-serif';ctx.fillText('投资小龙虾 · 板块资金雷达',padding,40);
     ctx.font='15px Microsoft YaHei, sans-serif';ctx.fillStyle=colors.muted;ctx.fillText(curDate+' · '+category+' · '+document.querySelector('.mode-active').textContent,padding,78);
-    ctx.font='12px Microsoft YaHei, sans-serif';ctx.fillText($('sourceStatus').textContent,padding,108,width-padding*2);
+    ctx.font='12px Microsoft YaHei, sans-serif';ctx.fillText($('sourceStatus').textContent+(!$('qualityBanner')?.hidden&&document.querySelector('#qualityBanner summary')?' · '+document.querySelector('#qualityBanner summary').textContent:''),padding,108,width-padding*2);
     let y=148;
     const weights=[50,220,120,130,170,170,160,80],factor=(width-2*padding)/weights.reduce((a,b)=>a+b,0);
     for(const panel of panels){
@@ -791,7 +821,7 @@ window.RADAR_REFERENCE={"as_of": "2026-11-27", "source": "OneChart公开资金�
   document.querySelector('.theme-btn').before(screenshotButton);
   const oldHeader=$('headerDate');oldHeader.hidden=true;
   th='light';
-  try{if(localStorage.getItem('radar-theme')==='dark')toggleTheme();}catch{}
+  try{if((localStorage.getItem('wb-research-theme')||localStorage.getItem('radar-theme'))==='dark')toggleTheme();}catch{}
   document.querySelector('.theme-btn').textContent=th==='light'?'☾':'☼';
   document.querySelector('.theme-btn').title='切换明暗主题';
   const nativeToggle=toggleTheme;
