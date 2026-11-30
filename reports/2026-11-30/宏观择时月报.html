@@ -1,0 +1,134 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<title>宏观择时月报 · 2026-11</title><style>
+:root{--ink:#1b1f24;--muted:#5c6672;--line:#e2e6ea;--bg:#fff;--soft:#f6f8fa;--red:#c0392b;--green:#1e8449}
+body{margin:0;padding:32px 20px 64px;background:var(--bg);color:var(--ink);
+font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;line-height:1.75;font-size:15px}
+main{max-width:920px;margin:0 auto}
+h1{font-size:26px;margin:0 0 6px;letter-spacing:.01em}
+h2{font-size:18px;margin:34px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+h3{font-size:15px;margin:20px 0 6px}
+p{margin:10px 0}
+.meta{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:var(--soft)}
+.meta b{color:var(--ink);font-weight:600}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:13.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:600;white-space:nowrap}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.up{color:var(--red)} .dn{color:var(--green)}
+.miss{color:#b06a00;background:#fdf8ec}
+.ev{color:var(--muted);font-size:13px}
+ol,ul{padding-left:22px} li{margin:6px 0}
+.warn{border-left:3px solid #d9a441;background:#fdf8ec;padding:10px 14px;margin:14px 0;font-size:14px}
+footer{margin-top:38px;border-top:1px solid var(--line);padding-top:14px;font-size:12.5px;color:var(--muted)}
+code{background:var(--soft);padding:1px 5px;border-radius:4px;font-size:12.5px}
+.k{font-weight:600}
+</style></head><body><main>
+
+<h1>宏观择时月报 · 2026 年 11 月</h1>
+
+<div class="meta">
+<p><b>目标周期</b>　2026-11-02 — 2026-11-30（本月 21 个交易日，末个交易日 2026-11-30 为周一；交易日历取 <code>index_daily.json</code> 000300.SH 实际成交日 + 项目 <code>is_trade_day</code> 逐日核对）<br>
+<b>数据 cutoff</b>　2026-11-30T16:22:01+08:00（<code>mti_result.generated_at</code>）<br>
+<b>生成时间</b>　2026-11-30 16:48<br>
+<b>是否迟到</b>　迟到约 30 分钟。名义触发 16:20，实际开工 16:38；当日 MTI 结果 16:22 才生成，16:20 触发时不可用，故不构成"用上一交易日结果顶替月末"<br>
+<b>质量</b>　degraded（月末有效因子 7/9、有效权重 0.75；月度覆盖 18/21，见覆盖节）<br>
+<b>算法</b>　research-v4.1，未校准研究，<code>decision_ready=false</code></p>
+</div>
+
+<h2>核心结论</h2>
+
+<h3>一、全月 +2.10% 全部来自最后两个交易日；前 19 个交易日是净下跌，月内从高点回撤 5.8%</h3>
+<p><span class="k">事实</span>　上证 10/30 收 3599.02，11/26 收 3476.88（-3.39%），11/27 单日 +3.73% 收 3606.49，11/30 再 +1.89% 收 3674.49，月末 +2.10%（<span class="ev">E1：data/index_daily.json，000001.SH 的 20261030 与 20261102—20261130 各列收盘价逐项计算</span>）。两个交易日合计 +5.68%，超过全月涨幅的两倍。月内高点 11/05 的 3689.91，到 11/25 的 3476.47 回撤 -5.78%（<span class="ev">E2：同一文件逐日极值检索</span>）。同一结构在其余指数上成立：沪深300 前段 -2.13%、末两日 +5.48%、全月 +3.23%；国证2000 前段 -10.32%、末两日 +13.41%、全月 +1.71%。</p>
+<p><span class="k">反证</span>　"两天涨完全月"不等于"两天是噪音"。11/27 与 11/30 的宽度是饱和的：全月涨停 1834 只，其中这两日 643 只，占 35%；两日跌停均为 0（<span class="ev">E3：data/limit_series.json 20261127、20261130 行</span>）。成交额同步放量，11/30 沪市成交 1.09 万亿元为全月最高（<span class="ev">E4：data/index_daily.json 000001.SH amount 列</span>）。所以正确表述是：<b>月内前 19 日的下跌趋势被最后两日的高覆盖上涨打断</b>，而不是"月末补涨"这种轻度说法。</p>
+<p><span class="k">最强反证</span>　若只看月末收盘，会把"先跌 3.4%、再涨 5.7%"读成"稳步上行 +2.1%"。月度单点结算掩盖了月内的方向反转，本报告所有月度数字都同时给出路径分解，不做单点定性。</p>
+
+<h3>二、风格是"小盘跌得深、弹得也猛"，但全月口径大盘仍占优 1.52 个百分点</h3>
+<p><span class="k">事实</span>　国证2000 月内自 10/30 到 11/26 为 -10.32%，同日沪深300 为 -2.13%，小盘多跌 8.19pp；11/26 之后两日国证2000 +13.41%、沪深300 +5.48%，小盘多涨 7.93pp。全月结算国证2000 +1.71%、沪深300 +3.23%，大盘领先 1.52pp（<span class="ev">E5：data/index_daily.json 399303.SZ 与 000300.SH 同基准 20261030</span>）。月末 size 因子同步：20 日大小盘偏离 +3.39pp、分位 49.5%（<span class="ev">E6：data/mti_result.json factors.size</span>），偏离仍偏大盘但已回到中位附近，不再是 11/27 的 66.9% 分位单边状态。</p>
+<p><span class="k">反证</span>　"小盘弹性更大"只由 2 个交易日支撑，且这两天跌停为 0、涨停合计 643 只 —— 是普涨，不是风格切换。用两日涨幅推断 12 月风格会高估连续性。另外创业板指、科创50、上证50、中证1000 缺 11/30 收盘，其中中证1000 的月涨幅只结算到 11/27 的 -2.89%；若 11/30 补上涨，小盘全月口径可能由负转正，因此<b>本报告不用中证1000 论证风格</b>，只用 21 日齐全的国证2000 与沪深300。</p>
+
+<h3>三、活跃市值单月 +13.72%，但路径是"先冲高、再 -17.22%、末两日收复"</h3>
+<p><span class="k">事实</span>　0AMV 从 10/30 的 13.397 万亿升到 11/05 的 15.345 万亿，11/26 回落至 12.703 万亿（自峰值 -17.22%），11/27 单日 +11.31%、11/30 单日 +7.75%，月末 15.235 万亿，全月 +13.72%，仍低于 11/05 峰值 0.7%（<span class="ev">E7：data/amv_history.json，Compass Z_SK0AMV，单位为亿元折算万亿</span>）。谷底到月末两日累计 +19.93%。</p>
+<p><span class="k">反证</span>　0AMV 的月末值与指数同一天、同一方向跳升，说明它是同步指标而不是先行指标 —— <b>不能据"活跃市值回升"推断增量资金先于价格入场</b>。11/30 与 11/23 两行的 amount、volume 列无效，仅市值列可用（<span class="ev">E8：amv_history 各行的 amount_valid / volume_valid 标志</span>），跨源拼接下这两日的单日变化按不可分辨处理更稳妥。0AMV 是等权活跃度代理，不等于净流入金额，也不等于机构持仓变化。</p>
+
+<h3>四、MTI 月末未成立（7/9、权重 0.75），全月只有 9 个交易日可算综合值</h3>
+<p><span class="k">事实</span>　11/30 有效因子 7/9、有效权重 0.75、partial_mti +0.2992、综合 MTI 为 null（<span class="ev">E9：data/mti_result.json，2026-11-30T16:22:01</span>）。缺 dispersion（.20，申万二级截面止于 11/27）与 rotation（.05，依赖连续截面）。月度口径：21 个交易日中 18 日有记录，完整 6 日、可算 9 日、无记录 3 日（11/10、11/11、11/12）。9 个可算日均值 -0.0923，方向分级为偏弱 2 日、中性 7 日、偏多 0 日（<span class="ev">E10：data/mti_history_v4.json 20261102—20261130 各行</span>）。</p>
+<p><span class="k">反证</span>　partial_mti +0.2992 不是 MTI，它没有归一（分母是 0.75 而非 1），且构成高度集中：活跃市值（.10×1.00=+0.100）与成交额（.15×0.70=+0.105）两项合计 +0.205，占 partial 的 69%。这两项一个由价格涨幅定义、一个由成交额趋势定义，都是"已经发生"的活动量，把 partial 读成"模型转多"会重复计算价格本身。本报告**不把 partial 当信号**，也不据此给方向。</p>
+
+<h2>本月交易日覆盖（预期 vs 实际）</h2>
+<p>"未计算"指当日有记录但 9 因子合成被拦，不等于"无信号"。11/10—11/12 三日为无记录，非零值、非空值。</p>
+<table><tr><th>日期</th><th>星期</th><th>是否交易日</th><th>mti_history_v4</th><th>quality</th><th>MTI</th><th>有效权重</th></tr><tr><td>20261102</td><td>周一</td><td>是</td><td>有记录</td><td>complete</td><td class="num">-0.209</td><td class="num">1.00</td></tr><tr><td>20261103</td><td>周二</td><td>是</td><td>有记录</td><td>complete</td><td class="num">-0.115</td><td class="num">1.00</td></tr><tr><td>20261104</td><td>周三</td><td>是</td><td>有记录</td><td>complete</td><td class="num">-0.017</td><td class="num">1.00</td></tr><tr><td>20261105</td><td>周四</td><td>是</td><td>有记录</td><td>complete</td><td class="num">+0.138</td><td class="num">1.00</td></tr><tr><td>20261106</td><td>周五</td><td>是</td><td>有记录</td><td>complete</td><td class="num">-0.136</td><td class="num">1.00</td></tr><tr><td>20261109</td><td>周一</td><td>是</td><td>有记录</td><td>degraded</td><td class="num">—（合成未成立）</td><td class="num">0.75</td></tr><tr><td>20261110</td><td>周二</td><td>是</td><td class="miss">无记录</td><td>—</td><td>—</td><td>—</td></tr><tr><td>20261111</td><td>周三</td><td>是</td><td class="miss">无记录</td><td>—</td><td>—</td><td>—</td></tr><tr><td>20261112</td><td>周四</td><td>是</td><td class="miss">无记录</td><td>—</td><td>—</td><td>—</td></tr><tr><td>20261113</td><td>周五</td><td>是</td><td>有记录</td><td>degraded</td><td class="num">-0.123</td><td class="num">1.00</td></tr><tr><td>20261116</td><td>周一</td><td>是</td><td>有记录</td><td>complete</td><td class="num">-0.224</td><td class="num">1.00</td></tr><tr><td>20261117</td><td>周二</td><td>是</td><td>有记录</td><td>degraded</td><td class="num">-0.174</td><td class="num">1.00</td></tr><tr><td>20261118</td><td>周三</td><td>是</td><td>有记录</td><td>degraded</td><td class="num">—（合成未成立）</td><td class="num">0.75</td></tr><tr><td>20261119</td><td>周四</td><td>是</td><td>有记录</td><td>degraded</td><td class="num">—（合成未成立）</td><td class="num">0.65</td></tr><tr><td>20261120</td><td>周五</td><td>是</td><td>有记录</td><td>degraded</td><td class="num">—（合成未成立）</td><td class="num">0.75</td></tr><tr><td>20261123</td><td>周一</td><td>是</td><td>有记录</td><td>degraded</td><td class="num">—（合成未成立）</td><td class="num">0.75</td></tr><tr><td>20261124</td><td>周二</td><td>是</td><td>有记录</td><td>degraded</td><td class="num">—（合成未成立）</td><td class="num">0.75</td></tr><tr><td>20261125</td><td>周三</td><td>是</td><td>有记录</td><td>degraded</td><td class="num">—（合成未成立）</td><td class="num">0.75</td></tr><tr><td>20261126</td><td>周四</td><td>是</td><td>有记录</td><td>degraded</td><td class="num">—（合成未成立）</td><td class="num">0.65</td></tr><tr><td>20261127</td><td>周五</td><td>是</td><td>有记录</td><td>degraded</td><td class="num">+0.030</td><td class="num">1.00</td></tr><tr><td>20261130</td><td>周一</td><td>是</td><td>有记录</td><td>degraded</td><td class="num">—（合成未成立）</td><td class="num">0.75</td></tr></table>
+<p>覆盖率：交易日 21 日，有记录 18 日（86%），完整 6 日（29%），可算 9 日（43%）；无记录 3 日（20261110、20261111、20261112）。<b>行数不构成完整</b>：18 行里 12 行是 degraded。</p>
+<div class="warn"><b>缺口位置值得单独说</b>　创业板指、中证1000、国证2000 的月内高点都落在 11/11 —— 恰在无记录的 3 日之内。也就是说，本月最重要的一个转折日（中小盘见顶）没有 MTI 记录，无法回答"当天因子状态如何"。这不是数据质量问题，是<b>不可回答</b>；本报告不对 11/11 的模型状态作任何陈述。</div>
+
+<h2>指数：月度变化与路径</h2>
+<table><tr><th>指数</th><th class="num">10/30 收盘</th><th class="num">月末收盘</th><th>月末日</th><th class="num">月涨跌幅</th><th class="num">月内最高</th><th class="num">月内最低</th><th>备注</th></tr><tr><td>上证指数</td><td class="num">3599.02</td><td class="num">3674.49</td><td>11/30</td><td class="num up"><b>+2.10%</b></td><td class="num">3689.91（11/05）</td><td class="num">3476.47（11/25）</td></tr><tr><td>沪深300</td><td class="num">3985.50</td><td class="num">4114.32</td><td>11/30</td><td class="num up"><b>+3.23%</b></td><td class="num">4114.32（11/30）</td><td class="num">3898.24（11/25）</td></tr><tr><td>深证成指</td><td class="num">10833.78</td><td class="num">11153.74</td><td>11/30</td><td class="num up"><b>+2.95%</b></td><td class="num">11471.09（11/05）</td><td class="num">10084.04（11/26）</td></tr><tr><td>创业板指</td><td class="num">2413.63</td><td class="num" class="miss">2443.96</td><td>11/27</td><td class="num up"><b>+1.26%</b></td><td class="num">2572.07（11/11）</td><td class="num">2183.58（11/25）</td><td class="miss">缺 1130 收盘，涨幅只到 1127</td></tr><tr><td>科创50</td><td class="num">1160.84</td><td class="num" class="miss">1346.25</td><td>11/27</td><td class="num up"><b>+15.97%</b></td><td class="num">1346.25（11/27）</td><td class="num">1151.28（11/03）</td><td class="miss">缺 1130 收盘，涨幅只到 1127</td></tr><tr><td>上证50</td><td class="num">2742.11</td><td class="num" class="miss">2834.68</td><td>11/27</td><td class="num up"><b>+3.38%</b></td><td class="num">2834.68（11/27）</td><td class="num">2751.85（11/25）</td><td class="miss">缺 1130 收盘，涨幅只到 1127</td></tr><tr><td>中证1000</td><td class="num">6161.23</td><td class="num" class="miss">5982.91</td><td>11/27</td><td class="num dn"><b>-2.89%</b></td><td class="num">6669.55（11/11）</td><td class="num">5531.84（11/26）</td><td class="miss">缺 1130 收盘，涨幅只到 1127</td></tr><tr><td>国证2000</td><td class="num">8171.97</td><td class="num">8311.42</td><td>11/30</td><td class="num up"><b>+1.71%</b></td><td class="num">8875.80（11/11）</td><td class="num">7328.40（11/26）</td></tr></table>
+<p>沪市 11 月成交额合计约 16.29 万亿元，日均约 7759 亿元；最高单日 11/30 的 10948 亿元。成交额是活动代理，不是净流入。</p>
+<p>四个指数（创业板指、科创50、上证50、中证1000）缺 11/30 收盘，其月涨幅只结算到 11/27，<b>未被 11/30 的单日涨幅外推</b>。科创50 到 11/27 的 +15.97% 是本月最大涨幅，但缺最后一日，只能作为"截至 11/27"的读数。</p>
+
+<h2>活跃市值：关键节点</h2>
+<table><tr><th>日期</th><th class="num">收盘（万亿）</th><th class="num">单日</th><th>说明</th></tr><tr><td>20261030</td><td class="num">13.397</td><td class="num dn">-2.17%</td><td>月内起点（10月末）</td></tr><tr><td>20261104</td><td class="num">14.790</td><td class="num up">+7.38%</td><td>单日 +7.38%，突破前高</td></tr><tr><td>20261105</td><td class="num">15.345</td><td class="num up">+3.75%</td><td>月内峰值</td></tr><tr><td>20261120</td><td class="num">12.756</td><td class="num dn">-3.81%</td><td>连跌段第 4 日触及 −2.3% 阈值，单日 −3.81%</td></tr><tr><td>20261126</td><td class="num">12.703</td><td class="num dn">-0.57%</td><td>月内谷值</td></tr><tr><td>20261127</td><td class="num">14.140</td><td class="num up">+11.31%</td><td>单日 +11.31%</td></tr><tr><td>20261130</td><td class="num">15.235</td><td class="num up">+7.75%</td><td>月末，回到峰值下方 0.7%<span class="ev">（仅市值列可用）</span></td></tr></table>
+<p>11/13—11/20 六个交易日中有 4 日单日跌幅达到或超过本地 −2.3% 防守观察阈值（11/13 −2.97%、11/16 −4.14%、11/19 −2.39%、11/20 −3.81%），11/25 再 −4.31%。该规则在 11/25 触发后，11/27—11/30 指数上涨 5.68% —— <b>阈值与结果方向相反，本月该规则失效</b>，不能用它解释月末反弹，也不能反过来当作反向指标使用（未校准）。</p>
+
+<h2>宽度：三个阶段的切换</h2>
+<table><tr><th>日期</th><th class="num">涨停</th><th class="num">跌停</th><th class="num">炸板</th><th class="num">炸板率</th><th>说明</th></tr><tr><td>20261105</td><td class="num">84</td><td class="num">0</td><td class="num">48</td><td class="num">36.4%</td><td>月内首个高点日</td></tr><tr><td>20261116</td><td class="num">32</td><td class="num">60</td><td class="num">16</td><td class="num">33.3%</td><td>跌停开始多于涨停</td></tr><tr><td>20261119</td><td class="num">23</td><td class="num">68</td><td class="num">24</td><td class="num">51.1%</td><td>月内跌停最多（68 只）</td></tr><tr><td>20261126</td><td class="num">65</td><td class="num">5</td><td class="num">29</td><td class="num">30.9%</td><td>月内低点前一日</td></tr><tr><td>20261127</td><td class="num">417</td><td class="num">0</td><td class="num">42</td><td class="num">9.2%</td><td>涨停 417 只、跌停 0 只</td></tr><tr><td>20261130</td><td class="num">226</td><td class="num">0</td><td class="num">34</td><td class="num">13.1%</td><td>涨停 226 只、跌停 0 只</td></tr></table>
+<p>全月涨停 1834 只、跌停 435 只、炸板 585 只，月炸板率 24.2%。跌停多于涨停的交易日共 4 日（1116、1117、1119、1120），全部集中在 11/16—11/20 这一段，与指数下跌段重合；11/21 之后宽度转正，11/24 炸板 68 只为全月最高，说明反弹初期分歧大，11/27 才出现零跌停的普涨。</p>
+
+<h2>因子层：月末状态</h2>
+<table><tr><th>因子（权重）</th><th>月末读数</th><th>as_of</th><th>状态</th></tr><tr><td>行业离散度（.20）</td><td>缺：申万二级截面止于 20261127</td><td>20261127</td><td>缺失（T+1 未发布）</td></tr><tr><td>大小盘偏离（.10）</td><td>20日大小盘偏离 +3.39pp，分位 49.5%，score +0.011</td><td>20261130</td><td>observed</td></tr><tr><td>轮动速度（.05）</td><td>缺：依赖连续行业截面</td><td>20261127</td><td>缺失</td></tr><tr><td>两融（.15）</td><td>分位 59%，score -0.10</td><td>20261127</td><td>lagged（T+1）</td></tr><tr><td>成交额趋势（.15）</td><td>score +0.70，20日成交额 +30%</td><td>20261130</td><td>observed</td></tr><tr><td>5日涨跌停比（.10）</td><td>5日均值 87.9%，score +0.758</td><td>20261130</td><td>observed</td></tr><tr><td>炸板率（.10）</td><td>当日 13.1%（34 家），score +0.424</td><td>20261130</td><td>observed</td></tr><tr><td>活跃市值（.10）</td><td>3日累计 +19.3%，score +1.00</td><td>20261130</td><td>observed（仅市值列）</td></tr><tr><td>换手分位（.05）</td><td>81% 分位，score -0.20</td><td>20261130</td><td>observed</td></tr></table>
+<p>有效权重 0.75 的构成：缺 dispersion（.20）与 rotation（.05）。这两项同源于申万二级行业截面，截面止于 11/27（T+1 结构性缺口），不是本轮取数失败。erp 不出值（沪深300 PE 停在 11/27 的 13.96）为展示项，不计权重。</p>
+<table><tr><th>因子</th><th class="num">权重</th><th class="num">score</th><th class="num">贡献</th></tr><tr><td>active_mv</td><td class="num">0.10</td><td class="num">+1.000</td><td class="num">+0.100</td></tr><tr><td>inflow</td><td class="num">0.15</td><td class="num">+0.700</td><td class="num">+0.105</td></tr><tr><td>ld</td><td class="num">0.10</td><td class="num">+0.758</td><td class="num">+0.076</td></tr><tr><td>break_rate</td><td class="num">0.10</td><td class="num">+0.424</td><td class="num">+0.042</td></tr><tr><td>size</td><td class="num">0.10</td><td class="num">+0.011</td><td class="num">+0.001</td></tr><tr><td>margin</td><td class="num">0.15</td><td class="num">-0.100</td><td class="num">-0.015</td></tr><tr><td>turnover_pos</td><td class="num">0.05</td><td class="num">-0.200</td><td class="num">-0.010</td></tr><tr><td><b>partial_mti</b></td><td class="num">0.75</td><td class="num">—</td><td class="num"><b>+0.2992</b></td></tr></table>
+
+<h2>上月判断回测</h2>
+<p>10 月末的模型状态是可结算的：20261030 综合 MTI -0.2627、quality=complete、有效权重 1.00、分级"偏弱观察（工程阈值，尚未完成策略校准）"（<span class="ev">E11：data/mti_history_v4.json 20261030 行</span>）。以它为月初判断，对 11 月做单次结算：</p>
+<table>
+<tr><th>项目</th><th>内容</th></tr>
+<tr><td>原判断</td><td>10/30 综合 MTI -0.2627，9/9 完整、权重 1.00，分级"偏弱观察（工程阈值，尚未完成策略校准）"</td></tr>
+<tr><td>月末口径结果</td><td>上证全月 +2.10%、沪深300 +3.23%。<b>方向相反，判定 miss</b></td></tr>
+<tr><td>路径口径结果</td><td>10/30→11/26 共 19 个交易日，上证 -3.39%、沪深300 -2.13%、国证2000 -10.32%。<b>方向一致，判定 hit</b></td></tr>
+<tr><td>判定</td><td>同一判断在两种结算口径下结论相反。本月不以任一方单独宣布模型有效或无效；正确表述是<b>"月中方向被验证、月末结算被证伪，差异全部来自最后两个交易日"</b></td></tr>
+<tr><td>误差来源</td><td>① 单点月度结算把 19 日的下跌段与 2 日的上涨段压成一个数；② 10/30 的 MTI 是 9/9 完整口径，11 月只有 9/21 日可算，两侧不可比；③ 10/30 与 11 月上旬的因子层未存档（mti_history_v4 只存 mti / quality / signal / effective_weight），<b>无法做因子级归因</b>，只能做方向与风格两层</td></tr>
+</table>
+<p><span class="k">不可评价的部分</span>　9 月与 10 月无月末稿（现存 10/23 月报为 legacy 留档，缺口不可追溯），月度序列目前只有 11 月这 1 个可结算样本，<b>不做胜率统计，也不把单次 miss 说成模型缺陷</b>。</p>
+
+<h2>下月验证条件（可观测、带阈值）</h2>
+<ol>
+<li><b>宽度饱和是否延续</b>：12 月前 3 个交易日若日均涨停低于 60 只（本月末两日为 417/226）、且沪市日均成交额低于 8000 亿元（11/30 为 10948 亿元），则月末两日的普涨视为单次事件，不具延续性。</li>
+<li><b>MTI 是否恢复成立</b>：12 月首个交易日申万二级截面若发布（dispersion 与 rotation 回到可用），有效权重回到 1.00、综合 MTI 出值，则本月的 partial 可被真实合成值替换；在此之前 partial 不作方向依据。</li>
+<li><b>风格是否切换</b>：若沪深300 与国证2000 的 20 日收益差从当前的 +3.39pp（大盘领先）继续扩大，则"月末小盘弹性"判断失效；若收敛至 0 以下并持续 5 日，则风格切向小盘成立。</li>
+<li><b>活跃市值是否只是脉冲</b>：若 0AMV 在 12 月首周相对 11/30 的 15.235 万亿回落 5% 以上（即低于 14.474 万亿），则本月 +13.7% 属脉冲式修复，11/05 见顶后的中期下行未被打破。</li>
+</ol>
+
+<h2>缺口与降级原因</h2>
+<table>
+<tr><th>字段/项目</th><th>状态</th><th>时点</th><th>已查来源与原因</th></tr>
+<tr><td>月度记录完整性</td><td>缺 3 日（11/10、11/11、11/12）</td><td>20261102—20261130</td><td>data/mti_history_v4.json 逐日比对 21 个交易日。当日流水未生成。补救需 backfill_mti.py 全量重算并覆盖已发布的 18 行，其输出标注 availability=observation_date_only（观测日回算，非当时已知），与"不用当前缓存覆盖历史"冲突，<b>本轮不补</b></td></tr>
+<tr><td>dispersion（.20）</td><td>缺失</td><td>20261130</td><td>data/mti_result.json data_status「行业日期不完整」；data/industry_matrix.json matrix 末键 20261127。申万二级截面 T+1 未发布，权重未计入</td></tr>
+<tr><td>rotation（.05）</td><td>缺失</td><td>20261130</td><td>同上，轮动速度需连续截面，权重未计入</td></tr>
+<tr><td>erp</td><td>不出值</td><td>20261130</td><td>data/index_dailybasic.json 000300.SH 末行 20261127（pe 13.96），11/30 无行。展示项，不计权重</td></tr>
+<tr><td>margin（.15）</td><td>滞后 1 日</td><td>20261127</td><td>data/fetch_status.json 2026-11-30T16:19 status=failed（两融口径或日期不可信）；两融本身 T+1 披露，用 11/27 值，在 lag=1 闸门内接受</td></tr>
+<tr><td>指数月末收盘</td><td>4 个指数缺 11/30</td><td>20261130</td><td>data/index_daily.json 中 399006.SZ / 000688.SH / 000016.SH / 000852.SH 末行均为 20261127，未外推</td></tr>
+<tr><td>综合 MTI</td><td>未成立</td><td>20261130</td><td>composite() 要求 9/9；本月可算 9/21 日，月末 7/9</td></tr>
+<tr><td>0AMV 数据列</td><td>部分列无效</td><td>20261123、20261130</td><td>data/amv_history.json 该两行 amount_valid=false、volume_valid=false，仅市值列可用</td></tr>
+<tr><td>月度因子归因</td><td>不可做</td><td>10/30 与 11 月上旬</td><td>无历史 mti_result 快照，mti_history_v4 不含因子层；归因只到方向与风格两层</td></tr>
+</table>
+
+<h2>结论边界</h2>
+<ul>
+<li>本报告不给 12 月方向判断，不做仓位推断。核心结论限于本月已观测的事实：两日贡献结构、风格分化、活跃市值路径、宽度三阶段、因子层月末状态。</li>
+<li>所有阈值属工程阈值，未经策略收益校准（<code>strategy_status=uncalibrated_research</code>），不构成交易指令；有效权重 0.75 是研究口径的补齐程度，不是信号强度。</li>
+<li>月度单点结算与月度路径分解给出相反结论时，本报告同时保留两者，不用结果倒推当时的判断必然正确或必然错误。</li>
+<li>0AMV 与成交额是供应商算法口径与活动代理，不等于机构实际持仓或全市场新增资金；跨源拼接日的单日变化按不可分辨处理。</li>
+<li>观测日期回算不等于当时已知：18 行记录中的 null 反映当日合成被拦，不是当日"看空"或"无信号"。</li>
+<li>本月只有两个交易日的宽度是饱和的（11/27、11/30），其余 19 日为常规或偏弱状态；用月末横截面推断下月结构会高估连续性。</li>
+</ul>
+
+<h2>附录：build_weekly.py --period month 原始产出表</h2>
+<p>未改写，仅把空值 None 显示为"—（未计算）"，并对缺失行标注。</p>
+<table><tr><th>日期</th><th>MTI</th><th>观察分级</th><th>质量</th><th>有效权重</th></tr><tr><td>20261102</td><td>-0.209</td><td>偏弱观察（工程阈值，尚未完成策略校准）</td><td>complete</td><td>1.00</td></tr><tr><td>20261103</td><td>-0.115</td><td>中性观察（工程阈值，尚未完成策略校准）</td><td>complete</td><td>1.00</td></tr><tr><td>20261104</td><td>-0.017</td><td>中性观察（工程阈值，尚未完成策略校准）</td><td>complete</td><td>1.00</td></tr><tr><td>20261105</td><td>+0.138</td><td>中性观察（工程阈值，尚未完成策略校准）</td><td>complete</td><td>1.00</td></tr><tr><td>20261106</td><td>-0.136</td><td>中性观察（工程阈值，尚未完成策略校准）</td><td>complete</td><td>1.00</td></tr><tr><td>20261109</td><td>—（未计算）</td><td>数据不完整：仅供观察，暂停自动仓位建议</td><td>degraded</td><td>0.75</td></tr><tr><td>20261110</td><td colspan="4">无记录（脚本未产出该行）</td></tr><tr><td>20261111</td><td colspan="4">无记录（脚本未产出该行）</td></tr><tr><td>20261112</td><td colspan="4">无记录（脚本未产出该行）</td></tr><tr><td>20261113</td><td>-0.123</td><td>中性观察（工程阈值，尚未完成策略校准）</td><td>degraded</td><td>1.00</td></tr><tr><td>20261116</td><td>-0.224</td><td>偏弱观察（工程阈值，尚未完成策略校准）</td><td>complete</td><td>1.00</td></tr><tr><td>20261117</td><td>-0.174</td><td>中性观察（工程阈值，尚未完成策略校准）</td><td>degraded</td><td>1.00</td></tr><tr><td>20261118</td><td>—（未计算）</td><td>数据不完整：仅供观察，暂停自动仓位建议</td><td>degraded</td><td>0.75</td></tr><tr><td>20261119</td><td>—（未计算）</td><td>数据不完整：仅供观察，暂停自动仓位建议</td><td>degraded</td><td>0.65</td></tr><tr><td>20261120</td><td>—（未计算）</td><td>数据不完整：仅供观察，暂停自动仓位建议</td><td>degraded</td><td>0.75</td></tr><tr><td>20261123</td><td>—（未计算）</td><td>数据不完整：仅供观察，暂停自动仓位建议</td><td>degraded</td><td>0.75</td></tr><tr><td>20261124</td><td>—（未计算）</td><td>数据不完整：仅供观察，暂停自动仓位建议</td><td>degraded</td><td>0.75</td></tr><tr><td>20261125</td><td>—（未计算）</td><td>数据不完整：仅供观察，暂停自动仓位建议</td><td>degraded</td><td>0.75</td></tr><tr><td>20261126</td><td>—（未计算）</td><td>数据不完整：仅供观察，暂停自动仓位建议</td><td>degraded</td><td>0.65</td></tr><tr><td>20261127</td><td>+0.030</td><td>中性观察（工程阈值，尚未完成策略校准）</td><td>degraded</td><td>1.00</td></tr><tr><td>20261130</td><td>—（未计算）</td><td>数据不完整：仅供观察，暂停自动仓位建议</td><td>degraded</td><td>0.75</td></tr></table>
+
+<footer>
+<p><b>来源清单</b>：data/mti_result.json（2026-11-30T16:22:01.084113+08:00）· data/mti_history_v4.json · data/index_daily.json（000001.SH / 000300.SH / 399001.SZ / 399006.SZ / 000688.SH / 000016.SH / 000852.SH / 399303.SZ）· data/amv_history.json（Compass Z_SK0AMV）· data/industry_matrix.json（末键 20261127）· data/index_dailybasic.json · data/limit_series.json · data/broken_series.json · data/fetch_status.json · 宏观择时/macro_timing.py（composite / WEIGHTS）· 分析报告汇总/2026-11-30/宏观择时日报_MTIv3_20261130.html（同日上游稿件）</p>
+<p><b>生成方式</b>：宏观择时/build_weekly.py --period month 产出基础表，再由 宏观择时/_tmp/monthly_build_20261130.py 追加覆盖表、指数、0AMV、宽度、因子层、判断回测与缺口章节；全部数值由上列本地文件现算，未新增未观测的叙事。</p>
+<p>research-v4.1 · 未校准研究 · 本页为研究记录，非投资建议。</p>
+</footer>
+</main></body></html>
