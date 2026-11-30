@@ -1,0 +1,195 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="review-schema" content="3"><title>午盘扫描 · 2026-11-30</title><style>
+/* ============================================================
+   TdxClaw Report Style — 红·黄·灰·黑 简洁风
+   品牌黄: #ebb543 (rgb 235,189,67)
+   ============================================================ */
+
+:root {
+  --yellow:  #ebb543;
+  --yellow-light: #f7e8c5;
+  --red:     #c0392b;
+  --red-light: #fdf0ef;
+  --black:   #1a1a1a;
+  --gray-900:#2c2c2c;
+  --gray-700:#555;
+  --gray-500:#888;
+  --gray-300:#bbb;
+  --gray-100:#f0f0f0;
+  --white:   #fff;
+  --font:    "Microsoft YaHei", "微软雅黑", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--gray-900);
+  background: var(--white);
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 40px 28px 60px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===== 头部 ===== */
+header {
+  border-bottom: 3px solid var(--yellow);
+  padding-bottom: 20px;
+  margin-bottom: 28px;
+}
+header h1 {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--black);
+  margin-bottom: 6px;
+  letter-spacing: 0.5px;
+}
+header .meta {
+  font-size: 13px;
+  color: var(--gray-500);
+}
+header .meta span {
+  margin-right: 16px;
+}
+
+/* ===== 小标题 ===== */
+h2 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--black);
+  margin: 32px 0 10px;
+  padding-left: 12px;
+  border-left: 4px solid var(--yellow);
+}
+h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--gray-900);
+  margin: 22px 0 8px;
+}
+h4 {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--gray-700);
+  margin: 16px 0 6px;
+}
+
+/* ===== 段落 ===== */
+p {
+  margin: 8px 0;
+}
+
+/* ===== 表格 ===== */
+.table-wrapper {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 14px 0 20px;
+  border: 1px solid var(--gray-300);
+  border-radius: 6px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  min-width: 500px;
+}
+thead th {
+  background: var(--yellow);
+  color: var(--black);
+  font-weight: 700;
+  padding: 10px 12px;
+  text-align: left;
+  white-space: nowrap;
+  border-bottom: 2px solid #d4a734;
+}
+thead th:first-child { border-radius: 5px 0 0 0; }
+thead th:last-child  { border-radius: 0 5px 0 0; }
+tbody td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--gray-100);
+  vertical-align: top;
+}
+tbody tr:nth-child(even) { background: #fafafa; }
+tbody tr:hover { background: var(--yellow-light); }
+
+/* 数字列右对齐 */
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ===== 高亮/警告框 ===== */
+.highlight {
+  background: var(--yellow-light);
+  border-left: 4px solid var(--yellow);
+  padding: 12px 16px;
+  margin: 14px 0;
+  border-radius: 0 6px 6px 0;
+  font-size: 14px;
+}
+.warning {
+  background: var(--red-light);
+  border-left: 4px solid var(--red);
+  padding: 12px 16px;
+  margin: 14px 0;
+  border-radius: 0 6px 6px 0;
+  font-size: 14px;
+  color: #8b1a1a;
+}
+
+/* ===== 列表 ===== */
+ul, ol {
+  margin: 8px 0 8px 20px;
+}
+li {
+  margin: 4px 0;
+}
+
+/* ===== 分隔线 ===== */
+hr {
+  border: none;
+  border-top: 1px solid var(--gray-100);
+  margin: 24px 0;
+}
+
+/* ===== 标签 ===== */
+.tag {
+  display: inline-block;
+  background: var(--yellow-light);
+  color: #8b6914;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 3px;
+  margin: 0 4px 4px 0;
+}
+.tag-red {
+  background: var(--red-light);
+  color: var(--red);
+}
+
+/* ===== 底部 ===== */
+footer {
+  margin-top: 40px;
+  padding-top: 16px;
+  border-top: 1px solid var(--gray-100);
+  font-size: 12px;
+  color: var(--gray-500);
+  line-height: 1.6;
+}
+
+/* ===== 加粗/强调 ===== */
+strong { color: var(--black); }
+em { color: var(--gray-700); }
+
+/* ===== 响应式 ===== */
+@media (max-width: 600px) {
+  body { padding: 20px 14px 40px; font-size: 14px; }
+  header h1 { font-size: 20px; }
+  h2 { font-size: 16px; }
+  table { font-size: 12px; }
+  thead th, tbody td { padding: 7px 8px; }
+}
+
+
+.table-wrap{overflow-x:auto}.source-ref{white-space:nowrap}main section{margin-bottom:1rem}
+</style></head><body class="profile-finance"><header class="report-header"><h1>午盘扫描 · 2026-11-30</h1><div class="meta">2026-11-30 · 行情截止 2026-11-30T11:30:00+08:00 · 资讯截止 2026-11-30T11:40:00+08:00<br>盘中研究 · 午盘扫描（行情锁定 11:30，生成 11:40） · 渲染 2026-11-30T11:56:45+08:00</div></header><main><section><h2>📊 指数全景</h2><div class="table-wrapper"><table><thead><tr><th>指数</th><th>午盘</th><th>涨跌幅</th><th>半日成交</th><th>信号</th></tr></thead><tbody><tr><td>上证指数</td><td>3655.31</td><td>+1.35%</td><td>6916 亿（沪市）</td><td>较开盘 +1.52%，站上 3650，但权重资金净流出，涨的是题材</td></tr><tr><td>深证成指</td><td>11066.99</td><td>+2.34%</td><td>7845 亿（深市）</td><td>深市半日成交已高于沪市 929 亿，题材在深市更集中</td></tr><tr><td>创业板指</td><td>2511.72</td><td>+2.77%</td><td>—</td><td>弹性端第二，弱于科创50，权重股宁德等未领涨</td></tr><tr><td>科创50</td><td>1408.18</td><td>+4.60%</td><td>—</td><td>最强，与上证差 3.25 个百分点，算力与半导体最集中</td></tr><tr><td>北证50</td><td>890.25</td><td>+4.52%</td><td>—</td><td>小盘同步走强，弹性略低于科创50</td></tr><tr><td>沪深300</td><td>4098.18</td><td>+0.86%</td><td>—</td><td>九大指数最弱，权重是唯一拖累项</td></tr><tr><td>中证500</td><td>6519.80</td><td>+3.27%</td><td>—</td><td>中盘跟涨，弱于中证1000，风格偏小市值</td></tr><tr><td>中证1000</td><td>6214.80</td><td>+3.88%</td><td>—</td><td>小市值强于沪深300 三个百分点，风格切换清晰</td></tr><tr><td>深证综指</td><td>2085.88</td><td>+2.76%</td><td>—</td><td>与深成指同步，深市内部无分化</td></tr></tbody></table></div></section><section><h2>🔥 涨停板与主线分布</h2><div class="table-wrapper"><table><thead><tr><th>标的</th><th>涨幅</th><th>板数</th><th>原因</th></tr></thead><tbody><tr><td>常山北明 000158</td><td>+10.02%</td><td>3 板</td><td>华为算力软件，09:25 竞价封板，封单 35.13 亿为全场第一</td></tr><tr><td>拓维信息 002261</td><td>+10.02%</td><td>3 板</td><td>算力硬件配套，封单 15.16 亿，半日成交 2.62 亿</td></tr><tr><td>证通电子 002197</td><td>+10.05%</td><td>4 板</td><td>池内最高连板，封单 10.98 亿</td></tr><tr><td>润和软件 300339</td><td>+20.01%</td><td>2 板</td><td>20cm 放量板，封单 11.29 亿、成交 51.68 亿，属分歧转一致</td></tr><tr><td>华胜天成 600410</td><td>+10.00%</td><td>2 板</td><td>算力软件，封单 11.21 亿</td></tr><tr><td>长电科技 600584</td><td>+10.00%</td><td>2 板</td><td>先进封装，封单 7.61 亿，成交 66.62 亿为大市值放量板</td></tr><tr><td>全筑股份 603030</td><td>+10.13%</td><td>5 板</td><td>非科技，池内最高板但封单仅 1.97 亿，不构成主线</td></tr><tr><td>天圣制药 002872</td><td>+10.01%</td><td>5 板</td><td>非科技，封单 0.93 亿，与主线无关</td></tr></tbody></table></div></section><section><h2>🔻 跌停板</h2><div class="table-wrapper"><table><thead><tr><th>统计</th><th>数值</th></tr></thead><tbody><tr><td>跌停家数</td><td>3 只（东财 DTPool 返回 0 条，改用新浪全A 5580 只估算）</td></tr><tr><td>跌停名单</td><td>*ST华幸、*ST亿晶、*ST启环，全部为 ST，非 ST 股 0 跌停</td></tr><tr><td>涨跌停比</td><td>157 : 3 ≈ 52 : 1，但两端口径不同（东财不含 ST / 新浪含 ST），只作方向参考</td></tr><tr><td>炸板</td><td>15 只（专用设备 3、通用设备 2、证券 1 含国盛证券），炸板率 15/172 = 8.7%</td></tr></tbody></table></div></section><section><h2>💰 主力资金 TOP10</h2><div class="table-wrapper"><table><thead><tr><th>标的</th><th>涨跌</th><th>主力净流入</th><th>方向</th></tr></thead><tbody><tr><td>昨日高振幅 BK1633</td><td>+4.22%</td><td>+219.66 亿</td><td>净流入·接力池</td></tr><tr><td>融资融券 BK0596</td><td>+3.41%</td><td>+182.75 亿</td><td>净流入·杠杆标的</td></tr><tr><td>基金减仓 BK1689</td><td>+3.30%</td><td>+130.28 亿</td><td>净流入</td></tr><tr><td>沪股通 BK0707</td><td>+2.85%</td><td>+125.46 亿</td><td>净流入·外资通道</td></tr><tr><td>最近多板 BK1638</td><td>+7.45%</td><td>+121.94 亿</td><td>净流入·连板接力</td></tr><tr><td>昨日涨停_含一字 BK1050</td><td>+8.04%</td><td>+113.50 亿</td><td>净流入·昨日强势股</td></tr><tr><td>昨日涨停 BK0815</td><td>+8.02%</td><td>+111.73 亿</td><td>净流入·昨日强势股</td></tr><tr><td>昨日首板 BK1630</td><td>+8.09%</td><td>+108.52 亿</td><td>净流入·首板接力</td></tr><tr><td>专精特新 BK1005</td><td>+4.88%</td><td>+104.43 亿</td><td>净流入·中小科技</td></tr><tr><td>半导体概念 BK0917</td><td>+5.39%</td><td>+104.37 亿</td><td>净流入·硬件主线</td></tr></tbody></table></div></section><section><h2>🧠 结构分析</h2><div class="table-wrapper"><table><thead><tr><th>切换方向</th><th>从</th><th>到</th><th>验证信号</th></tr></thead><tbody><tr><td>资金主体</td><td>权重（权重股 -49.27 亿、HS300 -35.44 亿、深证100R -55.97 亿、茅指数 -25.14 亿）</td><td>状态类与题材（昨日高振幅 +219.66 亿、最近多板 +121.94 亿、昨日首板 +108.52 亿）</td><td>午后权重净额回正，说明是补涨而非抽血</td></tr><tr><td>市值因子</td><td>沪深300 +0.86%、上证 +1.35%</td><td>中证1000 +3.88%、科创50 +4.60%、北证50 +4.52%</td><td>沪深300 与中证1000 差收窄至 2 个百分点内则风格回转</td></tr><tr><td>科技内部</td><td>存储与半导体硬件（存储芯片中位 +6.06%、光刻机 +7.77%）</td><td>软件与算力服务（华为海思 +8.68%、国产软件 +6.94%、华为欧拉 +8.13%）</td><td>软件中位回落而硬件维持，则属补涨轮动而非扩散</td></tr><tr><td>金融权重</td><td>两融新规施行前的政策预期</td><td>券商中位 -0.29%、中特估 +0.06%、国盛证券炸板</td><td>券商中位转正才说明增量买盘真正入场</td></tr></tbody></table></div></section><section><h2>📰 午间重要消息</h2><div class="table-wrapper"><table><thead><tr><th>事件</th><th>强度</th><th>影响</th></tr></thead><tbody><tr><td>华为云灵衢昇腾950智算集群 11-30 正式面向海外商用（11:06 东财研究中心、09:30 金融界）</td><td>强</td><td>上午最强主线的触发点，华为海思 +8.68%、常山北明与拓维信息 3 板</td></tr><tr><td>华为昇腾算力链走出 3 连板、4 连板与 20cm 涨停（11:30 上海证券报）</td><td>中</td><td>媒体端确认主线成立，但报道是结果不是原因，不构成新的买入理由</td></tr><tr><td>沪深北交易所融资保证金比例下限降至 80%，今日施行（06:18 上海证券报、09:22 证券日报）</td><td>强</td><td>政策已落地，但券商中位 -0.29%，未转化为金融买盘</td></tr><tr><td>上交所终止审核湘财股份换股吸收合并大智慧（09:46 每日经济新闻）</td><td>弱</td><td>券商并购主题受挫，与国盛证券炸板同向，压制券商情绪</td></tr><tr><td>创业板算力 ETF 华夏（158041）盘中成交额居同类第一，成分股软通动力 +12.58%（11:26 每经）</td><td>中</td><td>单只 ETF 的成交不代表性资金整体偏好，仅作算力关注度旁证</td></tr></tbody></table></div></section><section><h2>⚠️ 风险提示</h2><ul><li>宽度已在极值区：全A 上涨占比 88.1%，2 板以上 105 只集中在算力与机器人，一旦龙头开板缺第二梯队承接（炸板 15 只中含证券 1 只）</li><li>集中度过高：常山北明封单 35.13 亿约占东财华为概念净额 46%，板块强度对这一只依赖过大，不构成完整宽度</li><li>权重失血：沪深300 仅 +0.86%，权重股与 HS300 合计净流出约 85 亿，指数上行缺承接方</li><li>口径风险：涨停 157（东财不含 ST）与 180（新浪含 ST 与北证）并存，跌停以新浪估算 3 只替代东财 0 条返回，本文家数均注明口径，不做跨源差值</li></ul></section><section><h2>🔭 下午观察</h2><ul><li>炸板率：当前 8.7%（15/172），14:00 复查，升破 15% 则上午宽度反转只是半日现象</li><li>上证 3650 与沪市量能：11:30 收 3655.31、沪市 6916 亿；14:00 跌破 3650 且沪市午后不足上午六成，判定回吐</li><li>券商与中特估中位：-0.29% / +0.06%，14:00 两项仍为负则权重不接力，指数上限受限</li><li>算力链高度：2 板以上 105 只，14:00 看是否新增 3 板以上且常山北明不开板</li><li>全天成交额模型：上午 14761 亿，按上午占全天 0.59—0.62（11-23 实测 0.590；11-27 的 0.460 属午后二次放量离群值）推算 2.38—2.50 万亿，假设午后量能不低于上午六成</li></ul></section><details><summary>逐项核对依据</summary><ul><li>📊 指数全景 · 1　<a href="#source-S1">11:30 快照</a>；<a href="#source-S2">东财板块资金</a></li><li>📊 指数全景 · 2　<a href="#source-S1">11:30 快照</a></li><li>📊 指数全景 · 3　<a href="#source-S1">11:30 快照</a></li><li>📊 指数全景 · 4　<a href="#source-S1">11:30 快照</a></li><li>📊 指数全景 · 5　<a href="#source-S1">11:30 快照</a></li><li>📊 指数全景 · 6　<a href="#source-S1">11:30 快照</a>；<a href="#source-S2">东财板块资金</a></li><li>📊 指数全景 · 7　<a href="#source-S1">11:30 快照</a></li><li>📊 指数全景 · 8　<a href="#source-S1">11:30 快照</a></li><li>📊 指数全景 · 9　<a href="#source-S1">11:30 快照</a></li><li>🔥 涨停板与主线分布 · 1　<a href="#source-S1">11:30 快照</a>；<a href="#source-S8">新闻·算力</a></li><li>🔥 涨停板与主线分布 · 2　<a href="#source-S1">11:30 快照</a></li><li>🔥 涨停板与主线分布 · 3　<a href="#source-S1">11:30 快照</a></li><li>🔥 涨停板与主线分布 · 4　<a href="#source-S1">11:30 快照</a></li><li>🔥 涨停板与主线分布 · 5　<a href="#source-S1">11:30 快照</a></li><li>🔥 涨停板与主线分布 · 6　<a href="#source-S1">11:30 快照</a></li><li>🔥 涨停板与主线分布 · 7　<a href="#source-S1">11:30 快照</a></li><li>🔥 涨停板与主线分布 · 8　<a href="#source-S1">11:30 快照</a></li><li>🔻 跌停板 · 1　<a href="#source-S7">全A宽度</a>；<a href="#source-S1">11:30 快照</a></li><li>🔻 跌停板 · 2　<a href="#source-S7">全A宽度</a></li><li>🔻 跌停板 · 3　<a href="#source-S1">11:30 快照</a>；<a href="#source-S7">全A宽度</a></li><li>🔻 跌停板 · 4　<a href="#source-S1">11:30 快照</a></li><li>💰 主力资金 TOP10 · 1　<a href="#source-S2">东财板块资金</a></li><li>💰 主力资金 TOP10 · 2　<a href="#source-S2">东财板块资金</a></li><li>💰 主力资金 TOP10 · 3　<a href="#source-S2">东财板块资金</a></li><li>💰 主力资金 TOP10 · 4　<a href="#source-S2">东财板块资金</a></li><li>💰 主力资金 TOP10 · 5　<a href="#source-S2">东财板块资金</a></li><li>💰 主力资金 TOP10 · 6　<a href="#source-S2">东财板块资金</a></li><li>💰 主力资金 TOP10 · 7　<a href="#source-S2">东财板块资金</a></li><li>💰 主力资金 TOP10 · 8　<a href="#source-S2">东财板块资金</a></li><li>💰 主力资金 TOP10 · 9　<a href="#source-S2">东财板块资金</a></li><li>💰 主力资金 TOP10 · 10　<a href="#source-S2">东财板块资金</a></li><li>🧠 结构分析 · 1　<a href="#source-S2">东财板块资金</a></li><li>🧠 结构分析 · 2　<a href="#source-S1">11:30 快照</a></li><li>🧠 结构分析 · 3　<a href="#source-S4">成分集中度A</a>；<a href="#source-S5">成分集中度B</a>；<a href="#source-S2">东财板块资金</a></li><li>🧠 结构分析 · 4　<a href="#source-S6">券商国企中位</a>；<a href="#source-S1">11:30 快照</a></li><li>📰 午间重要消息 · 1　<a href="#source-S8">新闻·算力</a></li><li>📰 午间重要消息 · 2　<a href="#source-S8">新闻·算力</a></li><li>📰 午间重要消息 · 3　<a href="#source-S9">新闻·两融</a></li><li>📰 午间重要消息 · 4　<a href="#source-S9">新闻·两融</a></li><li>📰 午间重要消息 · 5　<a href="#source-S8">新闻·算力</a></li><li>⚠️ 风险提示 · 1　<a href="#source-S7">全A宽度</a>；<a href="#source-S1">11:30 快照</a></li><li>⚠️ 风险提示 · 2　<a href="#source-S1">11:30 快照</a>；<a href="#source-S2">东财板块资金</a></li><li>⚠️ 风险提示 · 3　<a href="#source-S1">11:30 快照</a>；<a href="#source-S2">东财板块资金</a></li><li>⚠️ 风险提示 · 4　<a href="#source-S1">11:30 快照</a>；<a href="#source-S7">全A宽度</a></li><li>🔭 下午观察 · 1　<a href="#source-S1">11:30 快照</a></li><li>🔭 下午观察 · 2　<a href="#source-S1">11:30 快照</a></li><li>🔭 下午观察 · 3　<a href="#source-S6">券商国企中位</a>；<a href="#source-S4">成分集中度A</a></li><li>🔭 下午观察 · 4　<a href="#source-S1">11:30 快照</a></li><li>🔭 下午观察 · 5　<a href="#source-S1">11:30 快照</a></li></ul></details><section><h2>补充：沪深宽度与概念板块资金</h2><p>09:40 沪深两市上涨 2,048 家，下跌 2,978 家。上证50为 2827.33 点。 <a class="source-ref" href="#source-TDX0940">通达信沪深综指五分钟切片 09:40</a></p><p>11:30 沪深两市上涨 4,473 家，下跌 685 家。上证50为 2847.42 点。 <a class="source-ref" href="#source-TDX1130">通达信沪深综指五分钟切片 11:30</a></p><p>截至本机 11:25:01 采样，东财 562 个概念板块中，日内累计主力净额最高的三个为昨日高振幅（+186.24 亿元）、融资融券（+148.35 亿元）、最近多板（+110.55 亿元），最低的三个为深证100R（-60.03 亿元）、权重股（-53.80 亿元）、HS300_（-45.14 亿元）。板块成分有重叠，各板块金额不能相加。 <a class="source-ref" href="#source-EM1130">东财概念板块累计主力净额</a></p></section><section><h2>前期判断复核</h2><p>最近最多20条已评估预判：兑现 13 / 部分 1 / 落空 4 / 未触发 0 / 待核 2。</p><p>描述性兑现率 72.22%；部分兑现计入分母、不计为命中。这不是收益率或未来成功概率。</p><div class="table-wrap"><table><thead><tr><th>登记时刻/截止</th><th>原判断与判据</th><th>结果与原因</th></tr></thead><tbody><tr><td>2026-11-26T00:09:49.799464+08:00<br>2026-11-26T15:00:00+08:00</td><td>防御带承接在 11-26 放大：白酒与新零售当日主力净额合计升至 +50 亿元以上<br>2026-11-26 收盘，白酒板块净额 + 新零售板块净额合计 ≥ +50 亿元</td><td>miss<br>收盘白酒 +0.35 亿元、新零售 +6.01 亿元，合计 +6.36 亿元，远低于 +50 亿元门槛；两者同为正值故 invalidation 未触发，但承接放大不成立，防御带没有成为资金主承接方向。</td></tr><tr><td>2026-11-26T00:09:50.476315+08:00<br>2026-11-26T15:00:00+08:00</td><td>中京电子（002579）在 11-26 缩量晋级 6 板，接力高度不因今日尾盘末封而断<br>2026-11-26 收盘涨停（连板数升至 6），且当日成交额低于 11-25 的成交额</td><td>miss<br>中京电子 002579 收盘 +7.91%、收 19.23 元，未封涨停，连板停在 5 板，晋级 6 板不成立；当日亦未收跌超 5%，故 invalidation 的极端条件未触发，属高度未晋级而非崩塌。</td></tr><tr><td>2026-11-26T08:04:35.826286+08:00<br>2026-11-26T15:00:00+08:00</td><td>缩量减仓而非流动性断裂，今日收盘跌停家数应从 49 只收敛到 30 只以内；若继续扩张到 49 只以上，则昨日「减仓不是断裂」的定性被推翻，改记去杠杆延续。<br>2026-11-26 收盘横截面（TQLEX 全样本口径）取 limit_down：≤30 记 hit；31—49 记 partial；&gt;49 记 miss。</td><td>hit<br>收盘 TQLEX 全样本横截面跌停 8 只，落在 &lt;=30 的 hit 区间（精确板价口径，与 11-25 的 49 只同源同法）；跌停潮消退成立，缩量减仓的定性未被推翻。</td></tr><tr><td>2026-11-26T11:57:37.483396+08:00<br>2026-11-26T15:00:00+08:00</td><td>上午的通信—元件主线不是一日游：收盘 CPO（880656）成分上涨占比仍守 70% 且成分中位为正，通信技术主力净额站上 80 亿元，三项同向则主线延续到收盘。<br>15:00 收盘用与 11:30 完全相同的 CPO 880656 成分集合（184 只，board_members_1130.json 口径）重算收盘价相对昨收的上涨占比与中位数；占比 ≥70% 且中位 ≥0 记 hit，占比 65%—70% 或中位转负记 partial，占比 &lt;65% 记 miss。通信技术主力净额跌破 40 亿元时，hit 一律降为 partial。</td><td>miss<br>用与 11:30 完全相同的 CPO 880656 成分集合（声明 184 只、有价 179 只）重算：上涨 107 只、占比 59.8%，低于 65% 的 miss 线；中位虽由 -0.09% 回正到 +0.66%，通信技术净额 78.60 亿元也高于 40 亿元降级线，但占比一项直接判 miss。三项里两项未达 hit 门槛（占比 59.8%&lt;70%、净额 78.60&lt;80），主线延续只兑现了「中位回正」一项。</td></tr><tr><td>2026-11-26T11:57:38.143705+08:00<br>2026-11-26T15:00:00+08:00</td><td>上午从 3490.15 高开一路回落到 3475.46 是获利了结而非破位：收盘上证指数仍站在 3470 上方，今开缺口的回补不演变为趋势下破。<br>15:00 取上证指数（000001）收盘点位：≥3470.00 记 hit，3465.00—3469.99 记 partial，&lt;3465.00 记 miss。辅以全天成交额，若收盘成交额低于 1.20 万亿元而指数仍在 3470 上方，hit 保持但需在理由中标明为缩量守位。</td><td>hit<br>上证 000001 收 3476.88，落在 &gt;=3470 的 hit 区间；全天成交 13173.7 亿元（1.3174 万亿）高于 1.20 万亿元的缩量条款阈值，故该条款未触发，hit 不附加缩量标注。但相对 11-25 的 13831.0 亿元收缩 4.8%，与上午「缩量修复」的判断方向一致。</td></tr><tr><td>2026-11-26T11:57:38.749673+08:00<br>2026-11-26T15:00:00+08:00</td><td>赚钱效应的修复能撑到收盘：涨停家数维持 45 只以上、炸板率不升破 40%，且 2 板以上家数较上午的 10 家扩容，则宽度修复不是早盘一次性冲高。<br>15:00 收盘涨停池统计：涨停 ≥45 只且炸板率 zb/(zt+zb) &lt;40% 记 hit；涨停 40—44 只或炸板率 40%—45% 记 partial；涨停 &lt;40 只或炸板率 ≥45% 记 miss。另核 2 板及以上家数，未扩容则 hit 降为 partial。</td><td>hit<br>收盘东财 push2ex 涨停 65 只（&gt;=45）、炸板 29 只、炸板率 30.9%（&lt;40%），均落在 hit 区间；2 板及以上 14 家，较上午 10 家扩容，hit 不降级为 partial。</td></tr><tr><td>2026-11-26T15:53:55.205599+08:00<br>2026-11-27T15:00:00+08:00</td><td>农业链的宽度扩散不是一日轮动：11-27 收盘水产品（880903）、种业（880710）、化肥（880618）、粮食（880626）四块成分中位同时为正且上涨占比均不低于 60%，则今日的主线切换成立。<br>11-27 收盘按同 boards_constituents 成员集合、同 TQLEX 横截面口径重算四块 median 与 up_ratio：四块中位全 &gt;0 且占比全 &gt;=60% 记 hit；2—3 块达标记 partial；&lt;=1 块达标记 miss。</td><td>partial<br>判据为「四块中位全 &gt;0 且占比全 &gt;=60% 记 hit；2—3 块达标记 partial」。种业、化肥、粮食三块条件全满足，水产品中位为负且占比 41.7%，落在 partial 档。水产品只有 12 只有价，按低样本处理，不据此判退潮。</td></tr><tr><td>2026-11-26T15:53:55.808862+08:00<br>2026-11-27T15:00:00+08:00</td><td>CPO（880656）用今日同 184 只成分集合重算，11-27 收盘上涨占比能从 59.8% 收复 65%，则光通信的资金与宽度重新同向。<br>11-27 收盘同集合重算 up_ratio 与 median：占比 &gt;=65% 且中位 &gt;=0 记 hit；60%—64.9% 记 partial；&lt;60% 记 miss。通信技术主力净额跌破 40 亿元时 hit 降为 partial。</td><td>hit<br>判据为占比 &gt;=65% 且中位 &gt;=0 记 hit，且通信技术主力净额跌破 40 亿元时降级。实际占比 99.4%、中位 +10.02%，净额 426.93 亿元远高于 40 亿元门槛，无降级条件，记 hit。</td></tr><tr><td>2026-11-26T15:53:56.400596+08:00<br>2026-11-27T15:00:00+08:00</td><td>跌停从 49 只收敛到 8 只后不会立刻反弹：11-27 收盘跌停仍压在 15 只以内且涨停不低于 45 只，则修复延续。<br>11-27 收盘 TQLEX 全样本 limit_down &lt;=15 且东财 push2ex 涨停 &gt;=45 记 hit；跌停 16—30 只或涨停 40—44 只记 partial；跌停 &gt;30 只或涨停 &lt;40 只记 miss。</td><td>hit<br>判据为 limit_down &lt;=15 且涨停 &gt;=45 记 hit。跌停 1 只、涨停 435 只，两项远超门槛，记 hit。</td></tr><tr><td>2026-11-26T23:18:49.454113+08:00<br>2026-11-27T15:00:00+08:00</td><td>黄金与稀缺资源是分散买入而非单票拉抬：11-27 收盘两块 top3 涨幅贡献均不升破 40%，且至少一块成分中位涨幅仍为正，今日的干净宽度不是单日偶然。<br>11-27 收盘按 boards_constituents 同 6 位成分（黄金 880521、稀缺资源 880505）重算：两块 top3 贡献均 &lt;40% 且至少一块中位 &gt;0 记 hit；仅满足其一记 partial；两块 top3 均 ≥40% 或两块中位均 ≤0 记 miss。</td><td>hit<br>判据为两块 top3 贡献均 &lt;40% 且至少一块中位 &gt;0 记 hit。两块贡献 6.94% 与 8.44% 均远低于 40%，中位同时为正，宽度是整板行为而非单票拉抬，记 hit。有价成分均超过 40 只，不触发 unresolved 条款。</td></tr><tr><td>2026-11-26T23:18:48.856918+08:00<br>2026-11-27T15:00:00+08:00</td><td>光互联簇的 30 日窗口仍在失血：11-27 收盘八席波段累计逐席相加不会翻正，今日 −459.6 亿与单日 +436.3 亿的错位说明这是脉冲而非中期资金反转。<br>11-27 收盘按 hist_metrics 同 8 个代码（BK1650/BK0714/BK1128/BK1136/BK0922/BK1794/BK1134/BK0877）取 [5] 波段累计净额逐席相加：&lt;0 记 hit；0 至 +100 亿记 partial；&gt;+100 亿记 miss。概念重叠不重复加权。</td><td>unresolved<br>判据要求八席波段累计逐席相加，属 30 日窗口指标，只有雷达 hist_metrics 提供。缺失即按 invalidation 记 unresolved，不做部分加总替代，也不以单日净额推断。</td></tr><tr><td>2026-11-26T23:18:48.140359+08:00<br>2026-11-27T15:00:00+08:00</td><td>缩量换座而非增量入场：11-27 收盘评分榜前 30 席单日主力净额合计不会超过今日 237.4 亿的两倍，即不超过 474.8 亿；今日八席逐席 436.3 亿属榜尾杀回榜首的换座，不是新钱进场。<br>11-27 收盘按雷达 hist_metrics 同口径（ISO 日期键、[0]rank≤30、[6]=单日净额、单位亿元）求和：≤474.8 亿记 hit；474.8—700 亿记 partial；&gt;700 亿记 miss。</td><td>unresolved<br>判据要求按 hist_metrics 同口径（[0]rank&lt;=30、[6]单日净额、单位亿元）求 11-27 前 30 席合计，该数据本轮不存在。不用单日板块净额或盘中快照替代，避免口径混排，记 unresolved。待 16:30 雷达落地后可用同一脚本复核。</td></tr><tr><td>2026-11-27T11:48:51.736962+08:00<br>2026-11-27T15:00:00+08:00</td><td>华为鸿蒙生态的宽度能撑到收盘，不是上午的单日脉冲：收盘时华为鸿蒙概念成分股中位涨幅仍不低于 4%、上涨占比不低于 90%，即 11:30 的成员级宽度（中位 +5.15%、占比 100%）只允许小幅收敛。<br>收盘按与 11:30 同一份成分清单（通达信 880722 华为鸿蒙）配新浪收盘价重算：中位涨幅 ≥4% 且上涨占比 ≥90% 记 hit；中位 2%—4%（含 2%）或占比 70%—90% 记 partial；中位 &lt;2% 或占比 &lt;70% 记 miss。两项落在不同档位时取较低档。</td><td>hit<br>判据为中位 &gt;=4% 且占比 &gt;=90% 记 hit。实际中位 9.76%、占比 99.6%，两项同时超过门槛，记 hit。有效报价 246 只，不触发 unresolved 条款。</td></tr><tr><td>2026-11-27T11:48:52.515474+08:00<br>2026-11-27T15:00:00+08:00</td><td>权重反向走不会把指数拖回去：上证综指收盘不低于午盘的 3486.758 点，上午 0.28% 的涨幅不被午后回吐，权重与题材的背离停留在结构层面而不演变为指数层面的回落。<br>收盘上证综指 ≥3486.758 记 hit；3470.00—3486.758（不含 3486.758）记 partial；&lt;3470.00 记 miss。货币金融服务收盘跌幅较 -2.09% 收窄只作加强说明，不改变按指数档位的判定。</td><td>hit<br>判据为收盘 &gt;=3486.758 记 hit。实际 3606.49，高出 3.43%，午后不仅未回吐，反而扩大涨幅，记 hit。</td></tr><tr><td>2026-11-27T11:48:53.171806+08:00<br>2026-11-27T15:00:00+08:00</td><td>上午的放量能在午后延续：两市全天成交额达到 1.43 万亿元以上，量能对扩散形成支撑；上午 9205.2 亿按 0.614—0.619 的上午占比线性推算约 1.49 万亿，只要午后不显著缩量即可成立。<br>收盘两市成交额（沪+深，新浪/通达信同一口径）≥14300 亿元记 hit；13500—14300 亿元（含 13500）记 partial；&lt;13500 亿元记 miss。</td><td>hit<br>判据为 &gt;=14300 亿元记 hit。实际 19998.0 亿元，同口径沪+深合计，无需降级，记 hit。</td></tr><tr><td>2026-11-27T08:07:36.435756+08:00<br>2026-11-27T15:00:00+08:00</td><td>农业与资源的低位轮动至少延续一日：11-27 收盘水产品、种业、化肥、粮食四块中，至少三块的成分中位涨幅为正且上涨占比过半，昨日四块同时转正不是收盘瞬间的假象。<br>11-27 收盘按 boards_constituents 同 6 位成分（880903 水产品、880710 种业、880618 化肥概念、880626 粮食概念）重算：满足 median&gt;0 且 up_ratio&gt;50 的块数≥3 记 hit；恰为 2 块记 partial；≤1 块记 miss。</td><td>hit<br>判据为达标块数 &gt;=3 记 hit。剔除低样本的水产品（12 只有价，未达 8 只剔除线但仍在样本内）后剩余 3 块全部达标，块数仍为 3，记 hit。</td></tr><tr><td>2026-11-27T08:07:37.021943+08:00<br>2026-11-27T15:00:00+08:00</td><td>分化修复不是一日反抽：11-27 收盘全 A 上涨家数占比将回到 40% 以上（较 11-26 的 32.2% 回升），指数平、个股跌的错位至少修复一半，而不是继续在 30% 附近徘徊。<br>11-27 收盘按 close_breadth 同口径全样本重算 up_ratio：≥40 记 hit；32.2—40 之间（含 32.2）记 partial；&lt;32.2 记 miss。只用全样本 complete 口径，不用指数成分近似。</td><td>hit<br>判据为 up_ratio &gt;=40 记 hit，且 complete 样本须 &gt;=5000 只。complete 5219 只满足样本要求，占比 96.3% 远超 40%，记 hit。</td></tr><tr><td>2026-11-27T08:07:35.748424+08:00<br>2026-11-27T15:00:00+08:00</td><td>算力硬件是主动建仓而非单日脉冲：11-27 收盘 CPO 概念（880656）成分上涨占比不会跌破 55%，且成分中位涨幅不为负，昨日尾盘再进 17.7 亿不是一次性换手。<br>11-27 收盘按 boards_constituents 同 6 位成分（880656 CPO 概念）重算 up_ratio 与 median：up_ratio≥55 且 median≥0 记 hit；up_ratio 落在 45—55 区间，或 up_ratio≥55 但 median&lt;0，两项只达一项记 partial；up_ratio&lt;45 记 miss。</td><td>hit<br>判据为 up_ratio&gt;=55 且 median&gt;=0 记 hit。占比 99.4%、中位 +10.02%，两项同时满足，有价成分 179 只超过 100 只下限，记 hit。</td></tr><tr><td>2026-11-30T08:09:21.629982+08:00<br>2026-11-30T10:00:00+08:00</td><td>11-27 宽度已到 96.3% 饱和极值，今日盘前的主要待验项是高度而非指数，10:00 时点连板家数能否由 26 只向 52 只扩张一半以上，决定这是梯队启动还是一日脉冲。<br>2026-11-30 10:00 时点涨停池内 2 板以上（连板数 lbc&gt;=2）家数 ≥ 52 只记为兑现；27—51 只记部分兑现；≤ 26 只记落空。</td><td>hit<br>判据为 10:00 时点连板家数≥52 即兑现。用 push2ex 涨停池的首封时间（fbt_sec≤36000）筛出 10:00 前已封板者再按连板数过滤，得 68 只，即使按最保守下限也高于 52，方向与门槛双双满足，记兑现。该读法是下限而非精确时点值：10:00 前曾封板、其间炸板后又回封的个股首封时间会被刷新，故实际时点家数只会更高，不影响判定。</td></tr><tr><td>2026-11-30T08:09:22.415614+08:00<br>2026-11-30T11:30:00+08:00</td><td>融资保证金下限今日起由 100% 降至 80%，两融最直接受益的券商与中特估在 11-27 反而是全场最弱一档（中特估中位 +1.89%、上涨占比 67.3%），11:30 前能否由弱转平是检验 4000 亿边际买盘是否真实存在的最短路径。<br>2026-11-30 11:30 券商板块中位涨幅与中特估板块中位涨幅均不低于当日上证涨幅记为兑现；仅一项不低于记部分兑现；两项均跑输上证记落空。</td><td>miss<br>判据要求券商中位与中特估中位均不低于上证涨幅才算接住两融新规的边际买盘，仅一项为部分兑现。实测两项中位都在 0 附近、上涨占比不足一半，与「由弱转平」的原判断方向相反；按判据两项均跑输，记落空。券商口径为代理：本地板块清单无独立券商板块，改用证监会行业「资本市场服务」（含证券期货），并以央企50 中位 -0.26%、国企改革 中位 +0.52% 作旁证，三套读法一致指向金融权重未承接。</td></tr></tbody></table></div></section><section><h2>观察条件</h2><div class="table-wrap"><table><thead><tr><th>触发条件</th><th>当前状态</th><th>复查时点</th><th>判断调整</th><th>证据</th></tr></thead><tbody><tr><td>涨停池炸板率 ≤10%</td><td>11:30 已封 157、炸板 15，炸板率 8.7%</td><td>14:00</td><td>升破 15% 则上午宽度反转只是半日现象</td><td><a class="source-ref" href="#source-S1">11:30 快照</a></td></tr><tr><td>上证守住 3650，沪市午后量能不低于上午六成</td><td>11:30 上证 3655.31，沪市 6916 亿</td><td>14:00</td><td>跌破 3650 且量能萎缩则回吐上午涨幅</td><td><a class="source-ref" href="#source-S1">11:30 快照</a></td></tr><tr><td>券商与中特估板块中位转正</td><td>券商 -0.29%、中特估 +0.06%，均跑输上证 +1.35%</td><td>14:00</td><td>仍为负则权重不接力，指数上限受限</td><td><a class="source-ref" href="#source-S6">券商国企中位</a> <a class="source-ref" href="#source-S4">成分集中度A</a></td></tr></tbody></table></div></section><section><h2>可能路径</h2><div class="table-wrap"><table><thead><tr><th>情景</th><th>可观察条件</th><th>研究判断</th><th>证据</th></tr></thead><tbody><tr><td>接力延续</td><td>炸板率&lt;10% 且 2 板以上家数继续增加</td><td>宽度已在极值区，指数补涨空间取决于权重能否跟上，否则横盘消化</td><td><a class="source-ref" href="#source-S1">11:30 快照</a> <a class="source-ref" href="#source-S7">全A宽度</a></td></tr><tr><td>高位分歧</td><td>常山北明开板且炸板率&gt;15%</td><td>半日脉冲结束，回吐上午一半涨幅，宽度快速回落</td><td><a class="source-ref" href="#source-S1">11:30 快照</a></td></tr><tr><td>权重补涨</td><td>券商与中特估中位转正且成交继续放大</td><td>才具备站上 3700 的条件，否则只是题材单腿走路</td><td><a class="source-ref" href="#source-S6">券商国企中位</a> <a class="source-ref" href="#source-S2">东财板块资金</a></td></tr></tbody></table></div></section><section><h2>已用其他来源核对</h2><table><tr><th>字段</th><th>对判断的影响</th><th>截至</th><th>已查资料</th><th>说明</th></tr><tr><td>跌停家数与名单（东财口径）</td><td>东财 DTPool 返回 0 条，无法区分「无跌停」与「接口无数据」</td><td>11:30</td><td>改用新浪全A 5580 只估算：跌停 3 只，全部为 *ST，非 ST 股 0 跌停</td><td>两源涨跌停定义不同，不可混算</td></tr><tr><td>妙想涨停池</td><td>无影响，已用东财池替代</td><td>11:30</td><td>返回 mx_empty_result（接口已返回但查询无结果）</td><td>改用东财 push2ex 157 只，并用新浪全A 涨停 180 只交叉校验</td></tr></table></section><section><h2>统计口径说明</h2><table><tr><th>字段</th><th>对判断的影响</th><th>截至</th><th>已查资料</th><th>说明</th></tr><tr><td>个股级主力净流入</td><td>无法给出个股资金榜，主力资金栏改用东财概念板块累计净额</td><td>11:30</td><td>妙想与 NeoData 均因 cutoff 早于当前 12 分钟触发 8 分钟规则跳过；东财 push2 个股接口长期断连</td><td>改用同供应商板块口径，不做个股推断</td></tr><tr><td>券商板块独立成分表</td><td>券商中位以证监会行业「资本市场服务」代理，含期货与多元金融</td><td>11:30</td><td>并用央企50 中位 -0.26%、国企改革中位 +0.52% 作旁证，三套读法同向</td><td>本地板块清单 269 个中无独立券商板块</td></tr><tr><td>涨跌停三源口径</td><td>涨停 157（东财不含 ST）/ 180（新浪估算含 ST 与北证）并存</td><td>11:30</td><td>两源差 23 只，主要为 ST 与北交所标的</td><td>正文涨停家数一律用东财 push2ex 口径，全A 宽度用新浪口径</td></tr><tr><td>板块成分与价格跨供应商</td><td>集中度用通达信成分×新浪价格，或新浪同名板块，与东财板块名不可比</td><td>11:30</td><td>同一方向另用东财涨幅与净额交叉看，结论一致</td><td>正文所有中位数均标注来源，不做跨源差值比较</td></tr></table></section><section id="sources"><h2>资料来源</h2><p id="source-S1"><b>S1 盘中快照 11:30（index/amount/breadth/zt）</b><br>D:\库\Desktop\投资小龙虾\分析报告汇总\2026-11-30\_raw\intraday_1130.json<br>indices; amount; breadth; zt.zt(157); zt.zb(15); limit_counts · 已核对交易日与 11:30 时点，channel=sina 回落</p><p id="source-S2"><b>S2 东财概念板块 562 只涨幅与累计主力净额</b><br>D:\库\Desktop\投资小龙虾\分析报告汇总\2026-11-30\_raw\em_boards_1130.json<br>boards[] 562 项 chg/net_yi；retrieved_at 11:52（午休冻结，读数即 11:30） · 同供应商同 code 取 f3 与 f62，非跨源拼接</p><p id="source-S3"><b>S3 新浪板块榜（概念172/行业84/地域31）</b><br>D:\库\Desktop\投资小龙虾\分析报告汇总\2026-11-30\_raw\sina_boards.json<br>groups.concept/industry/area · 11:44 重跑生成，休市期读数</p><p id="source-S4"><b>S4 通达信成分×新浪价 11:30 集中度（7 块）</b><br>D:\库\Desktop\投资小龙虾\分析报告汇总\2026-11-30\_raw\board_members_1130.json<br>boards[] 存储芯片/信创/光刻机/先进封装/华为海思/国产软件/中特估 · 成分来自 boards_constituents.json，价格为新浪 11:30 冻结价</p><p id="source-S5"><b>S5 新浪同名板块 11:30 集中度（9 块）</b><br>D:\库\Desktop\投资小龙虾\分析报告汇总\2026-11-30\_raw\board_members_sina_1130.json<br>华为海思/国产软件/华为概念/华为鸿蒙/信息安全/本月解禁/煤炭开采/货币金融/宽带提速 · 成分与价格同源新浪，用于交叉校验 S4</p><p id="source-S6"><b>S6 券商与国企板块 11:30 中位（预判核验）</b><br>D:\库\Desktop\投资小龙虾\分析报告汇总\2026-11-30\_raw\board_members_sina_broker.json<br>券商(资本市场服务) median -0.29；央企50 -0.26；国企改革 0.52；融资融券 0.0 · 用于核销 20261130-morning-broker-takeover</p><p id="source-S7"><b>S7 新浪全A 5580 只宽度与涨跌停估算</b><br>D:\库\Desktop\投资小龙虾\分析报告汇总\2026-11-30\_raw\full_a_1130.json<br>breadth(up 4798/down 649/flat 132/up_ratio 88.1); limit_down_members(3); stocks[] · 休市期读取=11:30 冻结态，含北交所与 ST</p><p id="source-S8"><b>S8 妙想新闻·华为算力链</b><br>D:\库\Desktop\投资小龙虾\分析报告汇总\2026-11-30\_raw\mx_news_huawei.json<br>rows[] 11:06:52 东财研究中心、11:30:36 上海证券报、09:30:11 金融界、11:26:31 每经 · 均为 11:40 前发布，含发布时间戳</p><p id="source-S9"><b>S9 妙想新闻·两融新规施行</b><br>D:\库\Desktop\投资小龙虾\分析报告汇总\2026-11-30\_raw\mx_news_margin.json<br>rows[] 06:18:00 上海证券报、09:22:00 证券日报、09:46:36 每日经济新闻、00:00:00 经济参考报 · 均为 11:40 前发布，含发布时间戳</p><p id="source-S10"><b>S10 09:40 快照（宽度与成交额对照）</b><br>D:\库\Desktop\投资小龙虾\分析报告汇总\2026-11-30\_raw\intraday_0940.json<br>indices; amount(4270.4); breadth · 用于与 11:30 同口径对照，同为当日实时采集</p><p id="source-TDX0940"><b>TDX0940 通达信沪深综指五分钟切片 09:40</b><br>D:\库\Desktop\投资小龙虾\分析报告汇总\2026-11-30\_raw\沪深切片_0940.json<br>通达信沪深综指五分钟切片 09:40 · 已核对交易日及时间</p><p id="source-TDX1130"><b>TDX1130 通达信沪深综指五分钟切片 11:30</b><br>D:\库\Desktop\投资小龙虾\分析报告汇总\2026-11-30\_raw\沪深切片_1130.json<br>通达信沪深综指五分钟切片 11:30 · 已核对交易日及时间</p><p id="source-EM1130"><b>EM1130 东财概念板块累计主力净额</b><br>D:\库\Desktop\投资小龙虾\分析报告汇总\2026-11-30\_raw\板块资金采样\1125.json<br>东财概念板块累计主力净额 · 已核对交易日及时间</p></section></main><footer>基于所列证据形成研究观察；事实、推断与缺口分别呈现。页面渲染及结构检查不核实全部外部事实。</footer></body></html>
