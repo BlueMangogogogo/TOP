@@ -1,11 +1,11 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>仓位计算 · 离线复算</title>
-<style>*{box-sizing:border-box}body{max-width:950px;margin:36px auto;padding:0 18px;background:#f3f5f7;color:#183046;font:16px/1.65 system-ui,sans-serif}h1{font-size:28px}h2{font-size:19px}section{background:white;padding:16px 24px;border-radius:12px;margin:14px 0}fieldset{border:0;padding:0;display:flex;flex-wrap:wrap;gap:12px}label{display:grid;font-size:14px;color:#415565}input,select{width:145px;padding:7px;border:1px solid #b5c3cd;border-radius:5px;font:inherit}output{display:block;margin:15px 0 5px;font-weight:650;white-space:pre-line}small{color:#526475}a{color:#285c7c}</style>
-<h1>仓位计算 · 离线复算</h1><p>输入框内为虚构示例。每次改动都会重算，关闭页面即结束。</p>
-<section><h2>A股开仓</h2><fieldset><label>账户金额（元）<input id="equity" type="number" value="100000"></label><label>单笔风险（%）<input id="risk" type="number" step="any" value="1"></label><label>开仓价（元）<input id="entry" type="number" step="any" value="20"></label><label>止损价（元）<input id="stop" type="number" step="any" value="19"></label><label>预设<select id="preset"><option value="4,10">勇气 B1</option><option value="1,5">勇气 B2</option><option value="2.5,6">敏感 B1</option><option value="1,3">敏感 B2</option></select></label></fieldset><output id="size"></output><small>原站 A 股模式按100股取整，最低显示100股。现金对照假设账户金额全部可用，同时限制风险预算。两种结果均未计费用或跳空。</small></section>
+<style>[hidden]{display:none!important}*{box-sizing:border-box}body{max-width:950px;margin:36px auto;padding:0 18px;background:#f3f5f7;color:#183046;font:16px/1.65 system-ui,sans-serif}h1{font-size:28px}h2{font-size:19px}section{background:white;padding:16px 24px;border-radius:12px;margin:14px 0}fieldset{border:0;padding:0;display:flex;flex-wrap:wrap;gap:12px}label{display:grid;font-size:14px;color:#415565}input,select{width:145px;padding:7px;border:1px solid #b5c3cd;border-radius:5px;font:inherit}output{display:block;margin:15px 0 5px;font-weight:650;white-space:pre-line}small{color:#526475}a{color:#285c7c}</style>
+<nav><a href="index.html">资金流</a>　<a href="dispersion.html">离散度</a>　<a href="amv.html">活跃度</a>　<a href="reports.html">研究</a>　<b>仓位计算</b>　<a href="simu.html">概率模拟</a></nav><h1>仓位计算 · 离线复算</h1><p>输入框内为虚构示例。每次改动都会重算，关闭页面即结束。</p>
+<section><h2>A股开仓</h2><fieldset><label>账户金额（元）<input id="equity" type="number" value="100000"></label><label>单笔风险（%）<input id="risk" type="number" step="any" value="1"></label><label>开仓价（元）<input id="entry" type="number" step="any" value="20"></label><label>止损输入<select id="stopMode"><option value="price">按价格</option><option value="percent">按跌幅</option></select></label><label id="stopLabel">止损价（元）<input id="stop" type="number" step="any" value="19"></label><label id="pctLabel" hidden>止损跌幅（%）<input id="stopPct" type="number" min="0" max="100" step="any" value="5"></label><label>预设<select id="preset"><option value="4,10">勇气 B1</option><option value="1,5">勇气 B2</option><option value="2.5,6">敏感 B1</option><option value="1,3">敏感 B2</option></select></label><label>脱离成本区（R）<input id="beR" type="number" min="0.1" step="0.1" value="4"></label><label>目标收益（R）<input id="goalR" type="number" min="0.1" step="0.1" value="10"></label></fieldset><p id="suggestion" hidden>概率模拟同步　<button id="applyHalf">半额</button>　<button id="applyFull">满额</button></p><output id="size"></output><small>原站 A 股模式按100股取整，最低显示100股。现金对照假设账户金额全部可用，同时限制风险预算。两种结果均未计费用或跳空。</small></section>
 <section><h2>出坑计算</h2><fieldset><label>坑口价<input id="topPrice" type="number" step="any" value="20"></label><label>坑底价<input id="bottom" type="number" step="any" value="16"></label><label>现价<input id="nowPrice" type="number" step="any" value="21"></label></fieldset><output id="pit"></output></section>
 <section><h2>回撤保护</h2><fieldset><label>开仓后最高价<input id="peak" type="number" step="any" value="24"></label><label>启动门槛（R）<input id="threshold" type="number" step="any" value="3"></label><label>允许回吐浮盈（%）<input id="giveback" type="number" step="any" value="35"></label></fieldset><output id="protect"></output><small>沿用上方开仓价与止损价。目标站先把实际盈亏比保留两位小数再判断启动。保护价按允许回吐的浮盈计算。</small></section>
-<p><a href="https://calc.onechartlab.com/">核对来源 · OneChart 仓位计算</a></p>
+<p><a href="https://calc.onechartlab.com/">多空杠杆试算与参考站原版 ↗</a></p>
 <script>
 function opening(equity,risk,entry,stop,breakeven,target){
   const distance=entry-stop,budget=equity*risk/100;
@@ -23,10 +23,13 @@ function protection(entry,stop,peak,threshold,giveback){
 }
 const element=id=>document.getElementById(id),num=id=>element(id).valueAsNumber;
 function render(){
-  const [equity,risk,entry,stop,top,bottom,now,peak,threshold,giveback]=['equity','risk','entry','stop','topPrice','bottom','nowPrice','peak','threshold','giveback'].map(num);
+  const [equity,risk,entry,stopInput,top,bottom,now,peak,threshold,giveback]=['equity','risk','entry','stop','topPrice','bottom','nowPrice','peak','threshold','giveback'].map(num);
+  const percentMode=element('stopMode').value==='percent';
+  element('pctLabel').hidden=!percentMode;element('stopLabel').hidden=percentMode;
+  const stop=percentMode?entry*(1-num('stopPct')/100):stopInput;
   const positive=(...values)=>values.every(v=>Number.isFinite(v)&&v>0);
-  if(positive(equity,risk,entry,stop)&&stop<entry&&risk<=100){
-    const r=opening(equity,risk,entry,stop,...element('preset').value.split(',').map(Number));
+  if(positive(equity,risk,entry,stop,num('beR'),num('goalR'))&&stop<entry&&risk<=100){
+    const r=opening(equity,risk,entry,stop,num('beR'),num('goalR'));
     element('size').textContent='原站口径 '+r.shares+' 股，金额 '+r.amount.toFixed(2)+' 元；按止损价成交将亏 '+r.loss.toFixed(2)+' 元（预算 '+r.budget.toFixed(2)+' 元）。\n现金与风险双约束 '+r.cashShares+' 股。脱离成本区触发价 '+r.trigger.toFixed(2)+' 元，目标价 '+r.goal.toFixed(2)+' 元。';
   }else element('size').textContent='请填有效正数，止损价应低于开仓价。';
   if(positive(top,bottom,now)&&bottom<top){const r=pitTarget(top,bottom,now);element('pit').textContent='坑深 '+r.depth.toFixed(2)+'%，对称目标价 '+r.goal.toFixed(2)+' 元，距现价 '+r.remaining.toFixed(2)+'%。';}
@@ -42,5 +45,24 @@ if(fraction>0 && fraction<=100 && ['B1','B2'].includes(input.get('point'))){
   element('risk').value=fraction;
   element('preset').selectedIndex=input.get('point')==='B1'?0:1;
 }
+function suggested(){
+  const point=element('preset').selectedIndex%2===0?'B1':'B2';
+  try{
+    const row=JSON.parse(localStorage.getItem('wb-simu-risk-'+point));
+    if(row && Number.isFinite(row.full)&&row.full>0&&row.full<=100&&row.half===row.full/2&&row.at<=Date.now()&&Date.now()-row.at<30*86400000)return row;
+  }catch{}
+}
+function showSuggestion(){
+  const row=suggested();element('suggestion').hidden=!row;
+  if(row)for(const [id,key] of [['applyHalf','half'],['applyFull','full']]){
+    const b=element(id);b.textContent=(key==='half'?'半额 ':'满额 ')+row[key].toFixed(2)+'%';
+    b.onclick=()=>{element('risk').value=row[key];render();};
+  }
+}
+function updateTargets(){
+  const [be,goal]=element('preset').value.split(',');element('beR').value=be;element('goalR').value=goal;render();
+}
+updateTargets();element('preset').addEventListener('change',()=>{updateTargets();showSuggestion();});window.addEventListener('pageshow',showSuggestion);window.addEventListener('storage',showSuggestion);
+showSuggestion();
 document.addEventListener('input',render);render();
 </script></html>
