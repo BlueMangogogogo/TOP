@@ -1,9 +1,20 @@
 {
-  "last_updated": "2026-11-30T08:09:53",
-  "total": 422,
-  "daily_count": 337,
+  "last_updated": "2026-11-30T09:26:24",
+  "total": 423,
+  "daily_count": 338,
   "industry_count": 85,
   "reports": [
+    {
+      "relative_path": "reports/2026-11-30/竞价快报.html",
+      "id": "2026-11-30-竞价快报",
+      "display_date": "11月30日",
+      "title": "竞价快报",
+      "category": "日常复盘",
+      "type": "daily",
+      "quality": "complete",
+      "size_kb": 27.4,
+      "date": "2026-11-30"
+    },
     {
       "relative_path": "reports/2026-11-30/盘前简报.html",
       "id": "2026-11-30-盘前简报",
