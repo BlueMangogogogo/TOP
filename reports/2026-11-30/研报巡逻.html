@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>11月30日 研报巡逻</title>
+<style>
+:root{--yellow:#ebb543;--yellow-light:#f7e8c5;--red:#c0392b;--red-light:#fdf0ef;--black:#1a1a1a;
+--gray-900:#2c2c2c;--gray-700:#555;--gray-500:#888;--gray-300:#bbb;--gray-100:#f0f0f0;--white:#fff;
+--font:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans SC",system-ui,sans-serif;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:var(--font);font-size:15px;line-height:1.75;color:var(--gray-900);background:var(--white);
+max-width:820px;margin:0 auto;padding:40px 28px 60px;-webkit-font-smoothing:antialiased;}
+header{border-bottom:3px solid var(--yellow);padding-bottom:20px;margin-bottom:28px;}
+header h1{font-size:24px;font-weight:700;color:var(--black);margin-bottom:6px;letter-spacing:.5px;}
+header .meta{font-size:13px;color:var(--gray-500);}header .meta span{margin-right:16px;}
+h2{font-size:18px;font-weight:700;color:var(--black);margin:32px 0 10px;padding-left:12px;border-left:4px solid var(--yellow);}
+h3{font-size:16px;font-weight:700;color:var(--gray-900);margin:22px 0 8px;}
+p{margin:8px 0;}
+.table-wrapper{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0 20px;border:1px solid var(--gray-300);border-radius:6px;}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:620px;}
+thead th{background:var(--yellow);color:var(--black);font-weight:700;padding:10px 12px;text-align:left;white-space:nowrap;border-bottom:2px solid #d4a734;}
+thead th:first-child{border-radius:5px 0 0 0;}thead th:last-child{border-radius:0 5px 0 0;}
+tbody td{padding:9px 12px;border-bottom:1px solid var(--gray-100);vertical-align:top;}
+tbody tr:nth-child(even){background:#fafafa;}tbody tr:hover{background:var(--yellow-light);}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;}
+.highlight{background:var(--yellow-light);border-left:4px solid var(--yellow);padding:12px 16px;margin:14px 0;border-radius:0 6px 6px 0;font-size:14px;}
+.warning{background:var(--red-light);border-left:4px solid var(--red);padding:12px 16px;margin:14px 0;border-radius:0 6px 6px 0;font-size:14px;color:#8b1a1a;}
+ul,ol{margin:8px 0 8px 20px;}li{margin:4px 0;}
+hr{border:none;border-top:1px solid var(--gray-100);margin:24px 0;}
+.tag{display:inline-block;background:var(--yellow-light);color:#8b6914;font-size:12px;font-weight:600;padding:2px 8px;border-radius:3px;margin:0 4px 4px 0;}
+.tag-red{background:var(--red-light);color:var(--red);}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--gray-100);font-size:12px;color:var(--gray-500);line-height:1.6;}
+strong{color:var(--black);}em{color:var(--gray-700);}
+.up{color:#c0392b;font-weight:700;margin-left:3px;}
+.down{color:#1e8449;font-weight:700;margin-left:3px;}
+@media (max-width:600px){body{padding:20px 14px 40px;font-size:14px;}header h1{font-size:20px;}h2{font-size:16px;}table{font-size:12px;}thead th,tbody td{padding:7px 8px;}}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>11月30日 研报巡逻</h1>
+  <div class="meta">
+    <span>目标日 2026-11-30（周一，交易日）</span><span>行情 cutoff 15:00</span>
+    <span>资讯 cutoff 22:30</span><span>生成 2026-11-30 22:38:59</span>
+  </div>
+</header>
+
+<div class="highlight">
+  <strong>状态：</strong>22:30 档正常出稿；行情 15:00 收盘、研报截至 22:30；质量 complete，缺口见第八节。
+</div>
+
+<h2>一、口径与校验</h2>
+<p><strong>门禁：</strong>radar-em 清单 as_of=20261130、quality=complete、validated=true，sha256 <code>4f582faa…</code> 与页面逐字节一致；hist_metrics.json 含当日键，46 观测日、482 板（前日 474、新增 8 个 BK）。<strong>榜单：</strong>按 score（字段 4）降序取 30 席，分值无重复，code 键与 name 键名次一致；avgInflow 全为 null，留空不填 0。<strong>证据：</strong>亿信 report 通道 13 次全 success，175 条去重 154 条，只有标题与摘要、无 link，作二手级；R1_general_market 两轮 0 条，改用 R1_general_flow 替代。</p>
+
+<h2>二、三条结论</h2>
+<p><strong>1. 榜首「回购计划」不是资金主线，它今天才第一次被计分。</strong>482 板比前日多 8 个 BK（回购计划、增发预案指数、定增预案、减持计划、风险提示等），前一日快照全不存在，当日一有数据即进计分集，分母 474→482。5 席因此直入 Top30：#1、#9、#10、#19、#26，全是事件与风格标签，无成分清单可判集中度。</p>
+<p><strong>2. Top30 里 10 席是风格与事件标签，合计单日 +1305.5 亿、占 41.7%。</strong>除上述 5 席，还有专精特新 #3、机构重仓 #11、基金减仓 #13、标准普尔 #14、2026中报预增 #20。score 高源于成分覆盖广，不代表某条逻辑被选中；扣掉这 10 席，可归因的产业方向只剩 20 席。</p>
+<p><strong>3. 产业侧一边倒向半导体链与机器人，但普涨日不能只读 score。</strong>半导体链 9 席单日 +844.5 亿占 27.0%，机器人 2 席 +259.3 亿，AI 终端 4 席 +296.8 亿，新能源 3 席 +222.5 亿。全榜 432 正／50 负、净额 8307.2 亿、中位 +3.81%，宽度涨 4604／跌 522、上占比 88.2%、涨停 230 对跌停 0。普涨日 score 更多反映「谁成分更宽」，主线判定必须回到研报侧。</p>
+
+<h2>三、Top30 简表</h2>
+<div class="table-wrapper">
+<table>
+<thead><tr><th class="num">位次</th><th>板块</th><th class="num">当日</th><th class="num">score</th><th class="num">单日净额</th><th class="num">波段净额</th><th class="num">在榜</th><th class="num">11-27 位次</th></tr></thead>
+<tbody>
+<tr><td class="num">1</td><td><strong>回购计划</strong> <span style="color:#888;font-size:12px">BK1737</span></td><td class="num up">+4.05%</td><td class="num">913.2</td><td class="num" style="color:#c0392b">+171.7</td><td class="num" style="color:#c0392b">+152.1</td><td class="num">1</td><td class="num"><span style="color:#888">新板</span></td></tr>
+<tr><td class="num">2</td><td><strong>半导体概念</strong> <span style="color:#888;font-size:12px">BK0917</span></td><td class="num up">+6.41%</td><td class="num">887.8</td><td class="num" style="color:#c0392b">+204.2</td><td class="num" style="color:#c0392b">+322.2</td><td class="num">4</td><td class="num">2</td></tr>
+<tr><td class="num">3</td><td><strong>专精特新</strong> <span style="color:#888;font-size:12px">BK1005</span></td><td class="num up">+5.61%</td><td class="num">861.2</td><td class="num" style="color:#c0392b">+166.0</td><td class="num" style="color:#c0392b">+256.2</td><td class="num">4</td><td class="num">22<span class="up">Δ+19</span></td></tr>
+<tr><td class="num">4</td><td><strong>存储芯片</strong> <span style="color:#888;font-size:12px">BK1137</span></td><td class="num up">+7.74%</td><td class="num">856.4</td><td class="num" style="color:#c0392b">+111.3</td><td class="num" style="color:#c0392b">+206.7</td><td class="num">3</td><td class="num">1<span class="down">Δ-3</span></td></tr>
+<tr><td class="num">5</td><td><strong>人形机器人</strong> <span style="color:#888;font-size:12px">BK1184</span></td><td class="num up">+7.10%</td><td class="num">852.9</td><td class="num" style="color:#c0392b">+106.8</td><td class="num" style="color:#c0392b">+150.3</td><td class="num">6</td><td class="num">42<span class="up">Δ+37</span></td></tr>
+<tr><td class="num">6</td><td><strong>芯片概念</strong> <span style="color:#888;font-size:12px">BK0891</span></td><td class="num up">+5.94%</td><td class="num">852.5</td><td class="num" style="color:#c0392b">+175.6</td><td class="num" style="color:#c0392b">+335.3</td><td class="num">4</td><td class="num">3<span class="down">Δ-3</span></td></tr>
+<tr><td class="num">7</td><td><strong>中芯概念</strong> <span style="color:#888;font-size:12px">BK0935</span></td><td class="num up">+7.16%</td><td class="num">851.2</td><td class="num" style="color:#c0392b">+55.2</td><td class="num" style="color:#c0392b">+88.9</td><td class="num">9</td><td class="num">4<span class="down">Δ-3</span></td></tr>
+<tr><td class="num">8</td><td><strong>机器人概念</strong> <span style="color:#888;font-size:12px">BK1090</span></td><td class="num up">+5.37%</td><td class="num">849.6</td><td class="num" style="color:#c0392b">+152.5</td><td class="num" style="color:#c0392b">+230.2</td><td class="num">5</td><td class="num">25<span class="up">Δ+17</span></td></tr>
+<tr><td class="num">9</td><td><strong>增发预案指数</strong> <span style="color:#888;font-size:12px">BK1729</span></td><td class="num up">+5.32%</td><td class="num">849.3</td><td class="num" style="color:#c0392b">+57.3</td><td class="num" style="color:#c0392b">+55.0</td><td class="num">1</td><td class="num"><span style="color:#888">新板</span></td></tr>
+<tr><td class="num">10</td><td><strong>定增预案</strong> <span style="color:#888;font-size:12px">BK1728</span></td><td class="num up">+5.23%</td><td class="num">847.2</td><td class="num" style="color:#c0392b">+56.9</td><td class="num" style="color:#c0392b">+54.6</td><td class="num">1</td><td class="num"><span style="color:#888">新板</span></td></tr>
+<tr><td class="num">11</td><td><strong>机构重仓</strong> <span style="color:#888;font-size:12px">BK0552</span></td><td class="num up">+2.70%</td><td class="num">842.5</td><td class="num" style="color:#c0392b">+140.6</td><td class="num" style="color:#c0392b">+218.0</td><td class="num">1</td><td class="num">36<span class="up">Δ+25</span></td></tr>
+<tr><td class="num">12</td><td><strong>电池技术</strong> <span style="color:#888;font-size:12px">BK1648</span></td><td class="num up">+4.07%</td><td class="num">839.4</td><td class="num" style="color:#c0392b">+80.0</td><td class="num" style="color:#c0392b">+32.4</td><td class="num">1</td><td class="num">184<span class="up">Δ+172</span></td></tr>
+<tr><td class="num">13</td><td><strong>基金减仓</strong> <span style="color:#888;font-size:12px">BK1689</span></td><td class="num up">+3.97%</td><td class="num">837.8</td><td class="num" style="color:#c0392b">+320.2</td><td class="num" style="color:#c0392b">+603.7</td><td class="num">3</td><td class="num">6<span class="down">Δ-7</span></td></tr>
+<tr><td class="num">14</td><td><strong>标准普尔</strong> <span style="color:#888;font-size:12px">BK0879</span></td><td class="num up">+1.93%</td><td class="num">829.9</td><td class="num" style="color:#c0392b">+142.4</td><td class="num" style="color:#c0392b">+205.3</td><td class="num">2</td><td class="num">17<span class="up">Δ+3</span></td></tr>
+<tr><td class="num">15</td><td><strong>新材料</strong> <span style="color:#888;font-size:12px">BK0523</span></td><td class="num up">+4.46%</td><td class="num">825.5</td><td class="num" style="color:#c0392b">+59.2</td><td class="num" style="color:#c0392b">+53.9</td><td class="num">1</td><td class="num">192<span class="up">Δ+177</span></td></tr>
+<tr><td class="num">16</td><td><strong>高带宽内存</strong> <span style="color:#888;font-size:12px">BK1152</span></td><td class="num up">+10.25%</td><td class="num">818.3</td><td class="num" style="color:#c0392b">+40.8</td><td class="num" style="color:#c0392b">+67.2</td><td class="num">8</td><td class="num">28<span class="up">Δ+12</span></td></tr>
+<tr><td class="num">17</td><td><strong>虚拟现实</strong> <span style="color:#888;font-size:12px">BK0722</span></td><td class="num up">+5.12%</td><td class="num">814.9</td><td class="num" style="color:#c0392b">+69.3</td><td class="num" style="color:#c0392b">+98.4</td><td class="num">4</td><td class="num">85<span class="up">Δ+68</span></td></tr>
+<tr><td class="num">18</td><td><strong>智能穿戴</strong> <span style="color:#888;font-size:12px">BK0641</span></td><td class="num up">+5.41%</td><td class="num">814.5</td><td class="num" style="color:#c0392b">+60.0</td><td class="num" style="color:#c0392b">+87.5</td><td class="num">4</td><td class="num">48<span class="up">Δ+30</span></td></tr>
+<tr><td class="num">19</td><td><strong>减持计划</strong> <span style="color:#888;font-size:12px">BK1734</span></td><td class="num up">+4.89%</td><td class="num">814.0</td><td class="num" style="color:#c0392b">+43.1</td><td class="num" style="color:#c0392b">+39.0</td><td class="num">1</td><td class="num"><span style="color:#888">新板</span></td></tr>
+<tr><td class="num">20</td><td><strong>2026中报预增</strong> <span style="color:#888;font-size:12px">BK1749</span></td><td class="num up">+4.09%</td><td class="num">813.9</td><td class="num" style="color:#c0392b">+170.2</td><td class="num" style="color:#c0392b">+420.4</td><td class="num">2</td><td class="num">5<span class="down">Δ-15</span></td></tr>
+<tr><td class="num">21</td><td><strong>消费电子概念</strong> <span style="color:#888;font-size:12px">BK1646</span></td><td class="num up">+5.66%</td><td class="num">810.6</td><td class="num" style="color:#c0392b">+84.0</td><td class="num" style="color:#c0392b">+145.2</td><td class="num">5</td><td class="num">19<span class="down">Δ-2</span></td></tr>
+<tr><td class="num">22</td><td><strong>AI眼镜</strong> <span style="color:#888;font-size:12px">BK1178</span></td><td class="num up">+5.92%</td><td class="num">809.3</td><td class="num" style="color:#c0392b">+58.0</td><td class="num" style="color:#c0392b">+73.5</td><td class="num">3</td><td class="num">83<span class="up">Δ+61</span></td></tr>
+<tr><td class="num">23</td><td><strong>先进封装</strong> <span style="color:#888;font-size:12px">BK1101</span></td><td class="num up">+7.98%</td><td class="num">806.2</td><td class="num" style="color:#c0392b">+80.6</td><td class="num" style="color:#c0392b">+215.0</td><td class="num">10</td><td class="num">18<span class="down">Δ-5</span></td></tr>
+<tr><td class="num">24</td><td><strong>人工智能</strong> <span style="color:#888;font-size:12px">BK0800</span></td><td class="num up">+4.57%</td><td class="num">804.9</td><td class="num" style="color:#c0392b">+109.5</td><td class="num" style="color:#c0392b">+228.2</td><td class="num">2</td><td class="num">8<span class="down">Δ-16</span></td></tr>
+<tr><td class="num">25</td><td><strong>新能源车</strong> <span style="color:#888;font-size:12px">BK0900</span></td><td class="num up">+4.90%</td><td class="num">804.6</td><td class="num" style="color:#c0392b">+93.2</td><td class="num" style="color:#c0392b">+205.8</td><td class="num">3</td><td class="num">23<span class="down">Δ-2</span></td></tr>
+<tr><td class="num">26</td><td><strong>风险提示</strong> <span style="color:#888;font-size:12px">BK1705</span></td><td class="num up">+2.70%</td><td class="num">795.1</td><td class="num" style="color:#c0392b">+37.2</td><td class="num" style="color:#c0392b">+30.8</td><td class="num">1</td><td class="num"><span style="color:#888">新板</span></td></tr>
+<tr><td class="num">27</td><td><strong>华为概念</strong> <span style="color:#888;font-size:12px">BK0854</span></td><td class="num up">+5.23%</td><td class="num">792.9</td><td class="num" style="color:#c0392b">+148.8</td><td class="num" style="color:#c0392b">+434.5</td><td class="num">4</td><td class="num">9<span class="down">Δ-18</span></td></tr>
+<tr><td class="num">28</td><td><strong>高端装备</strong> <span style="color:#888;font-size:12px">BK1762</span></td><td class="num up">+5.53%</td><td class="num">792.7</td><td class="num" style="color:#c0392b">+51.5</td><td class="num" style="color:#c0392b">+82.7</td><td class="num">5</td><td class="num">74<span class="up">Δ+46</span></td></tr>
+<tr><td class="num">29</td><td><strong>汽车芯片</strong> <span style="color:#888;font-size:12px">BK0969</span></td><td class="num up">+6.14%</td><td class="num">790.9</td><td class="num" style="color:#c0392b">+33.6</td><td class="num" style="color:#c0392b">+25.8</td><td class="num">3</td><td class="num">214<span class="up">Δ+185</span></td></tr>
+<tr><td class="num">30</td><td><strong>锂电池概念</strong> <span style="color:#888;font-size:12px">BK0574</span></td><td class="num up">+4.16%</td><td class="num">789.4</td><td class="num" style="color:#c0392b">+49.3</td><td class="num" style="color:#c0392b">+17.1</td><td class="num">1</td><td class="num">198<span class="up">Δ+168</span></td></tr>
+</tbody>
+</table>
+</div>
+<p style="color:#888;font-size:13px;margin-top:-6px">净额单位亿元；「新板」为前一日快照不含该 code。</p>
+
+<h2>四、细分研报与资金共同支持</h2>
+<p><strong>存储与 HBM 研报最密且带量化，是今日唯一硬重合。</strong>存储芯片 #4（+206.7／+111.3 亿）、高带宽内存 #16（+67.2／+40.8 亿，当日 +10.25% 全场第一）。国泰海通 11-28 引 Gartner：全球存储市场 2025 年 2201 亿美元→2026 年 8373 亿→2027 年破万亿，占半导体收入比重 27%→54%。中信建投 11-23、国海 11-24、光大 11-20 三条独立口径同向：DRAM 合约价创新高、NAND 现货回落约 20%、26Q4 合约价环比 +10%~15%。反证：国海称「由齐涨转结构分化」，涨价正压缩下游毛利。集中度代理 880672 等权 +7.80%、上占比 98.9%、single=False，非单票拉动。</p>
+<p><strong>先进封装与中芯是同一条链的产能端。</strong>先进封装 #23（+215.0／+80.6 亿，aD 10）与中芯概念 #7（+88.9／+55.2 亿，aD 9）。华创 11-29 记 OSAT 密集扩产与 2.5D/3D 产能落地；国金 11-29 指向 HBM+MED、CoWoS-L 设备与 ABF 载板；西部 11-30 称大陆厂进入新一轮资本开支周期。国海 11-25 给中芯 Q3 出货 303.37 万片（同比 +21.4%）、产能利用率 97.3%。先进封装 880635 等权 +6.82%、上占比 98.8%、single=False。</p>
+<p><strong>人形机器人是唯一「研报有节奏、资金有宽度」的非半导体方向。</strong>#5（+150.3／+106.8 亿，前位 42、Δ+37）。国金 11-29 记小鹏 2027 年量产、2026 年国产链出货数千至数万台；长城 11-30 记 IRON 76 自由度、2250 TOPS、2027Q1 进门店。机器人概念 880904 等权 +5.05%、人形机器人 880703 等权 +6.44%，均 single=False。</p>
+<p><strong>华为概念研报支持超节点而非终端，且与资金背离。</strong>#27（+434.5／+148.8 亿，波段全场第三），名次由 9 退到 27。国盛 11-29 记中国移动第二批集采 52160 卡、6—7 家中标；国泰海通 11-29 记昇腾 950 超节点 1024 卡、1 EFLOPS FP8；诚通 11-29 记其搭载自研 HBM。证据强、资金减配，只记证据不记推荐。</p>
+<p><strong>锂电与 AI 终端：研报只到需求底与品类成立。</strong>新能源车 #25、电池技术 #12、锂电池概念 #30 三席全双正，研报给的是 2027 年需求底（国信 11-30 记 2026E 1095.1 GWh、中原 11-23 预计 2027 年销超 1900 万辆），非当期弹性；AI 终端四席，银河 11-23 明确 AI 眼镜仍在轻量化打磨期，资金买的更像 AI 手机换机链。</p>
+
+<h2>五、本次检索未命中</h2>
+<p><strong>5 席新入库事件标签定向检索 0 条：</strong>回购计划 #1、增发预案指数 #9、定增预案 #10、减持计划 #19、风险提示 #26。成分聚合标签本不该有行业研报，未命中不构成「无覆盖」。<strong>专精特新 #3（前位 22、Δ+19）、机构重仓 #11（Δ+25）、基金减仓 #13（前位 6、Δ−7）、标准普尔 #14、2026中报预增 #20（前位 5、Δ−15）</strong>同为风格与事件口径，不作主线。<strong>虚拟现实 #17、高端装备 #28 关键词级 0 条</strong>，归入未定向召回，不宣称「无研报」。</p>
+
+<h2>六、研报方向未进榜</h2>
+<p><strong>CPO 概念 #97（前位 47）三日名次 1→47→97、单日净额 310.7→42.2 亿。</strong>国泰海通 11-30 主题报告仍把 OCS/光芯片/CPO 列为上周领涨主题，钱已连续两日撤出；液冷服务器 #63（前位 34）同向，134.0→50.1 亿。<strong>固态电池 #106（前位 262、Δ+156）逆势却未进榜：</strong>华源 11-29 记混合固液储能并网节奏、国轩高科 2027 年 2 万吨硫化锂产能（万联 11-16、平安 11-15 同记），研报密度够、资金只给 +40.4 亿。<strong>创新药 #307（+7.2／−24.6 亿）与军工 #80 本轮未定向召回，只列名次、不作对立判断。</strong></p>
+
+<h2>七、一处必须点明的误读风险</h2>
+<p>基金减仓 #13 单日 +320.2 亿、回购计划 #1 +171.7 亿，金额高过绝大多数产业方向。净额由成分覆盖广度决定，不是逻辑被买入，与主线不可比。</p>
+
+<h2>八、缺口与来源</h2>
+<ul>
+<li>8 个新入库 BK 无历史，首次计分使分母 474→482，Top30 名次整体位移，Δ 值不可读作资金加速。</li>
+<li>东财 BK 成分表仍全空；10 席风格与事件标签无同名通达信板块，不可判集中度，不宣称非单票。14 席有代理（存储芯片 880672、先进封装 880635 等），两套成分不等同，只作同向参考；虚拟现实 880942 被标 single=True，普涨日易误标。</li>
+<li>亿信无 link 与正文，证据等级为标题＋摘要；6 席未定向召回，不宣称「无研报」；本地清单不含银行、煤炭、石油石化、公用事业，权重行业名次无法核对。</li>
+<li>来源：hist_metrics.json（em-local-v4.1，482 板）、radar-em 清单（<code>4f582faa…</code>）、close_breadth_20261130（通达信 TQLEX，5221/5247）、board_close_stats_20261130、亿信 report 13 次 154 条。</li>
+</ul>
+
+<footer>
+radar score 为波段／集中度／单日百分位合成分，不等于涨幅；资金净额为供应商算法指标，不等于机构实际持仓。
+</footer>
+
+</body>
+</html>
