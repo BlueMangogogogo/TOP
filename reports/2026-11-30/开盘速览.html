@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>开盘速览</title>
+<style>
+
+/* report-builder v2.2.2 — centered organization roots
+   Brand DNA: yellow / red / gray / black
+   Direction: editorial paper, precise rules, no rounded color-bar cards
+*/
+:root {
+  --accent: #d7a62c;
+  --accent-strong: #b88712;
+  --accent-soft: #f7f0dd;
+  --signal: #a63a2e;
+  --signal-soft: #f8ece9;
+  --ink: #1d1c19;
+  --text: #37342f;
+  --muted: #777168;
+  --line: #d8d4cb;
+  --line-soft: #ebe8e1;
+  --canvas: #efede7;
+  --paper: #fffefa;
+  --paper-alt: #f6f4ee;
+  --code-bg: #22211e;
+  --code-text: #f4f1e8;
+  --font-sans: "Inter", "Helvetica Neue", "PingFang SC", "Microsoft YaHei", "微软雅黑", "Noto Sans SC", system-ui, sans-serif;
+  --font-display: "Noto Serif SC", "Songti SC", STSong, serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --measure: 960px;
+}
+
+* { box-sizing: border-box; }
+html {
+  scroll-behavior: smooth;
+  background: var(--canvas);
+}
+body {
+  min-height: calc(100vh - 64px);
+  max-width: var(--measure);
+  margin: 32px auto 56px;
+  padding: 66px 66px 78px;
+  border: 1px solid #dedad1;
+  color: var(--text);
+  background: var(--paper);
+  box-shadow: 0 18px 44px rgba(46, 40, 30, 0.07);
+  font-family: var(--font-sans);
+  font-size: 15.5px;
+  line-height: 1.82;
+  letter-spacing: 0.006em;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Masthead */
+.report-header {
+  position: relative;
+  margin-bottom: 50px;
+  padding: 38px 0 24px;
+  border-top: 5px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+.report-header::before {
+  position: absolute;
+  top: -7px;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  background: var(--accent);
+  content: "";
+}
+.report-header h1 {
+  max-width: 800px;
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(32px, 4.5vw, 45px);
+  font-weight: 700;
+  line-height: 1.23;
+  letter-spacing: -0.035em;
+}
+.meta {
+  position: absolute;
+  top: 14px;
+  right: 0;
+  color: var(--muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+  letter-spacing: 0.085em;
+  white-space: nowrap;
+}
+
+main { display: block; }
+h2, h3, h4 {
+  color: var(--ink);
+  break-after: avoid-page;
+}
+h2 {
+  position: relative;
+  margin: 54px 0 18px;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--ink);
+  font-family: var(--font-display);
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.38;
+  letter-spacing: -0.018em;
+}
+h2::before {
+  position: absolute;
+  top: -2px;
+  left: 0;
+  width: 30px;
+  border-top: 4px solid var(--accent);
+  content: "";
+}
+h3 {
+  margin: 34px 0 12px;
+  font-size: 17.5px;
+  font-weight: 740;
+  line-height: 1.48;
+  letter-spacing: -0.008em;
+}
+h4 {
+  margin: 24px 0 9px;
+  color: #4a4640;
+  font-size: 14.5px;
+  font-weight: 740;
+  letter-spacing: 0.01em;
+}
+p { margin: 11px 0; }
+strong { color: var(--ink); font-weight: 740; }
+em { color: #57524b; }
+hr {
+  margin: 40px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+/* Lists */
+ul, ol { margin: 12px 0 15px; padding-left: 1.5em; }
+li { margin: 5px 0; padding-left: 0.18em; }
+li::marker {
+  color: var(--accent-strong);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+/* Links and media */
+a {
+  color: #6d510f;
+  text-decoration-color: rgba(109, 81, 15, 0.38);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+a:hover { color: var(--signal); text-decoration-color: currentColor; }
+img, svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 26px auto;
+}
+figure { margin: 30px 0; }
+figcaption {
+  margin-top: 9px;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+
+/* Tables: editorial rules rather than dashboard cards */
+.table-wrapper {
+  margin: 24px 0 32px;
+  overflow-x: auto;
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--paper);
+  box-shadow: none;
+  -webkit-overflow-scrolling: touch;
+}
+table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  line-height: 1.58;
+  font-variant-numeric: tabular-nums;
+}
+thead { display: table-header-group; }
+thead th {
+  padding: 12px 13px 11px;
+  border-right: 1px solid #ddd8ce;
+  border-bottom: 1px solid var(--ink);
+  background: #efede6;
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 760;
+  letter-spacing: 0.018em;
+  text-align: left;
+  vertical-align: bottom;
+  white-space: nowrap;
+}
+thead th:last-child { border-right: 0; }
+tbody td {
+  padding: 11px 13px;
+  border-right: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--line-soft);
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+tbody td:last-child { border-right: 0; }
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:nth-child(even) { background: #faf9f5; }
+tbody tr:hover { background: #f6f1e4; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Quotes and semantic notes: square, ruled, restrained */
+blockquote {
+  margin: 24px 0;
+  padding: 3px 0 3px 20px;
+  border-left: 2px solid #aaa399;
+  color: #5a554d;
+  font-family: var(--font-display);
+  font-size: 14.5px;
+}
+blockquote p:first-child, .highlight p:first-child, .warning p:first-child { margin-top: 0; }
+blockquote p:last-child, .highlight p:last-child, .warning p:last-child { margin-bottom: 0; }
+.highlight, .warning {
+  margin: 24px 0;
+  padding: 16px 18px;
+  border-right: 0;
+  border-left: 0;
+  border-radius: 0;
+  font-size: 14px;
+  break-inside: avoid-page;
+}
+.highlight {
+  border-top: 2px solid var(--accent-strong);
+  border-bottom: 1px solid #d8c89d;
+  background: var(--accent-soft);
+  color: #55471f;
+}
+.warning {
+  border-top: 2px solid var(--signal);
+  border-bottom: 1px solid #d9bbb5;
+  background: var(--signal-soft);
+  color: #742e26;
+}
+
+/* Code */
+code, kbd, samp {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+:not(pre) > code {
+  padding: 0.1em 0.32em;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: var(--paper-alt);
+  color: #693525;
+  overflow-wrap: anywhere;
+}
+pre, .codehilite {
+  margin: 22px 0 28px;
+  overflow: auto;
+  border-radius: 0;
+  background: var(--code-bg);
+  color: var(--code-text);
+  break-inside: avoid-page;
+}
+pre { padding: 17px 19px; line-height: 1.65; tab-size: 4; }
+.codehilite pre { margin: 0; }
+.codehilite .c, .codehilite .cm, .codehilite .c1 { color: #9a9a92; }
+.codehilite .k, .codehilite .kd, .codehilite .kn { color: #f0bf57; }
+.codehilite .s, .codehilite .s1, .codehilite .s2 { color: #a8d08d; }
+.codehilite .m, .codehilite .mi, .codehilite .mf { color: #d7a7d9; }
+
+/* Native process and hierarchy diagrams */
+.flow-diagram, .org-chart {
+  margin: 20px 0 30px;
+  padding: 8px 0 0;
+  overflow-x: auto;
+  border: 0;
+  break-inside: avoid-page;
+  -webkit-overflow-scrolling: touch;
+}
+.flow-lane {
+  display: flex;
+  min-width: max-content;
+  align-items: stretch;
+  gap: 8px;
+}
+.flow-lane + .flow-lane { margin-top: 14px; }
+.flow-step {
+  display: grid;
+  grid-template-columns: auto minmax(78px, 1fr);
+  min-width: 128px;
+  max-width: 200px;
+  align-items: baseline;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  background: #faf9f5;
+}
+.flow-index {
+  color: var(--accent-strong);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.flow-label { color: var(--ink); font-size: 13.5px; font-weight: 700; }
+.flow-arrow {
+  align-self: center;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 16px;
+  line-height: 1;
+}
+.org-tree, .org-tree ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.org-tree li { position: relative; margin: 0; padding: 0; }
+.org-tree > li + li { margin-top: 28px; }
+.org-tree > li > .org-root-node {
+  display: block;
+  width: max-content;
+  min-width: 150px;
+  margin: 0 auto 18px;
+}
+.org-tree > li > ul {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 14px;
+  padding-top: 18px;
+  border-top: 1px solid #aaa399;
+}
+.org-tree > li > ul > li {
+  min-width: 0;
+  text-align: center;
+}
+.org-tree > li > ul > li::before {
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  height: 18px;
+  border-left: 1px solid #aaa399;
+  content: "";
+}
+.org-tree > li > ul > li > .org-node { width: 100%; min-width: 0; }
+.org-tree > li > ul > li > ul {
+  display: grid;
+  gap: 6px;
+  margin-top: 7px;
+}
+.org-tree > li > ul > li > ul > li::before { display: none; }
+.org-tree > li > ul > li > ul > li > .org-node {
+  width: 100%;
+  min-width: 0;
+  padding: 6px 8px;
+  border-color: var(--line);
+  background: transparent;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.org-tree ul ul ul {
+  display: block;
+  margin: 6px 0 0 10px;
+  padding-left: 12px;
+  border-left: 1px solid var(--line);
+  text-align: left;
+}
+.org-tree ul ul ul > li { margin: 3px 0; }
+.org-node {
+  display: inline-block;
+  min-width: 150px;
+  padding: 8px 12px;
+  border: 1px solid var(--ink);
+  background: var(--paper-alt);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.org-root-node {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  text-align: center;
+}
+.diagram-empty { margin: 0; color: var(--muted); font-size: 13px; }
+
+/* Editorial table of contents and footnotes */
+.toc {
+  margin: 12px 0 44px;
+  padding: 20px 0 22px;
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+}
+.toc > span, .toc > p:first-child {
+  display: block;
+  margin: 0 0 12px;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+}
+.toc ul {
+  margin: 0;
+  padding-left: 1.25em;
+  columns: 2;
+  column-gap: 44px;
+}
+.toc li { break-inside: avoid; margin: 4px 0; }
+.toc a { color: var(--text); text-decoration: none; }
+.toc a:hover { color: var(--signal); }
+.footnote, .footnote-ref { font-variant-numeric: tabular-nums; }
+.footnote {
+  margin-top: 46px;
+  padding-top: 16px;
+  border-top: 1px solid var(--ink);
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+/* Small inline labels retained for existing reports */
+.tag, .tag-red {
+  display: inline-block;
+  margin: 0 5px 4px 0;
+  padding: 1px 5px 2px;
+  border-radius: 0;
+  font-size: 11px;
+  font-weight: 760;
+  letter-spacing: 0.025em;
+}
+.tag { border-bottom: 2px solid var(--accent); background: transparent; color: #6a5116; }
+.tag-red { border-bottom: 2px solid var(--signal); background: transparent; color: var(--signal); }
+
+footer {
+  margin-top: 68px;
+  padding-top: 20px;
+  border-top: 3px solid var(--ink);
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.7;
+  break-inside: avoid-page;
+}
+footer p { margin: 4px 0; }
+footer .disclaimer strong { color: #514d46; }
+footer .provenance { font-variant-numeric: tabular-nums; letter-spacing: 0.015em; }
+
+@media (max-width: 720px) {
+  html { background: var(--paper); }
+  body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 32px 18px 48px;
+    border: 0;
+    box-shadow: none;
+    font-size: 14px;
+    line-height: 1.76;
+  }
+  .report-header { margin-bottom: 36px; padding-top: 34px; padding-bottom: 20px; }
+  .report-header::before { top: -6px; width: 8px; height: 8px; }
+  .report-header h1 { font-size: 29px; letter-spacing: -0.025em; }
+  .meta { top: 11px; font-size: 10px; letter-spacing: 0.06em; }
+  h2 { margin-top: 44px; font-size: 22px; }
+  h3 { margin-top: 29px; font-size: 16.5px; }
+  .toc ul { columns: 1; }
+  .flow-lane { min-width: 0; flex-direction: column; gap: 8px; }
+  .flow-step { width: 100%; max-width: none; }
+  .flow-arrow { align-self: center; font-size: 0; }
+  .flow-arrow::before { content: "↓"; font-size: 16px; }
+  .org-chart { overflow-x: visible; }
+  .org-tree > li > ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .org-node { min-width: 130px; }
+  table { min-width: 520px; font-size: 12px; }
+  thead th, tbody td { padding: 9px 10px; }
+}
+
+@page {
+  size: A4;
+  margin: 15mm 14mm 17mm;
+}
+
+@media print {
+  :root { --measure: none; }
+  html { scroll-behavior: auto; background: #fff; }
+  body {
+    min-height: 0;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    color: #222;
+    background: #fff;
+    box-shadow: none;
+    font-size: 10.5pt;
+    line-height: 1.62;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .report-header { margin-bottom: 8mm; padding-top: 8mm; }
+  .report-header h1 { font-size: 25pt; }
+  .meta { top: 3mm; }
+  h2 { margin-top: 8mm; font-size: 15.5pt; }
+  h3 { font-size: 12pt; }
+  h2, h3, h4 { break-after: avoid-page; }
+  p, li { orphans: 3; widows: 3; }
+  a { color: inherit; text-decoration: none; }
+  .toc ul { columns: 2; }
+  .table-wrapper, .flow-diagram, .org-chart { overflow: visible; border-color: #777; box-shadow: none; }
+  .flow-lane { min-width: 0; gap: 2mm; }
+  .flow-step { min-width: 25mm; padding: 2.5mm 3mm; }
+  .flow-index { font-size: 7.5pt; }
+  .flow-label { font-size: 9pt; }
+  .org-tree > li > .org-root-node,
+  .org-tree > li > ul > li > .org-node { min-width: 28mm; }
+  table { min-width: 0; font-size: 8.3pt; }
+  thead { display: table-header-group; }
+  thead th { white-space: normal; overflow-wrap: anywhere; }
+  tr, img, blockquote, .highlight, .warning, pre, .codehilite,
+  .flow-diagram, .flow-step, .org-chart, .org-node { break-inside: avoid-page; }
+  tbody tr:hover { background: inherit; }
+  footer { margin-top: 10mm; }
+}
+
+
+</style>
+</head>
+<body class="profile-finance">
+<header class="report-header">
+  <h1>开盘速览</h1>
+  <div class="meta">📅 2026年11月30日 · 行情截止 09:40 · 通道 sina · 规则化准点渲染 09:40:19 | 投资小龙虾 AI | 仅供参考</div>
+</header>
+<main><h2>竞价异常股到09:40走成了什么样</h2><div class="table-wrapper"><table><tr><th>股票及竞价涨跌幅</th><th>方向</th><th>09:40验证</th></tr><tr><td>天源迪科（300047）竞价 +20.00%</td><td>高开</td><td>通达信09:40收 10.44元（+20.00%）；仍在竞价同侧。</td></tr><tr><td>艾布鲁（301259）竞价 +19.86%</td><td>高开</td><td>通达信09:40收 15.82元（+8.36%）；仍在竞价同侧。</td></tr><tr><td>润和软件（300339）竞价 +19.63%</td><td>高开</td><td>通达信09:40收 39.39元（+13.55%）；仍在竞价同侧。</td></tr><tr><td>*ST赛为（300044）竞价 -10.90%</td><td>低开</td><td>通达信09:40收 2.80元（-10.26%）；仍在竞价同侧。</td></tr><tr><td>*ST亿晶（600537）竞价 -10.27%</td><td>低开</td><td>通达信09:40收 1.34元（-8.22%）；仍在竞价同侧。</td></tr><tr><td>*ST启环（000826）竞价 -9.62%</td><td>低开</td><td>通达信09:40收 0.97元（-6.73%）；仍在竞价同侧。</td></tr></table></div><h2>🌃 一、隔夜外围市场</h2><div class="table-wrapper"><table><tr><th>市场</th><th>表现</th><th>关键驱动</th></tr><tr><td>—</td><td>—</td><td>盘前底稿缺可核对的海外报价。</td></tr></table></div><h2>🌏 二、亚太早盘</h2><div class="table-wrapper"><table><tr><th>市场</th><th>表现</th></tr><tr><td>香港恒生指数</td><td>2026-11-27前收 22694.77；无当日已完成五分钟线</td></tr><tr><td>日本日经225</td><td>09:30 59708.20（+1.70%） </td></tr><tr><td>韩国KOSPI</td><td>09:25 5118.92（+4.13%） 报价滞后，不能确认当前同步走势</td></tr></table></div><h2>📰 三、隔夜重大消息</h2><div class="table-wrapper"><table><tr><th>序号</th><th>事件</th><th>影响</th><th>强度</th></tr><tr><td>1</td><td>融资保证金比例下限 100% 降至 80%，11-30 起实施（交易所 11-22 发布，11-29 媒体集中报道）</td><td>杠杆空间打开、承接力提升；属已公布待生效，今日首次可执行</td><td>高</td></tr><tr><td>2</td><td>美股 11-27 半日收涨、费半 +4.69%，存储与光通信领涨（11-28 08:10 中国基金报）</td><td>外部锚转正，A股今日首次对该涨幅定价</td><td>高</td></tr><tr><td>3</td><td>国常会稳市信号周末被 10 位券商首席集中解读，通稿无新增条款（11-29 14:24 汇总）</td><td>叙事强化但无增量信息，属同一事实的重复定价</td><td>中</td></tr><tr><td>4</td><td>USTR 11-25 公布 301 调查结论，对华拟加 20%（叠加既有 25%），谈判破裂升至 40%，2027-01-25 听证后生效</td><td>已报道、待生效；对出口占比高的链条构成中期压制</td><td>中</td></tr><tr><td>5</td><td>上交所调整多项指数样本，12-11 收市后生效</td><td>被动资金调仓，短期不改变结构</td><td>低</td></tr></table></div><h2>🔥 四、昨日主线回顾</h2><div class="table-wrapper"><table><tr><th>板块</th><th>昨日涨幅</th><th>龙头标的</th><th>今日竞价方向</th></tr><tr><td>—</td><td>—</td><td>—</td><td>无前一交易日主线底稿。</td></tr></table></div><h2>🪜 五、连板天梯</h2><div class="table-wrapper"><table><tr><th>标的</th><th>连板</th><th>所属板块</th><th>板型</th><th>核心逻辑</th></tr><tr><td>—</td><td>—</td><td>—</td><td>—</td><td>缺已核对的前日涨停池。</td></tr></table></div><h2>💰 六、板块轮动预判</h2><div class="table-wrapper"><table><tr><th>今日关注方向</th><th>核心逻辑</th><th>优先级</th></tr><tr><td>华为海思</td><td>当前板块涨幅 +4.96%；午盘复查成员是否同步走强。</td><td>开盘领先</td></tr><tr><td>国产软件</td><td>当前板块涨幅 +4.69%；午盘复查成员是否同步走强。</td><td>开盘领先</td></tr><tr><td>宽带提速</td><td>当前板块涨幅 +4.63%；午盘复查成员是否同步走强。</td><td>开盘领先</td></tr></table></div><h2>🎯 八、今日操作策略</h2><p><strong>盘面判断　</strong>上证较开盘 +0.26%，256 个有效板块中 181 个上涨。截至09:40，行情继续扩散的依据较多；若指数跌回开盘价且上涨板块降至半数以下，改看分化。</p><h2>🔭 九、今日关键观察点</h2><div class="table-wrapper"><table><tr><th>时间</th><th>观察内容</th><th>重要性</th></tr><tr><td>11:30</td><td>竞价强弱是否扩散到更多成分股；核对同一组样本。</td><td>优先</td></tr><tr><td>2026-11-30 10:00</td><td>10:00 连板家数 &gt;26 只且存储芯片成分中位为正。升级为梯队启动，主线由启动转加强</td><td>按原条件验证</td></tr><tr><td>2026-11-30 09:55</td><td>高开后 30 分钟上涨家数跌破 3000 只。降级为一日回补，宽度判为饱和后衰减</td><td>按原条件验证</td></tr><tr><td>2026-11-30 11:30</td><td>券商与中特估跑输上证。下调两融增量对指数的边际贡献，只保留结构性行情判断</td><td>按原条件验证</td></tr></table></div><section style="padding:1em"><h2>资金与市场活跃度</h2><p>活跃市值｜2026-11-27 收盘较 2026-11-26 +11.31%（指南针本地收盘序列）。</p><p>90日行业分化｜缺少 2026-10-15、2026-11-10，本期留空。</p><p>单日行业分化｜2026-11-27 收盘，124 个申万二级行业中 114 个上涨；行业涨跌幅标准差 3.67 个百分点。</p><p>OneChart 参考入口　<a href="https://onechartlab.com/">资金流</a> · <a href="https://onechartlab.com/macro/">离散度</a> · <a href="https://amv.onechartlab.com/">活跃度</a> · <a href="https://into.onechartlab.com/">研究</a> · <a href="https://calc.onechartlab.com/">仓位计算</a> · <a href="https://simu.onechartlab.com/">概率模拟</a></p></section><details><summary>补充：当期行情明细、前稿验证与数据口径</summary><h2>竞价异常延续了吗？</h2><p>竞价名单与09:40逐股价格未配齐，两组异常的延续情况待核。</p><h2>竞价后的第一轮验证</h2><p>上证相对竞价开盘价 +0.26%，当前有效板块中 181/256 个上涨。两项分别描述指数路径与板块宽度，个股延续率须用竞价原名单逐股复核。</p><p>午盘复核同组板块的成分中位数和上涨占比，两项均回落时应调低对行情扩散的判断。</p><details><summary>展开指数、板块及数据口径</summary><h2>核心结论</h2><p>上证自开盘后在开盘价附近 +0.26% 震荡，方向未选择；上述为 09:40 时点的存量读数，不含速度判断（连续分钟数据不完整时不写「急拉/跳水」）。</p><h2>指数与量能</h2><p>截至 09:40，上证指数 3609.82 点（+0.09%）、深证成指 10802.41 点（-0.11%）、创业板指 2421.28 点（-0.93%）、科创50 1350.38 点（+0.31%）。两市成交额 <strong>4270 亿</strong>（沪 1978 / 深 2293），为上一交易日（20261127）同时点的 2.17 倍。涨 2048 家 / 跌 2978 家（通达信 TQLEX 沪深综指五分钟切片）。</p><div class="table-wrapper"><table><thead><tr><th>指数</th><th class="num">09:40 点位</th><th class="num">涨跌</th><th class="num">较开盘</th><th class="num">成交额(亿)</th></tr></thead><tbody><tr><td>上证指数</td><td class="num">3609.82</td><td class="num">+0.09%</td><td class="num">+0.26%</td><td class="num">1978</td></tr><tr><td>深证成指</td><td class="num">10802.41</td><td class="num">-0.11%</td><td class="num">-0.47%</td><td class="num">1204</td></tr><tr><td>创业板指</td><td class="num">2421.28</td><td class="num">-0.93%</td><td class="num">-0.87%</td><td class="num">1159</td></tr><tr><td>科创50</td><td class="num">1350.38</td><td class="num">+0.31%</td><td class="num">-0.20%</td><td class="num">316</td></tr><tr><td>北证50</td><td class="num">849.25</td><td class="num">-0.30%</td><td class="num">-0.09%</td><td class="num">43</td></tr><tr><td>沪深300</td><td class="num">4047.54</td><td class="num">-0.38%</td><td class="num">-0.11%</td><td class="num">1183</td></tr></tbody></table></div><h2>涨停结构</h2><p>返回名单中有 46 只首封记录不晚于 09:40；当时封住及炸板家数仍需对应时点快照。最高板为 <strong>全筑股份（5 板，首封 09:25:00）</strong>。首封名单前列：常山北明(3板)、中嘉博创(3板)、证通电子(4板)、拓维信息(3板)、海宁皮城(2板)、中南文化(1板)。</p><div class="table-wrapper"><table><thead><tr><th>代码</th><th>名称</th><th>首封</th><th class="num">连板</th><th>行业</th><th>≤cutoff</th></tr></thead><tbody><tr><td>000158</td><td>常山北明</td><td>09:25:00</td><td class="num">3</td><td>IT服务Ⅱ</td><td>是</td></tr><tr><td>000889</td><td>中嘉博创</td><td>09:25:00</td><td class="num">3</td><td>通信服务</td><td>是</td></tr><tr><td>002197</td><td>证通电子</td><td>09:25:00</td><td class="num">4</td><td>计算机设</td><td>是</td></tr><tr><td>002261</td><td>拓维信息</td><td>09:25:00</td><td class="num">3</td><td>软件开发</td><td>是</td></tr><tr><td>002344</td><td>海宁皮城</td><td>09:25:00</td><td class="num">2</td><td>一般零售</td><td>是</td></tr><tr><td>002445</td><td>中南文化</td><td>09:25:00</td><td class="num">1</td><td>通用设备</td><td>是</td></tr><tr><td>002642</td><td>荣联科技</td><td>09:25:00</td><td class="num">2</td><td>IT服务Ⅱ</td><td>是</td></tr><tr><td>002930</td><td>宏川智慧</td><td>09:25:00</td><td class="num">2</td><td>物流</td><td>是</td></tr><tr><td>300047</td><td>天源迪科</td><td>09:25:00</td><td class="num">2</td><td>软件开发</td><td>是</td></tr><tr><td>600520</td><td>三佳科技</td><td>09:25:00</td><td class="num">3</td><td>半导体</td><td>是</td></tr><tr><td>603030</td><td>全筑股份</td><td>09:25:00</td><td class="num">5</td><td>装修装饰</td><td>是</td></tr><tr><td>603373</td><td>安邦护卫</td><td>09:25:00</td><td class="num">3</td><td>专业服务</td><td>是</td></tr><tr><td>603608</td><td>天创股份</td><td>09:25:00</td><td class="num">2</td><td>服装家纺</td><td>是</td></tr><tr><td>600381</td><td>青海春天</td><td>09:25:02</td><td class="num">1</td><td>食品加工</td><td>是</td></tr><tr><td>600410</td><td>华胜天成</td><td>09:25:02</td><td class="num">2</td><td>IT服务Ⅱ</td><td>是</td></tr></tbody></table></div><h2>板块强弱</h2><p>板块层面，181/256 个有效板块为正（71%）。涨幅居前为 华为海思（+4.96%，36 只）、国产软件（+4.69%，23 只）、宽带提速（+4.63%，18 只）、5G概念（+3.55%，47 只）、华为鸿蒙（+3.35%，47 只）。头部板块的持续性仍需核对成员分布。上涨板块占比过半，属<strong>普涨格局</strong>。</p><div class="table-wrapper"><table><thead><tr><th>板块</th><th class="num">家数</th><th class="num">板块涨幅</th><th class="num">领涨股</th><th class="num">领涨幅</th><th>单票拉动</th></tr></thead><tbody><tr><td>华为海思</td><td class="num">36</td><td class="num">+4.96%</td><td>慧博云通</td><td class="num">+20.00%</td><td>待核</td></tr><tr><td>国产软件</td><td class="num">23</td><td class="num">+4.69%</td><td>润和软件</td><td class="num">+15.74%</td><td>待核</td></tr><tr><td>宽带提速</td><td class="num">18</td><td class="num">+4.63%</td><td>光迅科技</td><td class="num">+9.95%</td><td>待核</td></tr><tr><td>5G概念</td><td class="num">47</td><td class="num">+3.55%</td><td>天源迪科</td><td class="num">+20.00%</td><td>待核</td></tr><tr><td>华为鸿蒙</td><td class="num">47</td><td class="num">+3.35%</td><td>天源迪科</td><td class="num">+20.00%</td><td>待核</td></tr><tr><td>华为概念</td><td class="num">52</td><td class="num">+3.33%</td><td>神州数码</td><td class="num">+10.02%</td><td>待核</td></tr><tr><td>本月解禁</td><td class="num">69</td><td class="num">+3.33%</td><td>北方华创</td><td class="num">+6.78%</td><td>待核</td></tr><tr><td>3D打印</td><td class="num">39</td><td class="num">+3.26%</td><td>福晶科技</td><td class="num">+10.01%</td><td>待核</td></tr></tbody></table></div><h2>数据口径与缺口</h2><ul><li>NeoData 脚本入口缺少宿主配置（host_config_missing），成员及资金字段需单独核验</li><li>妙想脚本入口不可用（host_config_missing），需由 WorkBuddy 任务调用原生工具</li><li>板块口径：该源无涨跌家数与成分股中位数，集中度按成分数＋最强股涨幅粗判，不能替代逐板块 5m 切片的中位数校验</li><li>QMT 未留存截止09:40的逐股有效行情</li></ul><p>本稿由规则引擎直接渲染，指数切片来源：sina。</p></details><h2>A股与港日韩现在怎样</h2><div class="table-wrapper"><table><tr><th>市场</th><th>指数或盘面</th><th>报价状态</th></tr><tr><td>A股</td><td>上证指数 +0.09%、深证成指 -0.11%、创业板指 -0.93%、科创50 +0.31%</td><td>09:40 截点</td></tr><tr><td>香港恒生指数</td><td>前收 22694.77（2026-11-27）</td><td>无当日已完成五分钟线</td></tr><tr><td>日本日经225</td><td>59708.20（较昨收 +1.70%）</td><td>09:30 五分钟线结束 </td></tr><tr><td>韩国KOSPI</td><td>5118.92（较昨收 +4.13%）</td><td>09:25 五分钟线结束 报价滞后，不能确认当前同步走势</td></tr></table></div><p>日本日经225高于前收。用A股自己的宽度与量价确认强弱，海外同向只能作旁证。</p><p>海外指数来源为 Yahoo Finance；仅取截点前已结束的五分钟线。前收仅作背景。</p><h2>A股接下来更像哪种走法</h2><p>上证较开盘 +0.26%，256 个有效板块中 181 个上涨。截至09:40，行情继续扩散的依据较多；若指数跌回开盘价且上涨板块降至半数以下，改看分化。</p><p>机会观察：华为海思、国产软件暂处板块前列。午盘复查同一板块的成员中位涨幅和上涨占比；若只有领涨股维持强势，调低对板块机会的判断。</p><h2>昨晚和盘前的判断，经得住现在的盘面吗？</h2><p><a href="../2026-11-29/深度复盘.html">深度复盘：宽度饱和、高度断档，周末没有新证据</a></p><p>原稿判断：11-27 是政策脉冲触发的一次风险偏好重置：5219 只有效样本中 5025 只上涨（96.28%）、涨跌幅中位 +6.76%、两市成交 19997.94 亿（+51.80%），266 块中 253 块净流入、净流出仅 13 块合计 -45.09 亿，没有任何赛道被抽血——是面不是点。但六条指数仍全为 MA5&lt;MA10&lt;MA20&lt;MA60&lt;MA120 的完全空头排列，上证 3606.49 仅高于 MA20 1.48 点属贴线；涨停 435 只而池内 2 板以上仅 26 只、连板率降至 8.67%、5 板档断档。判为下跌通道内的单日大阳、首板消耗型普涨。</p><p><a href="盘前简报.html">盘前简报：外部锚转正、杠杆工具今日落地，宽度要交高度</a></p><p>原稿判断：11-27 的政策脉冲在周末拿到两个支点：外部是美股周五半日交易费半 +4.69%、闪迪 +16%、美光与 SK 海力士 +7%，A股当时已收盘，这条背书今天才第一次面对；内部是融资保证金下限今日起 100% 降到 80%，杠杆上限升至 1.25 倍，理论增量近 4000 亿。但上周五宽度已到 96.3% 饱和极值、六条指数仍完全空头排列、上证只高 MA20 1.48 点，池内 2 板以上仅 26 只。今天要看的不是涨不涨，是高度能不能接住宽度。</p><div class="table-wrapper"><table><tr><th>原稿要验证什么</th><th>原先定的条件</th><th>应该何时核验</th><th>本轮结果</th></tr><tr><td>10:00 连板家数 &gt;26 只且存储芯片成分中位为正</td><td>升级为梯队启动，主线由启动转加强</td><td>2026-11-30 10:00</td><td>截至09:40尚无匹配原指标、样本和时点的自动核验结果。</td></tr><tr><td>高开后 30 分钟上涨家数跌破 3000 只</td><td>降级为一日回补，宽度判为饱和后衰减</td><td>2026-11-30 09:55</td><td>截至09:40尚无匹配原指标、样本和时点的自动核验结果。</td></tr></table></div><p><strong>本轮核验：</strong>当前可核验的是开盘后指数方向与板块强弱。科创50较昨收 +0.31%，创业板指 -0.93%。板块上涨占比不能代替全A个股上涨占比，收盘资金条件继续留到收盘检验。</p><h2>概念板块资金</h2><p>东财 09:35:01 实采，覆盖 562 个概念，日内累计净额前三与后三为最近多板 +58.36亿元、昨日高振幅 +57.82亿元、昨日涨停_含一字 +50.71亿元、HS300_ -18.55亿元、深证100R -18.01亿元、权重股 -17.65亿元。板块成分重叠，不能相加。个股资金需另核。</p></details></main>
+<footer>本报告由规则引擎在行情时点内自动生成，未经模型改写；数值口径见末节。
+投资小龙虾 AI · 仅供参考，不构成投资建议。</footer>
+</body>
+</html>
