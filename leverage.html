@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>多空杠杆试算 · 资金雷达</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#f3f5f7;color:#213240;font:15px/1.55 system-ui,sans-serif}main,nav{max-width:1150px;margin:auto;padding:16px}header,section{background:white}nav{display:flex;flex-wrap:wrap;gap:16px}a{color:#246878}section{padding:20px;border-radius:12px;margin:12px 0}h1,h2{margin:0 0 10px}h2{font-size:18px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px}label{display:grid;gap:3px}input,select,button{font:inherit;padding:6px;border:1px solid #b6c4ce;border-radius:6px;width:100%}button{width:auto;cursor:pointer}small{color:#596b78}output{display:block;white-space:pre-line;line-height:1.9}[hidden]{display:none!important}</style>
+<header><nav><a href="index.html">资金流</a><a href="dispersion.html">离散度</a><a href="amv.html">活跃度</a><a href="reports.html">研究</a><a href="simu-position.html">A股仓位</a><b>多空杠杆</b><a href="simu.html">概率模拟</a></nav></header><main><h1>多空杠杆试算</h1><small>正价格线性产品 · 金额使用同一结算币种。初始值为虚构示例。</small><section><h2>交易参数</h2><div id="core" class="grid"></div></section><section><h2>交易规格与成本</h2><div id="spec" class="grid"></div></section><section><h2>目标与保护</h2><div id="goals" class="grid"></div></section><section><h2>试算结果</h2><output id="result" aria-live="polite"></output><small>费用按双边估算，止损成交价按输入的滑点估算。跳空与强平可能改变实际损失。</small></section></main>
+<script src="leverage-engine.js"></script><script>
+const el=id=>document.getElementById(id);
+const fields=[
+ ['core','type','产品',[['stocks','股票'],['futures','期货'],['crypto','线性加密合约']]],['core','side','方向',[['long','做多'],['short','做空']]],
+ ['core','equity','账户权益',100000],['core','available','可用资金',50000],['core','riskPct','单笔风险（%）',1],['core','entry','开仓价',100],['core','stop','止损触发价',95],
+ ['spec','multiplier','合约乘数',1,'futures crypto'],['spec','leverage','杠杆倍数',5,'crypto'],['spec','marginPerUnit','每张初始保证金',1000,'futures'],['spec','marginPct','资金占用比例（%）',100,'stocks'],
+ ['spec','step','数量步长',1],['spec','minQty','最小下单数量',1],['spec','minNotional','最小名义金额',0],['spec','priceStep','价格步长（0 表示不校验）',0],
+ ['spec','feeMode','手续费口径',[['rate','按成交金额百分比'],['unit','按每单位固定金额']]],['spec','feeEntry','开仓手续费',0],['spec','feeExit','平仓手续费',0],['spec','slippage','止损滑点（价差）',0],['spec','carry','预计总持仓成本',0],
+ ['goals','rr1','目标一（R）',2],['goals','rr2','目标二（R）',3],['goals','marginMode','保证金模式',[['isolated','逐仓'],['cross','全仓']],'crypto'],['goals','stopBasis','止损触发基准',[['mark','标记价格'],['other','其他价格']],'crypto'],['goals','liquidation','强平参考价（选填）',0,'crypto']
+];
+for(const [group,id,name,value] of fields){
+ const label=document.createElement('label');label.textContent=name;const options=Array.isArray(value);
+ const input=document.createElement(options?'select':'input');input.id=id;
+ if(options){for(const [k,text] of value)input.add(new Option(text,k));}
+ else{input.type='number';input.step='any';input.value=value;}
+ label.append(input);el(group).append(label);
+}
+const fmt=n=>n.toLocaleString('zh-CN',{maximumFractionDigits:6});
+function show(){
+ const p={};for(const [,id,,value,types] of fields){const input=el(id);input.parentElement.hidden=Boolean(types&&!types.split(' ').includes(el('type').value));p[id]=Array.isArray(value)?input.value:input.valueAsNumber;
+ if(input.value===''&&['priceStep','minNotional','slippage','carry','feeEntry','feeExit','liquidation'].includes(id))p[id]=0;}
+ const r=estimateLeverage(p);if(r.status!=='ready'){el('result').textContent=(r.status==='no-trade'?'可用数量 0。':'')+r.message;return;}
+ const lines=['可用数量 '+fmt(r.quantity)+'　限制因素 · '+r.limiting,'名义仓位 '+fmt(r.notional)+'　账户敞口 '+fmt(r.exposure)+' 倍','保证金 '+fmt(r.margin)+'　双边费用 '+fmt(r.tradeFees)+'　预留总资金 '+fmt(r.fundsReserved),'预计止损成交价 '+fmt(r.effectiveStop)+'　预计损失 '+fmt(r.risk)+'（权益的 '+fmt(r.riskPercent)+'%）'];
+ for(const g of r.goals)lines.push(g.reachable?g.rr+'R　目标价 '+fmt(g.price)+(g.aligned?'':'（未对齐价格步长）')+'　毛收益 '+fmt(g.gross)+'　净收益 '+fmt(g.net)+'　净盈亏比 '+fmt(g.netRR)+'　账户收益 '+fmt(g.accountReturn)+'%':g.rr+'R　目标超出正价格范围');
+ lines.push(r.liquidation);el('result').textContent=lines.join('\n');
+}
+document.addEventListener('input',show);show();</script></html>
+
