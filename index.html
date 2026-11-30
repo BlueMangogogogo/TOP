@@ -760,7 +760,7 @@ window.RADAR_REFERENCE={"as_of": "2026-11-27", "source": "OneChart公开资金�
   for(const a of document.querySelectorAll('.btn-report'))a.textContent=a.textContent.replace(/[🌐📈📊📄]/gu,'').trim();
   const top=document.querySelector('.top-bar'),right=top.querySelector('.right');
   const navigation=document.createElement('nav');navigation.className='research-nav';navigation.setAttribute('aria-label','研究导航');
-  navigation.innerHTML='<a class="active" aria-current="page" href="'+(IS_EM?'radar-em.html':'index.html')+'">资金流</a><a href="dispersion.html">离散度</a><a href="amv.html">活跃度</a><a href="reports.html">研究</a><a href="https://calc.onechartlab.com/" target="_blank" rel="noopener" title="参考站工具">仓位计算 ↗</a><a href="https://simu.onechartlab.com/" target="_blank" rel="noopener" title="参考站工具">概率模拟 ↗</a>';
+  navigation.innerHTML='<a class="active" aria-current="page" href="'+(IS_EM?'radar-em.html':'index.html')+'">资金流</a><a href="dispersion.html">离散度</a><a href="amv.html">活跃度</a><a href="reports.html">研究</a><a href="https://calc.onechartlab.com/" target="_blank" rel="noopener" title="参考站工具">仓位计算 ↗</a><a href="simu.html">概率模拟</a>';
   right.before(navigation);
   const switches=document.createElement('div');switches.className='source-switches';switches.setAttribute('aria-label','资金数据源');
   sourceLinks.forEach((a,i)=>{if(i<2){a.className='source-switch'+(i===0?' active':'');a.href=i===0?(IS_EM?'radar-em.html':'index.html'):(IS_EM?'index.html':'radar-em.html');a.textContent=i===0?(IS_EM?'东财':'通达信'):(IS_EM?'通达信':'东财');switches.append(a);}else a.remove();});
