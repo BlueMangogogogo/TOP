@@ -772,10 +772,10 @@ window.RADAR_REFERENCE={"as_of": "2026-12-01", "source": "OneChart公开资金�
   for(const a of document.querySelectorAll('.btn-report'))a.textContent=a.textContent.replace(/[🌐📈📊📄]/gu,'').trim();
   const top=document.querySelector('.top-bar'),right=top.querySelector('.right');
   const navigation=document.createElement('nav');navigation.className='research-nav';navigation.setAttribute('aria-label','研究导航');
-  navigation.innerHTML='<a class="active" aria-current="page" href="'+(IS_EM?'radar-em.html':'index.html')+'">资金流</a><a href="dispersion.html">离散度</a><a href="amv.html">活跃度</a><a href="reports.html">研究</a><a href="simu-position.html">仓位计算</a><a href="simu.html">概率模拟</a>';
+  navigation.innerHTML='<a class="active" aria-current="page" href="radar-em.html">资金流</a><a href="dispersion.html">离散度</a><a href="amv.html">活跃度</a><a href="reports.html">研究</a><a href="simu-position.html">仓位计算</a><a href="simu.html">概率模拟</a>';
   right.before(navigation);
   const switches=document.createElement('div');switches.className='source-switches';switches.setAttribute('aria-label','资金数据源');
-  sourceLinks.forEach((a,i)=>{if(i<2){a.className='source-switch'+(i===0?' active':'');a.href=i===0?(IS_EM?'radar-em.html':'index.html'):(IS_EM?'index.html':'radar-em.html');a.textContent=i===0?(IS_EM?'东财':'通达信'):(IS_EM?'通达信':'东财');switches.append(a);}else a.remove();});
+  sourceLinks.forEach((a,i)=>{if(i<2){a.className='source-switch'+(i===0?' active':'');a.href=i===0?(IS_EM?'radar-em.html':'board-radar.html'):(IS_EM?'board-radar.html':'radar-em.html');a.textContent=i===0?(IS_EM?'东财':'通达信'):(IS_EM?'通达信':'东财');switches.append(a);}else a.remove();});
   document.querySelector('.radar-heading').append(switches);
   exportButton.before($('btnAll'));
   const macro=document.createElement('a');macro.className='macro-link';macro.href='mti.html';macro.textContent='◎';macro.title='宏观择时';right.prepend(macro);
@@ -923,7 +923,7 @@ window.ALIGNED_FUNDS={"date":"2026-12-01","start":"2026-10-21","rows":[{"code":"
       panel.append(h,table);grid.append(panel);
     }
   }
-  let aligned = new URLSearchParams(location.search).get('view') !== 'local';
+  let aligned = new URLSearchParams(location.search).get('view') === 'aligned';
   function refresh(){
     document.body.classList.toggle('aligned-view',aligned);
     view.hidden=!aligned;
