@@ -1035,6 +1035,81 @@ window.RADAR_DETAIL={"archive_rows":{"2026-10-21":[["BK0420.DC","航空机场","
   toggle.onclick=()=>{aligned=!aligned;refresh();};query.oninput=render;refresh();
 })();
 
+
+(() => {
+  const title = [...document.querySelectorAll('section > h2')].find(h => h.textContent === '资金与市场活跃度');
+  if (!title) return;
+  const panel = title.parentElement;
+  panel.classList.add('market-context');
+  const make = (tag, text='') => Object.assign(document.createElement(tag), {textContent:text});
+  const style = make('style', `
+    section.market-context{max-width:1464px;margin:32px auto;padding:16px!important;color:var(--text);font-size:13px;line-height:1.55}
+    .market-context h2{font-size:20px;margin:0 0 12px}.market-context h3{margin:28px 0 6px;font-size:16px}
+    .market-context p{color:var(--t2);margin:6px 0}.mc-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:10px}
+    .mc-kpis article{padding:14px;background:var(--bg2);border:1px solid var(--border);border-radius:10px}
+    .mc-kpis h4{font-size:13px}.mc-kpis strong{display:block;font-size:26px;font-variant-numeric:tabular-nums}
+    .mc-scroll{overflow-x:auto}.market-context table{width:100%;background:var(--bg2);font-variant-numeric:tabular-nums;border-collapse:collapse}
+    .market-context th,.market-context td{padding:8px 12px;white-space:nowrap;text-align:right}.market-context th:first-child,.market-context td:first-child{text-align:left}
+    .market-context th{background:var(--bg3)}.market-context tbody tr:hover{background:var(--ho)}.market-context button{font:inherit;color:inherit;cursor:pointer;background:transparent;border:0}
+    .market-context .mc-price{font-weight:700;font-size:16px}.market-context .mc-up{color:var(--red)}.market-context .mc-down{color:var(--green)}
+    .market-context summary{cursor:pointer;padding:9px 0;font-weight:600}.market-context details{border-bottom:1px solid var(--border)}
+    .mc-readout{display:inline-block;padding:3px 8px;background:var(--bg2);font-variant-numeric:tabular-nums}
+  `);
+  document.head.append(style);
+  const signClass = n => n>0?'mc-up':n<0?'mc-down':'';
+  const kpis=make('div');kpis.className='mc-kpis';title.after(kpis);
+  let paragraph=kpis.nextElementSibling;
+  while(paragraph?.tagName==='P' && paragraph.textContent.includes('｜')){
+    const next=paragraph.nextElementSibling;
+    const [label,body]=paragraph.textContent.split('｜');
+    const card=make('article');card.append(make('h4',label));
+    const match=label==='活跃市值'?body.match(/([+-][\d.]+)%/):label==='90日行业离散指数'?body.match(/原始值 ([\d.]+)/):null;
+    if(match){const metric=make('strong',match[0].replace('原始值 ',''));if(label==='活跃市值')metric.className=signClass(Number(match[1]));card.append(metric);}
+    else if(body.includes('本期留空'))card.append(make('strong','数据待补'));
+    paragraph.textContent=body;card.append(paragraph);kpis.append(card);paragraph=next;
+  }
+  const source=window.RADAR_REFERENCE;
+  for(const table of panel.querySelectorAll('table')){
+    const header=table.rows[0];
+    if(!header)continue;
+    const labels=()=>Array.from(header.cells,c=>c.textContent);
+    const flow=labels().includes('单日流入率')&&labels().includes('连续流入');
+    const ten=labels().includes('10日净额');
+    const category=flow?'概念板块':table.closest('details')?.querySelector('summary')?.textContent.split(' · ')[0];
+    if(flow||ten){
+      const sectionTitle=flow?table.previousElementSibling:table.closest('details');
+      const stamp=flow?sectionTitle?.textContent:sectionTitle?.parentElement?.querySelector('h3')?.textContent;
+      let preface=sectionTitle;
+      if(ten){while(preface && preface.tagName!=='P')preface=preface.previousElementSibling;}
+      const date=(flow?stamp:preface?.textContent)?.match(/\d{4}-\d{2}-\d{2}/)?.[0];
+      const records=new Map((date===source?.as_of?source.rows:[]).filter(r=>r.category===category).map(r=>[r.name,r.price_change]));
+      const th=make('th','当日涨跌幅');header.cells[0].after(th);
+      for(const row of Array.from(table.rows).slice(1)){const v=records.get(row.cells[0].textContent);row.insertCell(1).textContent=Number.isFinite(v)?(v>0?'+':'')+v.toFixed(2)+'%':'—';}
+    }
+    const heads=labels();
+    for(const [i,label] of heads.entries()){
+      const price=/涨幅|涨跌|累计涨幅/.test(label);
+      if(price)for(const row of Array.from(table.rows).slice(1)){const cell=row.cells[i];if(cell)cell.className='mc-price '+signClass(parseFloat(cell.textContent));}
+      if(!flow&&!ten)continue;
+      if(i===0)continue;
+      const units={'单日净额':'（亿）','5日净额':'（亿）','10日净额':'（亿）','连续流入':'（天）','30日在榜':'（天）'};
+      const name=label+(units[label]||'');
+      const th=header.cells[i],b=make('button',name+' ↕');b.dataset.label=name;th.replaceChildren(b);
+      b.onclick=()=>{
+        const down=th.getAttribute('aria-sort')!=='descending';
+        for(const h of header.cells)h.removeAttribute('aria-sort');th.setAttribute('aria-sort',down?'descending':'ascending');
+        for(const button of header.querySelectorAll('button'))button.textContent=button.dataset.label+' ↕';
+        b.textContent=name+(down?' ↓':' ↑');
+        const rows=Array.from(table.rows).slice(1).sort((a,b)=>{const x=parseFloat(a.cells[i].textContent),y=parseFloat(b.cells[i].textContent);return Number.isNaN(x)?Number.isNaN(y)?0:1:Number.isNaN(y)?-1:(x-y)*(down?-1:1);});
+        for(const row of rows)row.parentElement.append(row);
+      };
+    }
+    if(table.parentElement===panel){const wrap=make('div');wrap.className='mc-scroll';table.before(wrap);wrap.append(table);}
+  }
+  const bars=[...panel.querySelectorAll('span[title]')].filter(el=>/^\d{4}-?\d{2}-?\d{2} [\d.]+$/.test(el.title));
+  if(bars.length){const output=make('output');output.className='mc-readout';const show=bar=>output.textContent='原始离散度　'+bar.title;bars[0].parentElement.after(output);show(bars.at(-1));for(const bar of bars){bar.tabIndex=0;bar.ariaLabel=bar.title;bar.onfocus=bar.onpointerenter=bar.onclick=()=>show(bar);}}
+})();
+
 </script>
 </body>
 </html>
