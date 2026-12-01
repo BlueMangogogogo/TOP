@@ -897,7 +897,8 @@ window.ALIGNED_FUNDS={"date":"2026-12-01","start":"2026-10-21","rows":[{"code":"
       const h=document.createElement('h3');h.textContent=title;
       const table=document.createElement('table');
       const header=table.createTHead().insertRow();
-      for(const label of ['名次','板块','涨跌幅 %','本地评分','波段净额 亿','波段流入率 %','单日净额 亿','单日流入率 %','近30日在榜天数']){
+      const showArchiveScore=i!==1 && snapshot.rankingSources[group.value][i]==='参考站当日排名';
+      for(const label of ['名次','板块','涨跌幅 %',...(showArchiveScore?['参考排名用分']:[]),'本地评分','波段净额 亿','波段流入率 %','单日净额 亿','单日流入率 %','近30日在榜天数']){
         const th=document.createElement('th');th.textContent=label;header.append(th);
       }
       const body=table.createTBody();
@@ -909,7 +910,7 @@ window.ALIGNED_FUNDS={"date":"2026-12-01","start":"2026-10-21","rows":[{"code":"
       for(const [r,rank] of subset){
         if(q && !(r.name+r.code).toUpperCase().includes(q))continue;
         const tr=body.insertRow();
-        for(const value of [rank,r.name,fmt(r.change),fmt(r.scores[i]),fmt(r.waveNet),fmt(r.waveRatio,100),fmt(r.net),fmt(r.ratio,100),r.days[i][side]??'—']){
+        for(const value of [rank,r.name,fmt(r.change),...(showArchiveScore?[fmt(metric(r))]:[]),fmt(r.scores[i]),fmt(r.waveNet),fmt(r.waveRatio,100),fmt(r.net),fmt(r.ratio,100),r.days[i][side]??'—']){
           tr.insertCell().textContent=value;
         }
       }
