@@ -1,7 +1,7 @@
 {
-  "last_updated": "2026-12-01T18:54:51",
-  "total": 439,
-  "daily_count": 353,
+  "last_updated": "2026-12-01T22:51:44",
+  "total": 441,
+  "daily_count": 355,
   "industry_count": 86,
   "reports": [
     {
@@ -13,6 +13,17 @@
       "type": "daily",
       "quality": "degraded",
       "size_kb": 62.7,
+      "date": "2026-12-01"
+    },
+    {
+      "relative_path": "reports/2026-12-01/研报巡逻.html",
+      "id": "2026-12-01-研报巡逻",
+      "display_date": "12月1日",
+      "title": "研报巡逻",
+      "category": "日常复盘",
+      "type": "daily",
+      "quality": "complete",
+      "size_kb": 20.7,
       "date": "2026-12-01"
     },
     {
@@ -68,6 +79,17 @@
       "type": "daily",
       "quality": "degraded",
       "size_kb": 65.8,
+      "date": "2026-12-01"
+    },
+    {
+      "relative_path": "reports/2026-12-01/宏观择时日报_MTIv3_20261201.html",
+      "id": "2026-12-01-宏观择时日报_MTIv3_20261201",
+      "display_date": "12月1日",
+      "title": "宏观择时日报_MTIv3_20261201",
+      "category": "宏观择时",
+      "type": "daily",
+      "quality": "degraded",
+      "size_kb": 77.2,
       "date": "2026-12-01"
     },
     {
