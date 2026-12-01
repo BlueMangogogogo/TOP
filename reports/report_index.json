@@ -1,9 +1,20 @@
 {
-  "last_updated": "2026-11-30T23:31:14",
-  "total": 432,
-  "daily_count": 346,
+  "last_updated": "2026-12-01T08:15:51",
+  "total": 433,
+  "daily_count": 347,
   "industry_count": 86,
   "reports": [
+    {
+      "relative_path": "reports/2026-12-01/盘前简报.html",
+      "id": "2026-12-01-盘前简报",
+      "display_date": "12月1日",
+      "title": "盘前简报",
+      "category": "日常复盘",
+      "type": "daily",
+      "quality": "degraded",
+      "size_kb": 76.9,
+      "date": "2026-12-01"
+    },
     {
       "relative_path": "reports/2026-11-30/行业调研_医药.html",
       "id": "2026-11-30-行业调研_医药",
