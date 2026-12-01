@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-01T14:11:52",
+  "last_updated": "2026-12-01T14:13:55",
   "total": 437,
   "daily_count": 351,
   "industry_count": 86,
@@ -34,7 +34,7 @@
       "category": "日常复盘",
       "type": "daily",
       "quality": "degraded",
-      "size_kb": 49.6,
+      "size_kb": 49.0,
       "date": "2026-12-01"
     },
     {
