@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>开盘速览</title>
+<style>
+
+/* report-builder v2.2.2 — centered organization roots
+   Brand DNA: yellow / red / gray / black
+   Direction: editorial paper, precise rules, no rounded color-bar cards
+*/
+:root {
+  --accent: #d7a62c;
+  --accent-strong: #b88712;
+  --accent-soft: #f7f0dd;
+  --signal: #a63a2e;
+  --signal-soft: #f8ece9;
+  --ink: #1d1c19;
+  --text: #37342f;
+  --muted: #777168;
+  --line: #d8d4cb;
+  --line-soft: #ebe8e1;
+  --canvas: #efede7;
+  --paper: #fffefa;
+  --paper-alt: #f6f4ee;
+  --code-bg: #22211e;
+  --code-text: #f4f1e8;
+  --font-sans: "Inter", "Helvetica Neue", "PingFang SC", "Microsoft YaHei", "微软雅黑", "Noto Sans SC", system-ui, sans-serif;
+  --font-display: "Noto Serif SC", "Songti SC", STSong, serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --measure: 960px;
+}
+
+* { box-sizing: border-box; }
+html {
+  scroll-behavior: smooth;
+  background: var(--canvas);
+}
+body {
+  min-height: calc(100vh - 64px);
+  max-width: var(--measure);
+  margin: 32px auto 56px;
+  padding: 66px 66px 78px;
+  border: 1px solid #dedad1;
+  color: var(--text);
+  background: var(--paper);
+  box-shadow: 0 18px 44px rgba(46, 40, 30, 0.07);
+  font-family: var(--font-sans);
+  font-size: 15.5px;
+  line-height: 1.82;
+  letter-spacing: 0.006em;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Masthead */
+.report-header {
+  position: relative;
+  margin-bottom: 50px;
+  padding: 38px 0 24px;
+  border-top: 5px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+.report-header::before {
+  position: absolute;
+  top: -7px;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  background: var(--accent);
+  content: "";
+}
+.report-header h1 {
+  max-width: 800px;
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(32px, 4.5vw, 45px);
+  font-weight: 700;
+  line-height: 1.23;
+  letter-spacing: -0.035em;
+}
+.meta {
+  position: absolute;
+  top: 14px;
+  right: 0;
+  color: var(--muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+  letter-spacing: 0.085em;
+  white-space: nowrap;
+}
+
+main { display: block; }
+h2, h3, h4 {
+  color: var(--ink);
+  break-after: avoid-page;
+}
+h2 {
+  position: relative;
+  margin: 54px 0 18px;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--ink);
+  font-family: var(--font-display);
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.38;
+  letter-spacing: -0.018em;
+}
+h2::before {
+  position: absolute;
+  top: -2px;
+  left: 0;
+  width: 30px;
+  border-top: 4px solid var(--accent);
+  content: "";
+}
+h3 {
+  margin: 34px 0 12px;
+  font-size: 17.5px;
+  font-weight: 740;
+  line-height: 1.48;
+  letter-spacing: -0.008em;
+}
+h4 {
+  margin: 24px 0 9px;
+  color: #4a4640;
+  font-size: 14.5px;
+  font-weight: 740;
+  letter-spacing: 0.01em;
+}
+p { margin: 11px 0; }
+strong { color: var(--ink); font-weight: 740; }
+em { color: #57524b; }
+hr {
+  margin: 40px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+/* Lists */
+ul, ol { margin: 12px 0 15px; padding-left: 1.5em; }
+li { margin: 5px 0; padding-left: 0.18em; }
+li::marker {
+  color: var(--accent-strong);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+/* Links and media */
+a {
+  color: #6d510f;
+  text-decoration-color: rgba(109, 81, 15, 0.38);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+a:hover { color: var(--signal); text-decoration-color: currentColor; }
+img, svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 26px auto;
+}
+figure { margin: 30px 0; }
+figcaption {
+  margin-top: 9px;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+
+/* Tables: editorial rules rather than dashboard cards */
+.table-wrapper {
+  margin: 24px 0 32px;
+  overflow-x: auto;
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--paper);
+  box-shadow: none;
+  -webkit-overflow-scrolling: touch;
+}
+table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  line-height: 1.58;
+  font-variant-numeric: tabular-nums;
+}
+thead { display: table-header-group; }
+thead th {
+  padding: 12px 13px 11px;
+  border-right: 1px solid #ddd8ce;
+  border-bottom: 1px solid var(--ink);
+  background: #efede6;
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 760;
+  letter-spacing: 0.018em;
+  text-align: left;
+  vertical-align: bottom;
+  white-space: nowrap;
+}
+thead th:last-child { border-right: 0; }
+tbody td {
+  padding: 11px 13px;
+  border-right: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--line-soft);
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+tbody td:last-child { border-right: 0; }
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:nth-child(even) { background: #faf9f5; }
+tbody tr:hover { background: #f6f1e4; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Quotes and semantic notes: square, ruled, restrained */
+blockquote {
+  margin: 24px 0;
+  padding: 3px 0 3px 20px;
+  border-left: 2px solid #aaa399;
+  color: #5a554d;
+  font-family: var(--font-display);
+  font-size: 14.5px;
+}
+blockquote p:first-child, .highlight p:first-child, .warning p:first-child { margin-top: 0; }
+blockquote p:last-child, .highlight p:last-child, .warning p:last-child { margin-bottom: 0; }
+.highlight, .warning {
+  margin: 24px 0;
+  padding: 16px 18px;
+  border-right: 0;
+  border-left: 0;
+  border-radius: 0;
+  font-size: 14px;
+  break-inside: avoid-page;
+}
+.highlight {
+  border-top: 2px solid var(--accent-strong);
+  border-bottom: 1px solid #d8c89d;
+  background: var(--accent-soft);
+  color: #55471f;
+}
+.warning {
+  border-top: 2px solid var(--signal);
+  border-bottom: 1px solid #d9bbb5;
+  background: var(--signal-soft);
+  color: #742e26;
+}
+
+/* Code */
+code, kbd, samp {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+:not(pre) > code {
+  padding: 0.1em 0.32em;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: var(--paper-alt);
+  color: #693525;
+  overflow-wrap: anywhere;
+}
+pre, .codehilite {
+  margin: 22px 0 28px;
+  overflow: auto;
+  border-radius: 0;
+  background: var(--code-bg);
+  color: var(--code-text);
+  break-inside: avoid-page;
+}
+pre { padding: 17px 19px; line-height: 1.65; tab-size: 4; }
+.codehilite pre { margin: 0; }
+.codehilite .c, .codehilite .cm, .codehilite .c1 { color: #9a9a92; }
+.codehilite .k, .codehilite .kd, .codehilite .kn { color: #f0bf57; }
+.codehilite .s, .codehilite .s1, .codehilite .s2 { color: #a8d08d; }
+.codehilite .m, .codehilite .mi, .codehilite .mf { color: #d7a7d9; }
+
+/* Native process and hierarchy diagrams */
+.flow-diagram, .org-chart {
+  margin: 20px 0 30px;
+  padding: 8px 0 0;
+  overflow-x: auto;
+  border: 0;
+  break-inside: avoid-page;
+  -webkit-overflow-scrolling: touch;
+}
+.flow-lane {
+  display: flex;
+  min-width: max-content;
+  align-items: stretch;
+  gap: 8px;
+}
+.flow-lane + .flow-lane { margin-top: 14px; }
+.flow-step {
+  display: grid;
+  grid-template-columns: auto minmax(78px, 1fr);
+  min-width: 128px;
+  max-width: 200px;
+  align-items: baseline;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  background: #faf9f5;
+}
+.flow-index {
+  color: var(--accent-strong);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.flow-label { color: var(--ink); font-size: 13.5px; font-weight: 700; }
+.flow-arrow {
+  align-self: center;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 16px;
+  line-height: 1;
+}
+.org-tree, .org-tree ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.org-tree li { position: relative; margin: 0; padding: 0; }
+.org-tree > li + li { margin-top: 28px; }
+.org-tree > li > .org-root-node {
+  display: block;
+  width: max-content;
+  min-width: 150px;
+  margin: 0 auto 18px;
+}
+.org-tree > li > ul {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 14px;
+  padding-top: 18px;
+  border-top: 1px solid #aaa399;
+}
+.org-tree > li > ul > li {
+  min-width: 0;
+  text-align: center;
+}
+.org-tree > li > ul > li::before {
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  height: 18px;
+  border-left: 1px solid #aaa399;
+  content: "";
+}
+.org-tree > li > ul > li > .org-node { width: 100%; min-width: 0; }
+.org-tree > li > ul > li > ul {
+  display: grid;
+  gap: 6px;
+  margin-top: 7px;
+}
+.org-tree > li > ul > li > ul > li::before { display: none; }
+.org-tree > li > ul > li > ul > li > .org-node {
+  width: 100%;
+  min-width: 0;
+  padding: 6px 8px;
+  border-color: var(--line);
+  background: transparent;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.org-tree ul ul ul {
+  display: block;
+  margin: 6px 0 0 10px;
+  padding-left: 12px;
+  border-left: 1px solid var(--line);
+  text-align: left;
+}
+.org-tree ul ul ul > li { margin: 3px 0; }
+.org-node {
+  display: inline-block;
+  min-width: 150px;
+  padding: 8px 12px;
+  border: 1px solid var(--ink);
+  background: var(--paper-alt);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.org-root-node {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  text-align: center;
+}
+.diagram-empty { margin: 0; color: var(--muted); font-size: 13px; }
+
+/* Editorial table of contents and footnotes */
+.toc {
+  margin: 12px 0 44px;
+  padding: 20px 0 22px;
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+}
+.toc > span, .toc > p:first-child {
+  display: block;
+  margin: 0 0 12px;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+}
+.toc ul {
+  margin: 0;
+  padding-left: 1.25em;
+  columns: 2;
+  column-gap: 44px;
+}
+.toc li { break-inside: avoid; margin: 4px 0; }
+.toc a { color: var(--text); text-decoration: none; }
+.toc a:hover { color: var(--signal); }
+.footnote, .footnote-ref { font-variant-numeric: tabular-nums; }
+.footnote {
+  margin-top: 46px;
+  padding-top: 16px;
+  border-top: 1px solid var(--ink);
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+/* Small inline labels retained for existing reports */
+.tag, .tag-red {
+  display: inline-block;
+  margin: 0 5px 4px 0;
+  padding: 1px 5px 2px;
+  border-radius: 0;
+  font-size: 11px;
+  font-weight: 760;
+  letter-spacing: 0.025em;
+}
+.tag { border-bottom: 2px solid var(--accent); background: transparent; color: #6a5116; }
+.tag-red { border-bottom: 2px solid var(--signal); background: transparent; color: var(--signal); }
+
+footer {
+  margin-top: 68px;
+  padding-top: 20px;
+  border-top: 3px solid var(--ink);
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.7;
+  break-inside: avoid-page;
+}
+footer p { margin: 4px 0; }
+footer .disclaimer strong { color: #514d46; }
+footer .provenance { font-variant-numeric: tabular-nums; letter-spacing: 0.015em; }
+
+@media (max-width: 720px) {
+  html { background: var(--paper); }
+  body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 32px 18px 48px;
+    border: 0;
+    box-shadow: none;
+    font-size: 14px;
+    line-height: 1.76;
+  }
+  .report-header { margin-bottom: 36px; padding-top: 34px; padding-bottom: 20px; }
+  .report-header::before { top: -6px; width: 8px; height: 8px; }
+  .report-header h1 { font-size: 29px; letter-spacing: -0.025em; }
+  .meta { top: 11px; font-size: 10px; letter-spacing: 0.06em; }
+  h2 { margin-top: 44px; font-size: 22px; }
+  h3 { margin-top: 29px; font-size: 16.5px; }
+  .toc ul { columns: 1; }
+  .flow-lane { min-width: 0; flex-direction: column; gap: 8px; }
+  .flow-step { width: 100%; max-width: none; }
+  .flow-arrow { align-self: center; font-size: 0; }
+  .flow-arrow::before { content: "↓"; font-size: 16px; }
+  .org-chart { overflow-x: visible; }
+  .org-tree > li > ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .org-node { min-width: 130px; }
+  table { min-width: 520px; font-size: 12px; }
+  thead th, tbody td { padding: 9px 10px; }
+}
+
+@page {
+  size: A4;
+  margin: 15mm 14mm 17mm;
+}
+
+@media print {
+  :root { --measure: none; }
+  html { scroll-behavior: auto; background: #fff; }
+  body {
+    min-height: 0;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    color: #222;
+    background: #fff;
+    box-shadow: none;
+    font-size: 10.5pt;
+    line-height: 1.62;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .report-header { margin-bottom: 8mm; padding-top: 8mm; }
+  .report-header h1 { font-size: 25pt; }
+  .meta { top: 3mm; }
+  h2 { margin-top: 8mm; font-size: 15.5pt; }
+  h3 { font-size: 12pt; }
+  h2, h3, h4 { break-after: avoid-page; }
+  p, li { orphans: 3; widows: 3; }
+  a { color: inherit; text-decoration: none; }
+  .toc ul { columns: 2; }
+  .table-wrapper, .flow-diagram, .org-chart { overflow: visible; border-color: #777; box-shadow: none; }
+  .flow-lane { min-width: 0; gap: 2mm; }
+  .flow-step { min-width: 25mm; padding: 2.5mm 3mm; }
+  .flow-index { font-size: 7.5pt; }
+  .flow-label { font-size: 9pt; }
+  .org-tree > li > .org-root-node,
+  .org-tree > li > ul > li > .org-node { min-width: 28mm; }
+  table { min-width: 0; font-size: 8.3pt; }
+  thead { display: table-header-group; }
+  thead th { white-space: normal; overflow-wrap: anywhere; }
+  tr, img, blockquote, .highlight, .warning, pre, .codehilite,
+  .flow-diagram, .flow-step, .org-chart, .org-node { break-inside: avoid-page; }
+  tbody tr:hover { background: inherit; }
+  footer { margin-top: 10mm; }
+}
+
+
+</style>
+</head>
+<body class="profile-finance">
+<header class="report-header">
+  <h1>开盘速览</h1>
+  <div class="meta">📅 2026年12月02日 · 行情截止 09:40 · 通道 sina · 规则化准点渲染 09:40:19 | 投资小龙虾 AI | 仅供参考</div>
+</header>
+<main><script>/* Reports use price colours only for signed, labelled observations. */
+(() => {
+  const style=document.createElement('style');
+  style.textContent='.report-rise{color:#c43a3a!important;font-weight:700}.report-fall{color:#16806b!important;font-weight:700}.report-recap{border:1px solid #ced8e5;border-left:4px solid #274b78;border-radius:9px;padding:14px;background:#f3f6fa}.report-recap h2{margin-top:0}th{background:#e9eff7!important;color:#173653!important}h2{scroll-margin-top:15px}';
+  document.head.append(style);
+  for(const cell of document.querySelectorAll('td')){
+    const text=cell.textContent.trim();
+    if(/^[+＋−–-]?[\d.,]+\s*(%|亿|亿元|点|个百分点)?$/.test(text)&&/^[+＋−–-]/.test(text)){
+      cell.classList.add(/^[−–-]/.test(text)?'report-fall':'report-rise');
+    }
+  }
+  const walker=document.createTreeWalker(document.querySelector('main')||document.body,NodeFilter.SHOW_TEXT);
+  const texts=[];while(walker.nextNode())texts.push(walker.currentNode);
+  for(const node of texts){
+    if(node.parentElement.closest('script,style,a,#sources,.report-rise,.report-fall'))continue;
+    const pattern=/[+＋−–-]\d+(?:\.\d+)?\s*(?:%|亿元|亿|个百分点)/g;
+    if(!pattern.test(node.data))continue;pattern.lastIndex=0;
+    const fragment=document.createDocumentFragment();let last=0;
+    for(const match of node.data.matchAll(pattern)){
+      fragment.append(document.createTextNode(node.data.slice(last,match.index)));
+      const span=document.createElement('span');span.textContent=match[0];
+      span.className=/^[−–-]/.test(match[0])?'report-fall':'report-rise';fragment.append(span);last=match.index+match[0].length;
+    }
+    fragment.append(document.createTextNode(node.data.slice(last)));node.replaceWith(fragment);
+  }
+  for(const h of document.querySelectorAll('h2')){
+    if(/收盘验收|晚间复核|午后验证/.test(h.textContent))h.parentElement.classList.add('report-recap');
+  }
+})();
+</script><h2>开盘验证 · 竞价信号还剩多少</h2><div class="table-wrapper"><table><tr><th>核对项</th><th>本时点结论</th></tr><tr><td>盘前留下的判断</td><td>隔夜外盘把单点修复升级为算力硬件全面进攻：费半涨4.71%，Coherent涨9.57%、美光涨5.96%。A股昨日却用28.7%的上涨占比和2板以上降至21只否定高度接棒。今日矛盾是先修宽度。</td></tr><tr><td>开盘后的承接</td><td>上证较开盘 +0.16%，256 个有效板块中 165 个上涨。截至09:40，行情继续扩散的依据较多；若指数跌回开盘价且上涨板块降至半数以下，改看分化。</td></tr><tr><td>下一次验证</td><td>11:30 核对同板块资金和领涨股是否延续；仅龙头走强时，保留个股解释。</td></tr></table></div><h2>竞价异常股到09:40走成了什么样</h2><div class="table-wrapper"><table><tr><th>股票及竞价涨跌幅</th><th>方向</th><th>09:40验证</th></tr><tr><td>龙图光罩（688721）竞价 +13.04%</td><td>高开</td><td>通达信09:40收 34.75元（+7.42%）；仍在竞价同侧。</td></tr><tr><td>南凌科技（300921）竞价 +10.60%</td><td>高开</td><td>通达信09:40收 14.94元（+20.00%）；仍在竞价同侧。</td></tr><tr><td>黑芝麻（000716）竞价 +10.08%</td><td>高开</td><td>通达信09:40收 6.18元（+2.15%）；仍在竞价同侧。</td></tr><tr><td>ST科蓝（300663）竞价 -19.95%</td><td>低开</td><td>通达信09:40收 6.38元（-19.95%）；仍在竞价同侧。</td></tr><tr><td>*ST赛为（300044）竞价 -15.18%</td><td>低开</td><td>通达信09:40收 1.93元（-13.84%）；仍在竞价同侧。</td></tr><tr><td>*ST启环（000826）竞价 -10.47%</td><td>低开</td><td>通达信09:40收 0.78元（-9.30%）；仍在竞价同侧。</td></tr></table></div><h2>🌃 一、隔夜外围市场</h2><div class="table-wrapper"><table><tr><th>市场</th><th>表现</th><th>对A股的观察意义</th></tr><tr><td>标普500 ETF（SPY）</td><td>12-01 报价 739.05美元（+0.84%）</td><td>作为美国大盘基准，与行业基金作同日比较。</td></tr><tr><td>纳斯达克100 ETF（QQQ）</td><td>12-01 报价 670.01美元（+1.80%）</td><td>观察美国大型成长股。A股映射看算力与成长板块的成分中位数。</td></tr><tr><td>道琼斯工业平均指数 ETF（DIA）</td><td>12-01 报价 509.16美元（+0.34%）</td><td>观察美国蓝筹股，和科技板块比较可判断行情有无扩散。</td></tr><tr><td>罗素2000 ETF（IWM）</td><td>12-01 报价 275.52美元（+0.70%）</td><td>观察美国小盘股是否参与。国内小盘风格另看中证1000及全市场宽度。</td></tr><tr><td>半导体 ETF（SMH）</td><td>12-01 报价 467.13美元（+3.99%）</td><td>观察美国芯片股。A股映射看存储、设备与封装能否共同走强。</td></tr><tr><td>英伟达（NVDA）</td><td>12-01 报价 156.67美元（+2.70%）</td><td>个股表现用于跟踪算力链，需行业层面验证。</td></tr><tr><td>MU</td><td>12-01 报价 731.58美元（+5.96%）</td><td>资产类别待核，保留原代码。</td></tr><tr><td>AVGO</td><td>12-01 报价 341.86美元（+5.41%）</td><td>资产类别待核，保留原代码。</td></tr><tr><td>TSM</td><td>12-01 报价 378.32美元（+3.54%）</td><td>资产类别待核，保留原代码。</td></tr><tr><td>ASML</td><td>12-01 报价 1332.50美元（+1.24%）</td><td>资产类别待核，保留原代码。</td></tr><tr><td>COHR</td><td>12-01 报价 265.86美元（+9.57%）</td><td>资产类别待核，保留原代码。</td></tr><tr><td>LITE</td><td>12-01 报价 580.35美元（+5.38%）</td><td>资产类别待核，保留原代码。</td></tr><tr><td>CIEN</td><td>12-01 报价 296.11美元（+7.13%）</td><td>资产类别待核，保留原代码。</td></tr><tr><td>ANET</td><td>12-01 报价 195.71美元（+7.46%）</td><td>资产类别待核，保留原代码。</td></tr><tr><td>USO</td><td>12-01 报价 143.55美元（+4.42%）</td><td>资产类别待核，保留原代码。</td></tr><tr><td>GLD</td><td>12-01 报价 330.62美元（-0.46%）</td><td>资产类别待核，保留原代码。</td></tr></table></div><p>外围小结（2026-12-01）　科技、蓝筹与小盘同步上涨，海外修复的参与面较广。 开盘后用本地资金与成分股宽度验证；若只有龙头响应，保留个股解释。</p><h2>🌏 二、亚太早盘</h2><div class="table-wrapper"><table><tr><th>市场</th><th>表现</th></tr><tr><td>香港恒生指数</td><td>2026-11-30前收 22902.43；无当日已完成五分钟线</td></tr><tr><td>日本日经225</td><td>09:30 61629.46（+2.59%） </td></tr><tr><td>韩国KOSPI</td><td>09:25 5427.89（+3.96%） 报价滞后，不能确认当前同步走势</td></tr></table></div><h2>📰 三、隔夜重大消息</h2><div class="table-wrapper"><table><tr><th>序号</th><th>事件</th><th>影响</th><th>强度</th></tr><tr><td>1</td><td>美股12月1日三大指数收涨，费半+4.71%，存储与光通信爆发（北京12月2日05:00收盘）</td><td>利多A股算力硬件</td><td>强</td></tr><tr><td>2</td><td>WTI原油涨近5%、布伦特涨超4%，因霍尔木兹海峡三艘油轮触雷爆炸起火（12月1日美盘时段）</td><td>利多油气海运，压制高估值成长</td><td>强</td></tr><tr><td>3</td><td>工信部发布实施细则强化稀土开采总量控制、严禁违规超采并推动兼并重组</td><td>利多稀土永磁供给端</td><td>中</td></tr><tr><td>4</td><td>高盛将2027年全球氧化镨钕缺口预测由2400吨上调至6900吨（12月1日午后港股已反应）</td><td>强化稀土中期逻辑，但昨日已部分定价</td><td>中</td></tr><tr><td>5</td><td>证监会违规减持处罚新规12月1日落地；九阳股份、真视通被重点监控，全筑股份停牌核查</td><td>压制高位连板生态</td><td>中</td></tr></table></div><h2>🔥 四、昨日主线回顾</h2><div class="table-wrapper"><table><tr><th>板块</th><th>昨日涨幅</th><th>龙头标的</th><th>今日竞价方向</th></tr><tr><td>存储芯片</td><td>—</td><td>—</td><td>板块竞价缺同口径成分截面</td></tr><tr><td>光模块-CPO</td><td>—</td><td>—</td><td>板块竞价缺同口径成分截面</td></tr><tr><td>稀土永磁</td><td>—</td><td>—</td><td>板块竞价缺同口径成分截面</td></tr></table></div><h2>🪜 五、连板天梯</h2><div class="table-wrapper"><table><tr><th>标的</th><th>连板</th><th>所属板块</th><th>板型</th><th>核心逻辑</th></tr><tr><td>—</td><td>—</td><td>—</td><td>—</td><td>缺已核对的前日涨停池。</td></tr></table></div><h2>💰 六、板块轮动预判</h2><div class="table-wrapper"><table><tr><th>今日关注方向</th><th>核心逻辑</th><th>优先级</th></tr><tr><td>信息安全</td><td>当前板块涨幅 +6.56%；午盘复查成员是否同步走强。</td><td>开盘领先</td></tr><tr><td>宽带提速</td><td>当前板块涨幅 +4.24%；午盘复查成员是否同步走强。</td><td>开盘领先</td></tr><tr><td>华为概念</td><td>当前板块涨幅 +3.34%；午盘复查成员是否同步走强。</td><td>开盘领先</td></tr><tr><td>存储芯片</td><td>—</td><td>盘前跟踪</td></tr><tr><td>光模块-CPO</td><td>—</td><td>盘前跟踪</td></tr><tr><td>稀土永磁</td><td>—</td><td>盘前跟踪</td></tr></table></div><h2>🎯 八、今日操作策略</h2><p><strong>盘面判断　</strong>上证较开盘 +0.16%，256 个有效板块中 165 个上涨。截至09:40，行情继续扩散的依据较多；若指数跌回开盘价且上涨板块降至半数以下，改看分化。</p><p><strong>存储芯片　</strong>待核；失效条件：待核。</p><p><strong>光模块-CPO　</strong>待核；失效条件：待核。</p><h2>🔭 九、今日关键观察点</h2><div class="table-wrapper"><table><tr><th>时间</th><th>观察内容</th><th>重要性</th></tr><tr><td>11:30</td><td>竞价强弱是否扩散到更多成分股；核对同一组样本。</td><td>优先</td></tr></table></div><h2>概念资金与竞价验证</h2><p>沿用 2026-12-01 的概念名单与评分前八；竞价为有效撮合股等权涨幅。资金单位亿元，09:40采样以行情时标为准。缺失值留空。</p><p>来源为通达信竞价撮合、东财概念主力净额；名单按前日东财BK。高开/有效/成分依次列数，未取得报价的成员保持缺失。采样 09:35:01采集／行情 09:35:00；09:40:12采集／行情 09:40:09。</p><table><tr><th>前日关注概念</th><th>竞价涨幅</th><th>高开/有效/成分</th><th>09:40累计净额</th><th>09:35—09:40变化</th></tr><tr><td>PCB</td><td>+0.98%</td><td>167/207/216</td><td>+1.210 亿</td><td>-0.426 亿</td></tr><tr><td>苹果概念</td><td>+0.90%</td><td>102/121/125</td><td>+2.064 亿</td><td>+1.596 亿</td></tr><tr><td>先进封装</td><td>+1.49%</td><td>103/106/115</td><td>+5.309 亿</td><td>+2.280 亿</td></tr><tr><td>通信技术</td><td>+1.09%</td><td>319/370/381</td><td>+14.424 亿</td><td>+4.469 亿</td></tr><tr><td>华为昇腾</td><td>+1.54%</td><td>58/69/70</td><td>+2.428 亿</td><td>+0.061 亿</td></tr><tr><td>光通信模块</td><td>+1.42%</td><td>111/118/127</td><td>+8.546 亿</td><td>+3.184 亿</td></tr><tr><td>CPO概念</td><td>+1.51%</td><td>94/98/101</td><td>+5.203 亿</td><td>+2.063 亿</td></tr><tr><td>高带宽内存</td><td>+1.46%</td><td>27/27/28</td><td>+2.858 亿</td><td>+1.087 亿</td></tr></table><section style="padding:1em"><h2>资金与市场活跃度</h2><p>活跃市值｜2026-12-01 收盘较 2026-11-30 -0.91%（指南针本地收盘序列）。</p><p>90日行业分化｜截至 2026-12-01，131 个申万二级行业近90个交易日累计涨跌幅的标准差为 10.12 个百分点。按申万日报首尾收盘点位计算，基期为 2026-07-20。</p><p>90日行业离散指数｜2026-12-01 原始值 46.63，三日平滑 51.66；当日变化 -4.76，5日变化 -22.10。来源为OneChart公开归一化行业序列，本地独立复算。</p><h3>哪些行业让分化扩大或收窄</h3><p>正贡献扩大行业强弱差距，负贡献缩小差距。这里的贡献衡量收益分化；资金金额在上方资金榜查看。</p><table><tr><th>分化扩大来源</th><th>贡献</th><th>分化收窄来源</th><th>贡献</th></tr><tr><td>医疗服务</td><td>+0.134</td><td>渔业</td><td>-0.539</td></tr><tr><td>房地产服务</td><td>+0.113</td><td>数字媒体</td><td>-0.408</td></tr><tr><td>贵金属</td><td>+0.060</td><td>国有大型银行Ⅱ</td><td>-0.392</td></tr><tr><td>光伏设备</td><td>+0.045</td><td>小家电</td><td>-0.296</td></tr><tr><td>电池</td><td>+0.039</td><td>其他电子Ⅱ</td><td>-0.247</td></tr></table><p>方向性贡献合计 -0.399。该值由行业分化贡献按相对强弱带符号后汇总；轮动方向还需结合具体行业、资金和成分股验证。</p><p>原始离散度近十年分位 50.8%，样本 2426 日。分位越高，行业分化越接近历史高位。</p><p>最近60个交易日的原始离散度，悬停可看日期与数值。</p><div style="height:120px;display:flex;align-items:end;gap:2px"><span title="20260831 42.93" style="flex:1;height:55.6%;background:#399587"></span><span title="20260901 39.30" style="flex:1;height:50.9%;background:#399587"></span><span title="20260902 38.67" style="flex:1;height:50.1%;background:#399587"></span><span title="20260903 38.65" style="flex:1;height:50.1%;background:#399587"></span><span title="20260904 36.92" style="flex:1;height:47.8%;background:#399587"></span><span title="20260907 37.00" style="flex:1;height:47.9%;background:#399587"></span><span title="20260908 37.64" style="flex:1;height:48.8%;background:#399587"></span><span title="20260909 39.30" style="flex:1;height:50.9%;background:#399587"></span><span title="20260910 39.86" style="flex:1;height:51.6%;background:#399587"></span><span title="20260911 39.86" style="flex:1;height:51.6%;background:#399587"></span><span title="20260914 40.44" style="flex:1;height:52.4%;background:#399587"></span><span title="20260915 40.06" style="flex:1;height:51.9%;background:#399587"></span><span title="20260916 39.53" style="flex:1;height:51.2%;background:#399587"></span><span title="20260917 39.73" style="flex:1;height:51.5%;background:#399587"></span><span title="20260918 37.84" style="flex:1;height:49.0%;background:#399587"></span><span title="20260921 40.26" style="flex:1;height:52.2%;background:#399587"></span><span title="20260922 40.24" style="flex:1;height:52.1%;background:#399587"></span><span title="20260923 40.63" style="flex:1;height:52.6%;background:#399587"></span><span title="20260924 39.53" style="flex:1;height:51.2%;background:#399587"></span><span title="20260928 39.44" style="flex:1;height:51.1%;background:#399587"></span><span title="20260929 40.52" style="flex:1;height:52.5%;background:#399587"></span><span title="20260930 43.54" style="flex:1;height:56.4%;background:#399587"></span><span title="20261008 44.56" style="flex:1;height:57.7%;background:#399587"></span><span title="20261009 45.74" style="flex:1;height:59.3%;background:#399587"></span><span title="20261012 49.59" style="flex:1;height:64.2%;background:#399587"></span><span title="20261013 45.05" style="flex:1;height:58.4%;background:#399587"></span><span title="20261014 43.82" style="flex:1;height:56.8%;background:#399587"></span><span title="20261015 47.08" style="flex:1;height:61.0%;background:#399587"></span><span title="20261016 48.36" style="flex:1;height:62.7%;background:#399587"></span><span title="20261019 51.14" style="flex:1;height:66.3%;background:#399587"></span><span title="20261020 49.14" style="flex:1;height:63.7%;background:#399587"></span><span title="20261021 48.37" style="flex:1;height:62.7%;background:#399587"></span><span title="20261022 51.18" style="flex:1;height:66.3%;background:#399587"></span><span title="20261023 47.71" style="flex:1;height:61.8%;background:#399587"></span><span title="20261026 52.70" style="flex:1;height:68.3%;background:#399587"></span><span title="20261027 50.78" style="flex:1;height:65.8%;background:#399587"></span><span title="20261028 52.97" style="flex:1;height:68.6%;background:#399587"></span><span title="20261029 59.73" style="flex:1;height:77.4%;background:#399587"></span><span title="20261102 66.92" style="flex:1;height:86.7%;background:#399587"></span><span title="20261103 73.07" style="flex:1;height:94.7%;background:#399587"></span><span title="20261104 69.25" style="flex:1;height:89.7%;background:#399587"></span><span title="20261105 67.06" style="flex:1;height:86.9%;background:#399587"></span><span title="20261106 73.89" style="flex:1;height:95.7%;background:#399587"></span><span title="20261109 75.98" style="flex:1;height:98.4%;background:#399587"></span><span title="20261110 77.19" style="flex:1;height:100.0%;background:#399587"></span><span title="20261111 72.38" style="flex:1;height:93.8%;background:#399587"></span><span title="20261112 76.95" style="flex:1;height:99.7%;background:#399587"></span><span title="20261113 75.82" style="flex:1;height:98.2%;background:#399587"></span><span title="20261116 76.26" style="flex:1;height:98.8%;background:#399587"></span><span title="20261117 74.79" style="flex:1;height:96.9%;background:#399587"></span><span title="20261118 69.78" style="flex:1;height:90.4%;background:#399587"></span><span title="20261119 70.02" style="flex:1;height:90.7%;background:#399587"></span><span title="20261120 70.08" style="flex:1;height:90.8%;background:#399587"></span><span title="20261123 72.23" style="flex:1;height:93.6%;background:#399587"></span><span title="20261124 68.73" style="flex:1;height:89.0%;background:#399587"></span><span title="20261125 68.18" style="flex:1;height:88.3%;background:#399587"></span><span title="20261126 68.64" style="flex:1;height:88.9%;background:#399587"></span><span title="20261127 56.96" style="flex:1;height:73.8%;background:#399587"></span><span title="20261130 51.39" style="flex:1;height:66.6%;background:#399587"></span><span title="20261201 46.63" style="flex:1;height:60.4%;background:#399587"></span></div><h3>资金强度与持续性</h3><p>2026-12-01 收盘；OneChart公开资金榜，连续性由本地逐日计算。排名变化以来源字段正负值展示，净额单位亿元，流入率为百分比。</p><table><tr><th>概念</th><th>单日净额</th><th>单日流入率</th><th>5日净额</th><th>连续流入</th><th>波段排名变化</th><th>30日在榜</th></tr><tr><td>PCB</td><td>-57.52</td><td>-2.86%</td><td>+168.90</td><td>0</td><td>4</td><td>9.0</td></tr><tr><td>苹果概念</td><td>-36.56</td><td>-3.16%</td><td>+110.21</td><td>0</td><td>5</td><td>7.0</td></tr><tr><td>先进封装</td><td>-56.30</td><td>-3.47%</td><td>+125.24</td><td>0</td><td>6</td><td>15.0</td></tr><tr><td>通信技术</td><td>-173.33</td><td>-4.34%</td><td>+323.37</td><td>0</td><td>-2</td><td>10.0</td></tr><tr><td>华为昇腾</td><td>-27.76</td><td>-4.52%</td><td>+60.50</td><td>0</td><td>3</td><td>6.0</td></tr><tr><td>光通信模块</td><td>-101.88</td><td>-4.65%</td><td>+184.21</td><td>0</td><td>-2</td><td>10.0</td></tr><tr><td>CPO概念</td><td>-137.65</td><td>-5.86%</td><td>+218.30</td><td>0</td><td>-6</td><td>10.0</td></tr><tr><td>高带宽内存</td><td>-17.73</td><td>-3.14%</td><td>+35.56</td><td>0</td><td>32</td><td>14.0</td></tr></table><h3>资金排名与撤离观察</h3><p>2026-12-01 收盘；来源为OneChart公开资金榜。排名变化按前次名次减当前名次计算，正值表示上升。净额单位亿元。概念成分存在重叠，各行金额分别观察。</p><details><summary>概念板块 · 十日流入与撤离</summary><div style="overflow:auto"><table><tr><th>板块</th><th>10日净额</th><th>5日流入天数</th><th>波段流入率</th><th>名次1日变化</th><th>2日变化</th><th>3日变化</th><th>30日撤离榜次数</th></tr><tr><td>通信技术</td><td>+445.82</td><td>3</td><td>+1.92%</td><td>-2.00</td><td>+0.00</td><td>+13.00</td><td>2.0</td></tr><tr><td>5G概念</td><td>+415.64</td><td>3</td><td>+1.83%</td><td>-10.00</td><td>-11.00</td><td>-3.00</td><td>3.0</td></tr><tr><td>CPO概念</td><td>+365.12</td><td>3</td><td>+2.15%</td><td>-6.00</td><td>-6.00</td><td>-5.00</td><td>6.0</td></tr><tr><td>光通信模块</td><td>+296.48</td><td>3</td><td>+2.08%</td><td>-2.00</td><td>-3.00</td><td>+13.00</td><td>1.0</td></tr><tr><td>PCB</td><td>+293.38</td><td>3</td><td>+2.43%</td><td>+4.00</td><td>+6.00</td><td>+32.00</td><td>2.0</td></tr><tr><td>低市盈率</td><td>-150.00</td><td>2</td><td>-0.51%</td><td>+22.00</td><td>+38.00</td><td>-126.00</td><td>—</td></tr><tr><td>互联网金融</td><td>-136.19</td><td>2</td><td>-1.09%</td><td>-35.00</td><td>-67.00</td><td>-136.00</td><td>0.0</td></tr><tr><td>光伏概念</td><td>-127.92</td><td>2</td><td>+0.01%</td><td>+36.00</td><td>+33.00</td><td>+18.00</td><td>0.0</td></tr><tr><td>连续亏损</td><td>-112.30</td><td>2</td><td>-0.17%</td><td>-18.00</td><td>-56.00</td><td>-108.00</td><td>—</td></tr><tr><td>储能概念</td><td>-111.77</td><td>2</td><td>-0.10%</td><td>+3.00</td><td>+13.00</td><td>-32.00</td><td>0.0</td></tr></table></div><div style="overflow:auto"><table><tr><th>板块</th><th>板块涨幅</th><th>领涨股</th><th>领涨股涨幅</th><th>净额排名</th><th>流入率排名</th></tr><tr><td>PCB</td><td>-1.06%</td><td>宝明科技</td><td>+9.99%</td><td>370</td><td>140</td></tr><tr><td>苹果概念</td><td>-1.37%</td><td>盛和资源</td><td>+10.00%</td><td>334</td><td>175</td></tr><tr><td>先进封装</td><td>-2.06%</td><td>光迅科技</td><td>+10.00%</td><td>368</td><td>195</td></tr><tr><td>通信技术</td><td>-1.69%</td><td>神宇股份</td><td>+20.00%</td><td>409</td><td>235</td></tr><tr><td>华为昇腾</td><td>-1.66%</td><td>常山北明</td><td>+10.00%</td><td>309</td><td>264</td></tr></table></div><p>领涨股为该日价格领涨字段，产业龙头需另查主营、订单和市场份额。</p></details><details><summary>二级行业 · 十日流入与撤离</summary><div style="overflow:auto"><table><tr><th>板块</th><th>10日净额</th><th>5日流入天数</th><th>波段流入率</th><th>名次1日变化</th><th>2日变化</th><th>3日变化</th><th>30日撤离榜次数</th></tr><tr><td>元件</td><td>+278.92</td><td>3</td><td>+3.23%</td><td>+0.00</td><td>+0.00</td><td>+0.00</td><td>3.0</td></tr><tr><td>通信设备</td><td>+188.19</td><td>3</td><td>+1.72%</td><td>+0.00</td><td>+0.00</td><td>+8.00</td><td>0.0</td></tr><tr><td>半导体</td><td>+87.55</td><td>2</td><td>+1.28%</td><td>+2.00</td><td>+33.00</td><td>+70.00</td><td>0.0</td></tr><tr><td>消费电子</td><td>+61.53</td><td>3</td><td>+1.51%</td><td>-4.00</td><td>-2.00</td><td>+22.00</td><td>0.0</td></tr><tr><td>通用设备</td><td>+33.28</td><td>3</td><td>+1.16%</td><td>-6.00</td><td>+8.00</td><td>+18.00</td><td>0.0</td></tr><tr><td>银行Ⅱ</td><td>-83.73</td><td>1</td><td>-2.80%</td><td>+0.00</td><td>-8.00</td><td>-97.00</td><td>2.0</td></tr><tr><td>电池</td><td>-49.67</td><td>3</td><td>+0.06%</td><td>+36.00</td><td>+53.00</td><td>+59.00</td><td>2.0</td></tr><tr><td>化学制药</td><td>-42.97</td><td>3</td><td>-1.17%</td><td>+5.00</td><td>-17.00</td><td>-24.00</td><td>1.0</td></tr><tr><td>计算机设备</td><td>-40.03</td><td>3</td><td>-0.50%</td><td>-23.00</td><td>-21.00</td><td>+32.00</td><td>1.0</td></tr><tr><td>电网设备</td><td>-34.84</td><td>2</td><td>-0.77%</td><td>-20.00</td><td>-13.00</td><td>-6.00</td><td>0.0</td></tr></table></div><div style="overflow:auto"><table><tr><th>板块</th><th>板块涨幅</th><th>领涨股</th><th>领涨股涨幅</th><th>净额排名</th><th>流入率排名</th></tr><tr><td>元件</td><td>-1.09%</td><td>华正新材</td><td>+10.00%</td><td>124</td><td>55</td></tr><tr><td>通信设备</td><td>-1.68%</td><td>神宇股份</td><td>+20.00%</td><td>127</td><td>110</td></tr><tr><td>半导体</td><td>-2.36%</td><td>先导基电</td><td>+9.99%</td><td>128</td><td>79</td></tr><tr><td>个护用品</td><td>-0.42%</td><td>豪悦护理</td><td>+0.97%</td><td>11</td><td>6</td></tr><tr><td>玻璃玻纤</td><td>-0.93%</td><td>宏和科技</td><td>+3.41%</td><td>92</td><td>63</td></tr></table></div><p>领涨股为该日价格领涨字段，产业龙头需另查主营、订单和市场份额。</p></details><details><summary>三级行业 · 十日流入与撤离</summary><div style="overflow:auto"><table><tr><th>板块</th><th>10日净额</th><th>5日流入天数</th><th>波段流入率</th><th>名次1日变化</th><th>2日变化</th><th>3日变化</th><th>30日撤离榜次数</th></tr><tr><td>印制电路板</td><td>+252.75</td><td>3</td><td>+3.07%</td><td>+0.00</td><td>+1.00</td><td>+1.00</td><td>1.0</td></tr><tr><td>通信网络设备及器件</td><td>+186.97</td><td>2</td><td>+1.72%</td><td>-16.00</td><td>-17.00</td><td>-17.00</td><td>0.0</td></tr><tr><td>消费电子零部件及组装</td><td>+65.71</td><td>3</td><td>+1.76%</td><td>-3.00</td><td>+6.00</td><td>+46.00</td><td>0.0</td></tr><tr><td>半导体设备</td><td>+65.68</td><td>2</td><td>+2.32%</td><td>+9.00</td><td>+47.00</td><td>+81.00</td><td>0.0</td></tr><tr><td>底盘与发动机系统</td><td>+38.24</td><td>3</td><td>+1.78%</td><td>-9.00</td><td>-1.00</td><td>+20.00</td><td>0.0</td></tr><tr><td>股份制银行Ⅲ</td><td>-45.12</td><td>0</td><td>-4.41%</td><td>-8.00</td><td>-24.00</td><td>-200.00</td><td>3.0</td></tr><tr><td>化学制剂</td><td>-37.64</td><td>3</td><td>-1.19%</td><td>-6.00</td><td>-41.00</td><td>-53.00</td><td>1.0</td></tr><tr><td>电池化学品</td><td>-35.82</td><td>3</td><td>-1.37%</td><td>+74.00</td><td>+84.00</td><td>+76.00</td><td>8.0</td></tr><tr><td>证券Ⅲ</td><td>-32.82</td><td>2</td><td>-0.95%</td><td>-26.00</td><td>+42.00</td><td>+97.00</td><td>13.0</td></tr><tr><td>半导体材料</td><td>-30.72</td><td>2</td><td>+0.71%</td><td>-22.00</td><td>+90.00</td><td>+189.00</td><td>0.0</td></tr></table></div><div style="overflow:auto"><table><tr><th>板块</th><th>板块涨幅</th><th>领涨股</th><th>领涨股涨幅</th><th>净额排名</th><th>流入率排名</th></tr><tr><td>印制电路板</td><td>-1.08%</td><td>华正新材</td><td>+10.00%</td><td>334</td><td>211</td></tr><tr><td>仪器仪表</td><td>-0.85%</td><td>新芝生物</td><td>+18.35%</td><td>40</td><td>85</td></tr><tr><td>被动元件</td><td>-1.10%</td><td>风华高科</td><td>+5.82%</td><td>2</td><td>5</td></tr><tr><td>半导体设备</td><td>-2.77%</td><td>金海通</td><td>+10.00%</td><td>322</td><td>153</td></tr><tr><td>激光设备</td><td>-0.78%</td><td>大族激光</td><td>+3.78%</td><td>287</td><td>173</td></tr></table></div><p>领涨股为该日价格领涨字段，产业龙头需另查主营、订单和市场份额。</p></details><details><summary>风格板块 · 十日流入与撤离</summary><div style="overflow:auto"><table><tr><th>板块</th><th>10日净额</th><th>5日流入天数</th><th>波段流入率</th><th>名次1日变化</th><th>2日变化</th><th>3日变化</th><th>30日撤离榜次数</th></tr><tr><td>百元股</td><td>+433.39</td><td>3</td><td>+1.68%</td><td>-2.00</td><td>-2.00</td><td>+1.00</td><td>0.0</td></tr><tr><td>科技风格</td><td>+417.63</td><td>3</td><td>+1.56%</td><td>-2.00</td><td>-2.00</td><td>+14.00</td><td>1.0</td></tr><tr><td>大盘成长</td><td>+389.14</td><td>3</td><td>+1.43%</td><td>-3.00</td><td>-1.00</td><td>+6.00</td><td>0.0</td></tr><tr><td>大盘股</td><td>+319.61</td><td>3</td><td>+0.95%</td><td>-4.00</td><td>-4.00</td><td>+1.00</td><td>0.0</td></tr><tr><td>2026中报预增</td><td>+230.32</td><td>3</td><td>+1.58%</td><td>+2.00</td><td>+10.00</td><td>+40.00</td><td>1.0</td></tr><tr><td>题材股</td><td>-291.40</td><td>0</td><td>-2.21%</td><td>-2.00</td><td>-2.00</td><td>-3.00</td><td>4.0</td></tr><tr><td>小盘股</td><td>-195.24</td><td>2</td><td>+0.27%</td><td>-3.00</td><td>-2.00</td><td>+15.00</td><td>0.0</td></tr><tr><td>趋势股</td><td>-171.52</td><td>1</td><td>-2.74%</td><td>-1.00</td><td>-9.00</td><td>-45.00</td><td>2.0</td></tr><tr><td>近期新高</td><td>-166.42</td><td>1</td><td>-2.93%</td><td>-2.00</td><td>-2.00</td><td>-6.00</td><td>9.0</td></tr><tr><td>百日新高</td><td>-150.51</td><td>1</td><td>-2.86%</td><td>-1.00</td><td>-1.00</td><td>-5.00</td><td>10.0</td></tr></table></div><div style="overflow:auto"><table><tr><th>板块</th><th>板块涨幅</th><th>领涨股</th><th>领涨股涨幅</th><th>净额排名</th><th>流入率排名</th></tr><tr><td>2026一季报预增</td><td>-0.74%</td><td>中稀有色</td><td>+10.00%</td><td>35</td><td>23</td></tr><tr><td>2026三季报预增</td><td>-0.54%</td><td>中国稀土</td><td>+9.99%</td><td>31</td><td>14</td></tr><tr><td>科技风格</td><td>-2.41%</td><td>光迅科技</td><td>+10.00%</td><td>60</td><td>54</td></tr><tr><td>百元股</td><td>-2.28%</td><td>华正新材</td><td>+10.00%</td><td>57</td><td>45</td></tr><tr><td>2026中报预增</td><td>-0.80%</td><td>天创股份</td><td>+10.01%</td><td>56</td><td>31</td></tr></table></div><p>领涨股为该日价格领涨字段，产业龙头需另查主营、订单和市场份额。</p></details><h3>行业强弱与风格对照</h3><p>20261201 收盘；由OneChart公开归一化价格序列本地计算。所有收益为价格口径。</p><div style="overflow:auto"><table><tr><th>90日强势行业</th><th>累计涨幅</th><th>90日弱势行业</th><th>累计涨幅</th></tr><tr><td>数字媒体</td><td>+29.65%</td><td>通信设备</td><td>-38.42%</td></tr><tr><td>小家电</td><td>+25.47%</td><td>元件</td><td>-32.45%</td></tr><tr><td>国有大型银行Ⅱ</td><td>+21.61%</td><td>玻璃玻纤</td><td>-31.32%</td></tr><tr><td>渔业</td><td>+17.54%</td><td>电池</td><td>-29.62%</td></tr><tr><td>饮料乳品</td><td>+13.02%</td><td>能源金属</td><td>-26.16%</td></tr></table></div><div style="overflow:auto"><table><tr><th>指数</th><th>1日涨跌</th><th>5日涨跌</th><th>20日涨跌</th></tr><tr><td>上证指数</td><td>-0.58%</td><td>+2.95%</td><td>+1.25%</td></tr><tr><td>沪深300</td><td>-0.78%</td><td>+2.99%</td><td>+1.83%</td></tr><tr><td>上证50</td><td>-0.32%</td><td>+2.42%</td><td>+2.65%</td></tr><tr><td>创业板指</td><td>-2.88%</td><td>+8.34%</td><td>+3.24%</td></tr><tr><td>科创50</td><td>-3.54%</td><td>+9.73%</td><td>+19.14%</td></tr><tr><td>中证1000</td><td>-1.11%</td><td>+6.84%</td><td>-0.41%</td></tr><tr><td>中证2000</td><td>-1.47%</td><td>+6.39%</td><td>-0.67%</td></tr></table></div><details><summary>3日行业分化贡献</summary><div style="overflow:auto"><table><tr><th>扩大来源</th><th>贡献</th><th>收窄来源</th><th>贡献</th></tr><tr><td>教育</td><td>+0.15</td><td>渔业</td><td>-1.26</td></tr><tr><td>乘用车</td><td>+0.14</td><td>国有大型银行Ⅱ</td><td>-1.10</td></tr><tr><td>贵金属</td><td>+0.09</td><td>电子化学品Ⅱ</td><td>-0.98</td></tr><tr><td>房地产服务</td><td>+0.08</td><td>半导体</td><td>-0.96</td></tr><tr><td>航海装备Ⅱ</td><td>+0.07</td><td>玻璃玻纤</td><td>-0.92</td></tr></table></div></details><details><summary>5日行业分化贡献</summary><div style="overflow:auto"><table><tr><th>扩大来源</th><th>贡献</th><th>收窄来源</th><th>贡献</th></tr><tr><td>航海装备Ⅱ</td><td>+0.19</td><td>国有大型银行Ⅱ</td><td>-1.08</td></tr><tr><td>电池</td><td>+0.18</td><td>其他电子Ⅱ</td><td>-1.04</td></tr><tr><td>教育</td><td>+0.16</td><td>玻璃玻纤</td><td>-0.90</td></tr><tr><td>乘用车</td><td>+0.14</td><td>半导体</td><td>-0.85</td></tr><tr><td>贵金属</td><td>+0.11</td><td>航天装备Ⅱ</td><td>-0.83</td></tr></table></div></details><details><summary>10日行业分化贡献</summary><div style="overflow:auto"><table><tr><th>扩大来源</th><th>贡献</th><th>收窄来源</th><th>贡献</th></tr><tr><td>数字媒体</td><td>+0.34</td><td>玻璃玻纤</td><td>-1.63</td></tr><tr><td>航海装备Ⅱ</td><td>+0.19</td><td>国有大型银行Ⅱ</td><td>-1.17</td></tr><tr><td>乘用车</td><td>+0.15</td><td>元件</td><td>-1.15</td></tr><tr><td>教育</td><td>+0.14</td><td>电子化学品Ⅱ</td><td>-1.07</td></tr><tr><td>工业金属</td><td>+0.08</td><td>其他电子Ⅱ</td><td>-0.99</td></tr></table></div></details><p>方向性贡献五日均值 +0.611，平滑观察行业相对状态的变化。</p><details><summary>股债长期收益与回撤对照</summary><p>截至 2026-11-20，依据授权研究快照本地独立计算。股票采用全收益，基准为万得二级债基指数885007.WI。超额单位为百分点，回撤以比较区间内高点计算。</p><h4>近1年</h4><div style='overflow:auto'><table><tr><th>股票指数</th><th>区间</th><th>股票收益</th><th>债基收益</th><th>超额</th><th>股票最大回撤</th><th>债基最大回撤</th></tr><tr><td>上证50</td><td>2025-11-20—2026-11-20</td><td>-4.67%</td><td>-1.27%</td><td>-3.40</td><td>-11.64%</td><td>-4.40%</td></tr><tr><td>沪深300</td><td>2025-11-20—2026-11-20</td><td>-11.34%</td><td>-1.27%</td><td>-10.07</td><td>-20.77%</td><td>-4.40%</td></tr><tr><td>中证A500</td><td>2025-11-20—2026-11-20</td><td>-12.63%</td><td>-1.27%</td><td>-11.36</td><td>-25.58%</td><td>-4.40%</td></tr><tr><td>中证1000</td><td>2025-11-20—2026-11-20</td><td>-22.33%</td><td>-1.27%</td><td>-21.06</td><td>-36.40%</td><td>-4.40%</td></tr><tr><td>中证2000</td><td>2025-11-20—2026-11-20</td><td>-22.79%</td><td>-1.27%</td><td>-21.52</td><td>-36.96%</td><td>-4.40%</td></tr><tr><td>创业板指</td><td>2025-11-20—2026-11-20</td><td>-26.68%</td><td>-1.27%</td><td>-25.41</td><td>-49.29%</td><td>-4.40%</td></tr><tr><td>科创50</td><td>2025-11-20—2026-11-20</td><td>-7.06%</td><td>-1.27%</td><td>-5.79</td><td>-47.77%</td><td>-4.40%</td></tr><tr><td>红利低波</td><td>2025-11-20—2026-11-20</td><td>+3.95%</td><td>-1.27%</td><td>+5.22</td><td>-12.86%</td><td>-4.40%</td></tr></table></div><h4>近3年</h4><div style='overflow:auto'><table><tr><th>股票指数</th><th>区间</th><th>股票收益</th><th>债基收益</th><th>超额</th><th>股票最大回撤</th><th>债基最大回撤</th></tr><tr><td>上证50</td><td>2023-11-20—2026-11-20</td><td>+27.77%</td><td>+8.63%</td><td>+19.14</td><td>-11.64%</td><td>-4.40%</td></tr><tr><td>沪深300</td><td>2023-11-20—2026-11-20</td><td>+19.88%</td><td>+8.63%</td><td>+11.25</td><td>-20.77%</td><td>-4.40%</td></tr><tr><td>中证A500（含回溯）</td><td>2023-11-20—2026-11-20</td><td>+18.32%</td><td>+8.63%</td><td>+9.70</td><td>-25.58%</td><td>-4.40%</td></tr><tr><td>中证1000</td><td>2023-11-20—2026-11-20</td><td>-6.30%</td><td>+8.63%</td><td>-14.93</td><td>-36.40%</td><td>-4.40%</td></tr><tr><td>中证2000</td><td>2023-11-20—2026-11-20</td><td>-3.96%</td><td>+8.63%</td><td>-12.59</td><td>-36.96%</td><td>-4.40%</td></tr><tr><td>创业板指</td><td>2023-11-20—2026-11-20</td><td>+15.10%</td><td>+8.63%</td><td>+6.48</td><td>-49.29%</td><td>-4.40%</td></tr><tr><td>科创50</td><td>2023-11-20—2026-11-20</td><td>+40.05%</td><td>+8.63%</td><td>+31.42</td><td>-47.77%</td><td>-4.40%</td></tr><tr><td>红利低波</td><td>2023-11-20—2026-11-20</td><td>+41.20%</td><td>+8.63%</td><td>+32.57</td><td>-14.00%</td><td>-4.40%</td></tr></table></div><h4>近5年</h4><div style='overflow:auto'><table><tr><th>股票指数</th><th>区间</th><th>股票收益</th><th>债基收益</th><th>超额</th><th>股票最大回撤</th><th>债基最大回撤</th></tr><tr><td>上证50</td><td>2021-11-22—2026-11-20</td><td>+1.76%</td><td>+4.88%</td><td>-3.12</td><td>-30.29%</td><td>-6.93%</td></tr><tr><td>沪深300</td><td>2021-11-22—2026-11-20</td><td>-8.58%</td><td>+4.88%</td><td>-13.45</td><td>-34.40%</td><td>-6.93%</td></tr><tr><td>中证A500（含回溯）</td><td>2021-11-22—2026-11-20</td><td>-11.72%</td><td>+4.88%</td><td>-16.60</td><td>-37.31%</td><td>-6.93%</td></tr><tr><td>中证1000</td><td>2021-11-22—2026-11-20</td><td>-24.73%</td><td>+4.88%</td><td>-29.61</td><td>-45.58%</td><td>-6.93%</td></tr><tr><td>中证2000（含回溯）</td><td>2021-11-22—2026-11-20</td><td>-4.61%</td><td>+4.88%</td><td>-9.49</td><td>-39.70%</td><td>-6.93%</td></tr><tr><td>创业板指</td><td>2021-11-22—2026-11-20</td><td>-33.78%</td><td>+4.88%</td><td>-38.66</td><td>-55.25%</td><td>-6.93%</td></tr><tr><td>科创50</td><td>2021-11-22—2026-11-20</td><td>-14.71%</td><td>+4.88%</td><td>-19.59</td><td>-55.79%</td><td>-6.93%</td></tr><tr><td>红利低波</td><td>2021-11-22—2026-11-20</td><td>+77.08%</td><td>+4.88%</td><td>+72.20</td><td>-14.00%</td><td>-6.93%</td></tr></table></div><p>历史比较用于观察长期收益与持有风险；二级债基也有股票风险。<a href="https://into.onechartlab.com/return-comparison/">原研究及最新快照</a>。<a href="return-comparison.html">打开股债收益研究，选择指数与比较区间</a>。</p></details><details><summary>One-AMV活跃度与贡献研究</summary><p>2026-11-30 15:00:00 的授权分时快照，盘中临时值，当前未自动刷新。来源One-AMV，本地校验；指南针0AMV仍按独立来源展示。</p><p>市场活跃度涨幅 +7.68%，个股贡献合计 +7.6910 个百分点，覆盖 5219 只。两者差额 +0.0105 个百分点，原因待核。</p><div style="overflow:auto"><table><tr><th>行业</th><th>贡献‰</th><th>涨跌贡献‰</th><th>流通股贡献‰</th><th>活跃度贡献‰</th><th>新股贡献‰</th><th>成分数</th></tr><tr><td>半导体</td><td>+18.138</td><td>+11.450</td><td>+0.000</td><td>+6.688</td><td>+0.000</td><td>182</td></tr><tr><td>通信设备</td><td>+5.664</td><td>+3.827</td><td>+0.000</td><td>+1.837</td><td>+0.000</td><td>86</td></tr><tr><td>元件</td><td>+4.376</td><td>+3.072</td><td>+0.000</td><td>+1.305</td><td>+0.000</td><td>61</td></tr><tr><td>通用设备</td><td>+3.353</td><td>+2.342</td><td>+0.000</td><td>+1.011</td><td>+0.000</td><td>221</td></tr><tr><td>消费电子</td><td>+3.044</td><td>+1.815</td><td>+0.000</td><td>+1.229</td><td>+0.000</td><td>91</td></tr><tr><td>其他家电Ⅱ</td><td>+0.007</td><td>+0.004</td><td>+0.000</td><td>+0.003</td><td>+0.000</td><td>3</td></tr><tr><td>酒店餐饮</td><td>+0.005</td><td>+0.007</td><td>+0.000</td><td>-0.001</td><td>+0.000</td><td>9</td></tr><tr><td>农业综合Ⅱ</td><td>+0.002</td><td>-0.000</td><td>+0.000</td><td>+0.002</td><td>+0.000</td><td>2</td></tr><tr><td>油服工程</td><td>-0.003</td><td>+0.002</td><td>+0.000</td><td>-0.005</td><td>+0.000</td><td>13</td></tr><tr><td>油气开采Ⅱ</td><td>-0.018</td><td>-0.002</td><td>+0.000</td><td>-0.016</td><td>+0.000</td><td>4</td></tr></table></div><div style="overflow:auto"><table><tr><th>贡献领先个股</th><th>指数贡献‰</th><th>涨跌贡献‰</th><th>股本贡献‰</th><th>活跃度贡献‰</th><th>新股贡献‰</th></tr><tr><td>长鑫科技</td><td>+0.960</td><td>+0.547</td><td>-0.000</td><td>+0.413</td><td>+0.000</td></tr><tr><td>新易盛</td><td>+0.947</td><td>+0.742</td><td>+0.000</td><td>+0.205</td><td>+0.000</td></tr><tr><td>中际旭创</td><td>+0.867</td><td>+0.545</td><td>+0.000</td><td>+0.323</td><td>+0.000</td></tr><tr><td>长川科技</td><td>+0.824</td><td>+0.617</td><td>+0.000</td><td>+0.207</td><td>+0.000</td></tr><tr><td>兆易创新</td><td>+0.788</td><td>+0.476</td><td>+0.000</td><td>+0.312</td><td>+0.000</td></tr></table></div><div style="overflow:auto"><table><tr><th>核验对象</th><th>自身AMV涨幅</th><th>距十日AMV均线</th></tr><tr><td>宁德时代</td><td>+5.01%</td><td>+8.53%</td></tr><tr><td>招商银行</td><td>+2.70%</td><td>+8.02%</td></tr><tr><td>贵州茅台</td><td>+0.54%</td><td>+2.04%</td></tr><tr><td>紫金矿业</td><td>+0.02%</td><td>+11.53%</td></tr><tr><td>平安银行</td><td>+0.19%</td><td>+5.05%</td></tr><tr><td>北方华创</td><td>+14.55%</td><td>+13.66%</td></tr><tr><td>长川科技</td><td>+25.26%</td><td>+31.89%</td></tr><tr><td>兆易创新</td><td>+16.54%</td><td>+16.50%</td></tr></table></div><h3>活跃度数据反推 · 全市场核对</h3><p>已反推 5219 只股票的本期基准权重、自身AMV变化与活跃系数日变化。8只用于确定跨日归一化换算，其余 5211 只交叉复核。跨日最大相对误差低于0.000001%。另恢复了6个交易日、31295条记录，24只股票跨日共144次AMV结果与网站另行对照。</p><p>网页涨幅 +7.68051998%，反推复算 +7.68051998%。基准权重合计 99.98953950%，缺口 0.01046050 个百分点，与网页涨幅和贡献加总的差额一致。缺口的源头口径仍待查，保留原始数值。</p><p>这些是利用授权网页贡献分解与本地通达信原始行情进行的数据反演。绝对活跃系数和最初生成系数的私有公式仍未唯一确定。活跃系数变化衡量交易活跃状态，不能直接解释为主力净流入。</p><div style="overflow:auto"><table><tr><th>股票</th><th>今日活跃系数变化</th><th>窗口累计变化</th><th>连续增强/有效日数</th><th>自身AMV变化</th><th>本期基准权重</th></tr><tr><td>珠免集团</td><td>+43.53%</td><td>+199.16%</td><td>2/2</td><td>+55.86%</td><td>0.00769%</td></tr><tr><td>国盛证券</td><td>+38.21%</td><td>+67.76%</td><td>2/6</td><td>+47.04%</td><td>0.01239%</td></tr><tr><td>润和软件</td><td>+34.19%</td><td>+63.14%</td><td>3/6</td><td>+61.04%</td><td>0.05909%</td></tr><tr><td>楚天龙</td><td>+29.94%</td><td>+41.00%</td><td>2/6</td><td>+38.69%</td><td>0.01235%</td></tr><tr><td>ST嘉澳</td><td>+29.45%</td><td>+55.52%</td><td>3/6</td><td>+24.10%</td><td>0.00342%</td></tr><tr><td>证通电子</td><td>-7.02%</td><td>-2.09%</td><td>0/6</td><td>+2.32%</td><td>0.01770%</td></tr><tr><td>常山北明</td><td>-6.92%</td><td>+14.86%</td><td>0/6</td><td>+2.40%</td><td>0.07169%</td></tr><tr><td>华胜天成</td><td>-6.85%</td><td>+5.43%</td><td>0/6</td><td>+2.46%</td><td>0.16023%</td></tr><tr><td>中嘉博创</td><td>-6.84%</td><td>+3.88%</td><td>0/6</td><td>+2.48%</td><td>0.01801%</td></tr><tr><td>天创股份</td><td>-6.60%</td><td>+0.40%</td><td>0/6</td><td>+2.75%</td><td>0.01424%</td></tr></table></div><p>累计窗口为11月23日至30日的6个交易日；有效日数不足6日的股票单列，连续增强只统计这个窗口。</p><details><summary>本地近似公式：24股及跨日期复验</summary><p>原8股推导共同参数，新增16股只用前25日初始化，连续推算末5日及11月30日。新增股未用检验期AMV或实际权重调参。共同尺度使用网站快照标定，属于事后算法复验，不作为当时可用的投资回测。</p><div style="overflow:auto"><table><tr><th>模型</th><th>新增16股末5日AMV平均误差</th><th>11/30权重平均相对误差</th><th>权重最大相对误差</th></tr><tr><td>饱和模型（本次主模型）</td><td>0.156个百分点</td><td>2.16%</td><td>3.88%</td></tr><tr><td>共同线性模型</td><td>0.232个百分点</td><td>10.05%</td><td>26.71%</td></tr><tr><td>对数候选（对照）</td><td>0.139个百分点</td><td>2.37%</td><td>4.66%</td></tr></table></div><p>跨6个日期、96次权重复验：平均相对误差 2.17%，最大 4.02%。换成本地通达信价格和成交额，补齐股本检查点后，96次AMV涨幅的平均误差 0.157 个百分点，最大 0.933 个百分点。</p><p>发现的输入问题：冻结股本时最大误差曾达 8.11 个百分点。中际旭创的网站自由股本检查点在11月25日变化约9.36%，更新后恢复上述精度。股本变动检查点仍依赖网站，不能用旧股本长期替代；其真实权益变动原因尚待原始公告核验。</p><p>另外，美的集团11月30日展示前复权涨幅约+0.075%，指数价格贡献对应原始市值变化约-0.441%；两种口径分开使用。更复杂的成交交互候选虽训练误差更小，新增股票复验更差，已排除。</p></details><p>贡献以千分点表示对全市场指数的影响，自身AMV涨幅以百分比表示该对象的变化。贡献分解和十日均线关系已核对，底层活跃系数仍待验证。这里的贡献没有主力资金金额含义。</p><p><a href="https://amv.onechartlab.com/">One-AMV原研究</a></p></details><p>OneChart 参考入口　<a href="https://onechartlab.com/">资金流</a> · <a href="https://onechartlab.com/macro/">离散度</a> · <a href="https://amv.onechartlab.com/">活跃度</a> · <a href="https://into.onechartlab.com/">研究</a> · <a href="https://calc.onechartlab.com/">仓位计算</a> · <a href="https://simu.onechartlab.com/">概率模拟</a></p></section><details><summary>补充：当期行情明细、前稿验证与数据口径</summary><h2>竞价异常延续了吗？</h2><p>竞价名单与09:40逐股价格未配齐，两组异常的延续情况待核。</p><h2>竞价后的第一轮验证</h2><p>上证相对竞价开盘价 +0.16%，当前有效板块中 165/256 个上涨。两项分别描述指数路径与板块宽度，个股延续率须用竞价原名单逐股复核。</p><p>午盘复核同组板块的成分中位数和上涨占比，两项均回落时应调低对行情扩散的判断。</p><details><summary>展开指数、板块及数据口径</summary><h2>核心结论</h2><p>上证自开盘后在开盘价附近 +0.16% 震荡，方向未选择；上述为 09:40 时点的存量读数，不含速度判断（连续分钟数据不完整时不写「急拉/跳水」）。</p><h2>指数与量能</h2><p>截至 09:40，上证指数 3660.97 点（+0.21%）、深证成指 11069.50 点（+0.62%）、创业板指 2495.02 点（+1.05%）、科创50 1393.98 点（+1.63%）。两市成交额 <strong>2930 亿</strong>（沪 1296 / 深 1634），为上一交易日（20261201）同时点的 0.79 倍。涨 3319 家 / 跌 1731 家（通达信 TQLEX 沪深综指五分钟切片）。</p><div class="table-wrapper"><table><thead><tr><th>指数</th><th class="num">09:40 点位</th><th class="num">涨跌</th><th class="num">较开盘</th><th class="num">成交额(亿)</th></tr></thead><tbody><tr><td>上证指数</td><td class="num">3660.97</td><td class="num">+0.21%</td><td class="num">+0.16%</td><td class="num">1296</td></tr><tr><td>深证成指</td><td class="num">11069.50</td><td class="num">+0.62%</td><td class="num">+0.20%</td><td class="num">795</td></tr><tr><td>创业板指</td><td class="num">2495.02</td><td class="num">+1.05%</td><td class="num">+0.37%</td><td class="num">768</td></tr><tr><td>科创50</td><td class="num">1393.98</td><td class="num">+1.63%</td><td class="num">+0.58%</td><td class="num">164</td></tr><tr><td>北证50</td><td class="num">874.16</td><td class="num">+1.85%</td><td class="num">+1.31%</td><td class="num">28</td></tr><tr><td>沪深300</td><td class="num">4079.23</td><td class="num">-0.07%</td><td class="num">-0.04%</td><td class="num">651</td></tr></tbody></table></div><h2>涨停结构</h2><p>返回名单中有 31 只首封记录不晚于 09:40；当时封住及炸板家数仍需对应时点快照。最高板为 <strong>常山北明（5 板，首封 09:25:00）</strong>。首封名单前列：常山北明(5板)、荣联科技(1板)、直真科技(1板)、天创股份(4板)、大胜达(1板)、西安饮食(1板)。</p><div class="table-wrapper"><table><thead><tr><th>代码</th><th>名称</th><th>首封</th><th class="num">连板</th><th>行业</th><th>≤cutoff</th></tr></thead><tbody><tr><td>000158</td><td>常山北明</td><td>09:25:00</td><td class="num">5</td><td>IT服务Ⅱ</td><td>是</td></tr><tr><td>002642</td><td>荣联科技</td><td>09:25:00</td><td class="num">1</td><td>IT服务Ⅱ</td><td>是</td></tr><tr><td>003007</td><td>直真科技</td><td>09:25:00</td><td class="num">1</td><td>软件开发</td><td>是</td></tr><tr><td>603608</td><td>天创股份</td><td>09:25:00</td><td class="num">4</td><td>服装家纺</td><td>是</td></tr><tr><td>603687</td><td>大胜达</td><td>09:25:00</td><td class="num">1</td><td>包装印刷</td><td>是</td></tr><tr><td>000721</td><td>西安饮食</td><td>09:30:00</td><td class="num">1</td><td>酒店餐饮</td><td>是</td></tr><tr><td>002527</td><td>新时达</td><td>09:30:00</td><td class="num">1</td><td>专用设备</td><td>是</td></tr><tr><td>605588</td><td>冠石科技</td><td>09:30:08</td><td class="num">1</td><td>光学光电</td><td>是</td></tr><tr><td>000034</td><td>神州数码</td><td>09:30:09</td><td class="num">1</td><td>IT服务Ⅱ</td><td>是</td></tr><tr><td>600980</td><td>北矿科技</td><td>09:30:09</td><td class="num">2</td><td>专用设备</td><td>是</td></tr><tr><td>000544</td><td>中原环保</td><td>09:30:18</td><td class="num">2</td><td>环境治理</td><td>是</td></tr><tr><td>603887</td><td>城地香江</td><td>09:30:19</td><td class="num">1</td><td>IT服务Ⅱ</td><td>是</td></tr><tr><td>603080</td><td>新疆火炬</td><td>09:30:33</td><td class="num">1</td><td>燃气Ⅱ</td><td>是</td></tr><tr><td>300921</td><td>南凌科技</td><td>09:30:42</td><td class="num">1</td><td>通信服务</td><td>是</td></tr><tr><td>600892</td><td>大晟文化</td><td>09:30:48</td><td class="num">1</td><td>游戏Ⅱ</td><td>是</td></tr></tbody></table></div><h2>板块强弱</h2><p>板块层面，165/256 个有效板块为正（64%）。涨幅居前为 信息安全（+6.56%，15 只）、宽带提速（+4.24%，18 只）、华为概念（+3.34%，52 只）、5G概念（+3.34%，47 只）、鸿蒙概念（+3.07%，20 只）。头部板块的持续性仍需核对成员分布。上涨板块占比过半，属<strong>普涨格局</strong>。</p><div class="table-wrapper"><table><thead><tr><th>板块</th><th class="num">家数</th><th class="num">板块涨幅</th><th class="num">领涨股</th><th class="num">领涨幅</th><th>单票拉动</th></tr></thead><tbody><tr><td>信息安全</td><td class="num">15</td><td class="num">+6.56%</td><td>绿盟科技</td><td class="num">+20.00%</td><td>待核</td></tr><tr><td>宽带提速</td><td class="num">18</td><td class="num">+4.24%</td><td>光迅科技</td><td class="num">+7.18%</td><td>待核</td></tr><tr><td>华为概念</td><td class="num">52</td><td class="num">+3.34%</td><td>神州数码</td><td class="num">+10.00%</td><td>待核</td></tr><tr><td>5G概念</td><td class="num">47</td><td class="num">+3.34%</td><td>佳都科技</td><td class="num">+10.12%</td><td>待核</td></tr><tr><td>鸿蒙概念</td><td class="num">20</td><td class="num">+3.07%</td><td>数字认证</td><td class="num">+14.52%</td><td>待核</td></tr><tr><td>卫星导航</td><td class="num">24</td><td class="num">+3.06%</td><td>乾照光电</td><td class="num">+8.35%</td><td>待核</td></tr><tr><td>TOPCon</td><td class="num">35</td><td class="num">+2.97%</td><td>鹿山新材</td><td class="num">+10.01%</td><td>待核</td></tr><tr><td>HIT电池</td><td class="num">31</td><td class="num">+2.85%</td><td>东方日升</td><td class="num">+5.73%</td><td>待核</td></tr></tbody></table></div><h2>数据口径与缺口</h2><ul><li>NeoData 脚本入口缺少宿主配置（host_config_missing），成员及资金字段需单独核验</li><li>妙想脚本入口不可用（host_config_missing），需由 WorkBuddy 任务调用原生工具</li><li>板块口径：该源无涨跌家数与成分股中位数，集中度按成分数＋最强股涨幅粗判，不能替代逐板块 5m 切片的中位数校验</li><li>QMT 未留存截止09:40的逐股有效行情</li></ul><p>本稿由规则引擎直接渲染，指数切片来源：sina。</p></details><h2>A股与港日韩现在怎样</h2><div class="table-wrapper"><table><tr><th>市场</th><th>指数或盘面</th><th>报价状态</th></tr><tr><td>A股</td><td>上证指数 +0.21%、深证成指 +0.62%、创业板指 +1.05%、科创50 +1.63%</td><td>09:40 截点</td></tr><tr><td>香港恒生指数</td><td>前收 22902.43（2026-11-30）</td><td>无当日已完成五分钟线</td></tr><tr><td>日本日经225</td><td>61629.46（较昨收 +2.59%）</td><td>09:30 五分钟线结束 </td></tr><tr><td>韩国KOSPI</td><td>5427.89（较昨收 +3.96%）</td><td>09:25 五分钟线结束 报价滞后，不能确认当前同步走势</td></tr></table></div><p>日本日经225高于前收。用A股自己的宽度与量价确认强弱，海外同向只能作旁证。</p><p>海外指数来源为 Yahoo Finance；仅取截点前已结束的五分钟线。前收仅作背景。</p><h2>A股接下来更像哪种走法</h2><p>上证较开盘 +0.16%，256 个有效板块中 165 个上涨。截至09:40，行情继续扩散的依据较多；若指数跌回开盘价且上涨板块降至半数以下，改看分化。</p><p>机会观察：信息安全、宽带提速暂处板块前列。午盘复查同一板块的成员中位涨幅和上涨占比；若只有领涨股维持强势，调低对板块机会的判断。</p><h2>昨晚和盘前的判断，经得住现在的盘面吗？</h2><p><a href="../2026-12-01/深度复盘.html">深度复盘 · 梯队断在第二日，钱进资源但高度不认</a></p><p>原稿判断：12-01 是退潮的第二段，不是资源接棒的第一天。5216 只样本里上涨 1498 只、占比 28.72%（11-30 为 88.2%），中位 −0.99%，2 板以上由 146 只降到 21 只，成交 18995.65 亿较昨日缩 18.25%。稀土永磁 +6.60%、净额 +21.23 亿、剔中科磁业后中位仍 +0.60、上涨占比 58.4%，过了集中度闸；但板块内 11 只涨停全部 1 板、零连板，高度闸不过。全 268 块中双过两道闸的只有 ST板块 880516，不可交易。今日成立的不是换主线，是一次没有被接力的减仓。</p><p><a href="盘前简报.html">盘前简报 · 算力硬件外强内弱，今日先修宽度</a></p><p>原稿判断：隔夜外盘把单点修复升级为算力硬件全面进攻：费半涨4.71%，Coherent涨9.57%、美光涨5.96%。A股昨日却用28.7%的上涨占比和2板以上降至21只否定高度接棒。今日矛盾是先修宽度。</p><p><strong>本轮核验：</strong>当前可核验的是开盘后指数方向与板块强弱。科创50较昨收 +1.63%，创业板指 +1.05%。板块上涨占比不能代替全A个股上涨占比，收盘资金条件继续留到收盘检验。</p><h2>概念板块资金</h2><p>东财 09:35:01 实采，覆盖 562 个概念，日内累计净额前三与后三为融资融券 +19.07亿元、智算中心（AIDC） +12.06亿元、科技风格 +11.67亿元、东方财富热股 -7.71亿元、昨日涨停_含一字 -7.05亿元、昨日涨停 -6.40亿元。板块成分重叠，不能相加。个股资金需另核。</p></details></main>
+<footer>本报告由规则引擎在行情时点内自动生成，未经模型改写；数值口径见末节。
+投资小龙虾 AI · 仅供参考，不构成投资建议。</footer>
+</body>
+</html>
