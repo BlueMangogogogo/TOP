@@ -1,7 +1,7 @@
 {
-  "last_updated": "2026-12-03T12:30:04",
-  "total": 455,
-  "daily_count": 369,
+  "last_updated": "2026-12-03T14:17:58",
+  "total": 456,
+  "daily_count": 370,
   "industry_count": 86,
   "reports": [
     {
@@ -24,6 +24,17 @@
       "type": "daily",
       "quality": "degraded",
       "size_kb": 79.3,
+      "date": "2026-12-03"
+    },
+    {
+      "relative_path": "reports/2026-12-03/盘中异动.html",
+      "id": "2026-12-03-盘中异动",
+      "display_date": "12月3日",
+      "title": "盘中异动",
+      "category": "日常复盘",
+      "type": "daily",
+      "quality": "degraded",
+      "size_kb": 85.2,
       "date": "2026-12-03"
     },
     {
