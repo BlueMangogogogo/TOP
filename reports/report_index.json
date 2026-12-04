@@ -1,7 +1,7 @@
 {
-  "last_updated": "2026-12-04T23:17:06",
-  "total": 470,
-  "daily_count": 384,
+  "last_updated": "2026-12-05T00:59:51",
+  "total": 471,
+  "daily_count": 385,
   "industry_count": 86,
   "reports": [
     {
@@ -57,6 +57,17 @@
       "type": "daily",
       "quality": "degraded",
       "size_kb": 358.6,
+      "date": "2026-12-04"
+    },
+    {
+      "relative_path": "reports/2026-12-04/收盘总结_市场看板完善版.html",
+      "id": "2026-12-04-收盘总结_市场看板完善版",
+      "display_date": "12月4日",
+      "title": "收盘总结_市场看板完善版",
+      "category": "日常复盘",
+      "type": "daily",
+      "quality": "degraded",
+      "size_kb": 401.3,
       "date": "2026-12-04"
     },
     {
