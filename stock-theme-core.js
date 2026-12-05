@@ -51,7 +51,7 @@ function getIdentity(D,index,date){
  const s=D.stocks[index],industry=(s.industries||[]).filter(r=>r.in_date&&r.in_date<=date&&(!r.out_date||r.out_date>=date)).sort((a,b)=>b.in_date.localeCompare(a.in_date));
  const unique=[...new Set(industry.map(r=>r.l1_name+' / '+r.l2_name))];
  const evidence=(D.business_evidence||[]).filter(r=>r.code===s.code&&r.ann_date&&r.ann_date<=date&&/^https?:\/\//.test(r.source_url||'')).sort((a,b)=>b.ann_date.localeCompare(a.ann_date));
- return {name:nameAt(s,date,D.asof),code:s.code,industry:unique.length===1?unique[0]:unique.length?'历史行业区间重叠，待核':'历史申万一/二级行业待补',business:evidence[0]||null};
+ return {emotion:(D.emotion||[]).find(r=>r.code===s.code&&r.date===date)||null,name:nameAt(s,date,D.asof),code:s.code,industry:unique.length===1?unique[0]:unique.length?'历史行业区间重叠，待核':'历史申万一/二级行业待补',business:evidence[0]||null};
 }
 function analyze(D,request,progress=()=>{}){
  const {code,date,scope='market',range=120,minWindow=20}=request;
@@ -67,7 +67,7 @@ function analyze(D,request,progress=()=>{}){
  const leaderSet=new Set(),leaderGroups=[...top,...complement].map(r=>{
   const c=D.concepts[r.c],leaders=[...conceptMembers[r.c]].filter(i=>active(D.stocks[i],date)).map(i=>({index:i,ret:relative15(D.stocks[i],end)})).filter(s=>finite(s.ret)).sort((a,b)=>b.ret-a.ret||D.stocks[a.index].code.localeCompare(D.stocks[b.index].code)).slice(0,5).map(s=>{
    leaderSet.add(s.index);const stock=D.stocks[s.index],tag=(D.labels||[]).find(t=>t.code===stock.code&&t.concept===c.code&&['核','妖'].includes(t.label)&&t.known_at&&t.known_at.slice(0,10).replaceAll('-','')<=date&&/^https?:\/\//.test(t.source_url||'')&&t.reason);
-   return {index:s.index,code:stock.code,name:nameAt(stock,date,D.asof),return15:s.ret,label:tag?{label:tag.label,reason:tag.reason,source_url:tag.source_url}:null};
+   return {index:s.index,code:stock.code,name:nameAt(stock,date,D.asof),return15:s.ret,business:getIdentity(D,s.index,date).business,emotion:getIdentity(D,s.index,date).emotion,label:tag?{label:tag.label,reason:tag.reason,source_url:tag.source_url}:null};
   });return {index:r.c,code:c.code,name:conceptName(c,date),r:r.r,n:r.n,member:r.member,leaders};
  });
  const candidateSet=scope==='concept'?new Set([...own].flatMap(c=>[...conceptMembers[c]])):null,ranked=[];let scanned=0,eligible=0;
@@ -101,5 +101,15 @@ function chart(D,code,date,range=120){
  }
  return {code,date,name:nameAt(s,date,D.asof),rows,rawClose:s.bars[3][end],source:'当日除权昨收链接的指数化K线；段首100，非人民币价格。缺日留断口，不跨缺口连线。'};
 }
-const API={pearson,optimal,score,shapeDistance,analyze,chart,membersAt,nameAt,active,getIdentity};if(typeof module!=='undefined'&&module.exports)module.exports=API;root.StockThemeCore=API;
+function compare(D,{anchor,code,date,range=120}){
+ if(!D.replay_dates.includes(date)||!Number.isInteger(range)||range<60||range>120)throw Error('对比日期或窗口不可用');
+ const ai=D.stocks.findIndex(s=>s.code===anchor),bi=D.stocks.findIndex(s=>s.code===code),end=D.dates.indexOf(date);
+ if(ai<0||bi<0||end<0||!active(D.stocks[ai],date)||!active(D.stocks[bi],date))throw Error('该日对比股票未上市、已退市或不在数据集中');
+ const start=Math.max(0,end-range+1),a=D.stocks[ai].bars[5].slice(start,end+1),b=D.stocks[bi].bars[5].slice(start,end+1),corr=pearson(a,b),coverage=corr.n/a.length;
+ const shape=shapeDistance(a,b,D.benchmark.slice(start,end+1)),membership=membersAt(D,date),ac=new Set(membership.stockConcepts[ai]),bc=new Set(membership.stockConcepts[bi]),common=[...ac].filter(i=>bc.has(i)),union=new Set([...ac,...bc]);
+ const identity=i=>({...getIdentity(D,i,date),ownConcepts:membership.stockConcepts[i].map(c=>({code:D.concepts[c].code,name:conceptName(D.concepts[c],date)}))});
+ const A=identity(ai),B=identity(bi),ap=new Set((A.business?.products||[]).map(p=>p.name)),bp=new Set((B.business?.products||[]).map(p=>p.name)),pu=new Set([...ap,...bp]),pc=[...ap].filter(n=>bp.has(n));
+ return {anchor,code,date,range,start:D.dates[start],end:date,chart:chart(D,code,date,range),a:A,b:B,correlation:coverage>=.8?corr.r:null,joint:corr.n,coverage,shape,shapeOverlap:finite(shape)?Math.max(0,1-shape)*100:null,conceptOverlap:union.size?common.length/union.size*100:null,commonConcepts:common.map(i=>conceptName(D.concepts[i],date)),conceptCounts:[ac.size,bc.size,union.size],sameIndustry:A.industry.includes('待')||B.industry.includes('待')?null:A.industry===B.industry,productOverlap:ap.size&&bp.size?pc.length/pu.size*100:null,commonProducts:pc,productCounts:[ap.size,bp.size,pu.size]};
+}
+const API={compare,pearson,optimal,score,shapeDistance,analyze,chart,membersAt,nameAt,active,getIdentity};if(typeof module!=='undefined'&&module.exports)module.exports=API;root.StockThemeCore=API;
 })(typeof self!=='undefined'?self:globalThis);

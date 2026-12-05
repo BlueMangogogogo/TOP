@@ -1,4 +1,4 @@
-importScripts('stock-theme-core.js?v=cbe5eb0f2c21a4b58d0eb9a1af64e3ec985b7fde0aa0a333632b92017954588a');
+importScripts('stock-theme-core.js?v=045bf229ac69a69843c5b3ecafed90b98d24e878ec0756eea04b99cbe70e25c4');
 let DATA=null,busy=false;const cache=new Map();
 self.onmessage=async({data:m})=>{
  if(m.type==='init'){
@@ -11,6 +11,9 @@ self.onmessage=async({data:m})=>{
   }catch(e){self.postMessage({type:'load_error',message:e.message});}return;
  }
  if(!DATA){self.postMessage({type:'error',id:m.id,message:'行情尚未载入'});return;}
+ if(m.type==='compare'){
+  try{self.postMessage({type:'compare',id:m.id,result:StockThemeCore.compare(DATA,m.request)});}catch(e){self.postMessage({type:'compare_error',id:m.id,message:e.message});}return;
+ }
  if(m.type==='chart'){
   try{self.postMessage({type:'chart',id:m.id,result:StockThemeCore.chart(DATA,m.code,m.date,m.range)});}catch(e){self.postMessage({type:'chart_error',id:m.id,message:e.message});}return;
  }
