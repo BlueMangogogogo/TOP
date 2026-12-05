@@ -1,4 +1,4 @@
-importScripts('stock-theme-core.js?v=00575a301c5b07facaaa2ed5c9a16630539611d6704ce4da60fa4baa5482a69a');
+importScripts('stock-theme-core.js?v=cbe5eb0f2c21a4b58d0eb9a1af64e3ec985b7fde0aa0a333632b92017954588a');
 let DATA=null,busy=false;const cache=new Map();
 self.onmessage=async({data:m})=>{
  if(m.type==='init'){

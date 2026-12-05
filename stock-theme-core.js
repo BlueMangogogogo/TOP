@@ -85,10 +85,10 @@ function analyze(D,request,progress=()=>{}){
  const keywordRows=[];const sources=new Set([...leaderSet,...similarSet]);sources.delete(anchor);
  for(let c=0;c<D.concepts.length;c++){
   let count=0,leaderCount=0,similarCount=0;for(const i of sources)if(conceptMembers[c].has(i)){count++;if(leaderSet.has(i))leaderCount++;if(similarSet.has(i))similarCount++;}
-  if(count>=2)keywordRows.push({code:D.concepts[c].code,name:conceptName(D.concepts[c],date),count,leaderCount,similarCount});
+  if(count>=2)keywordRows.push({code:D.concepts[c].code,name:conceptName(D.concepts[c],date),count,leaderCount,similarCount,leaderCodes:[...sources].filter(i=>leaderSet.has(i)&&conceptMembers[c].has(i)).map(i=>D.stocks[i].code),similarCodes:[...sources].filter(i=>similarSet.has(i)&&conceptMembers[c].has(i)).map(i=>D.stocks[i].code)});
  }
  keywordRows.sort((a,b)=>b.count-a.count||b.leaderCount-a.leaderCount||a.code.localeCompare(b.code));
- return {code,date,start:D.dates[start],range:x.length,scope,coverage,identity:getIdentity(D,anchor,date),concepts:leaderGroups,topCount:top.length,complementCount:complement.length,similar,qualified:ranked.length,scanned,eligible,keywords:keywordRows.slice(0,12),threshold:.8,minWindow,identityIndex:anchor};
+ return {code,date,start:D.dates[start],range:x.length,scope,coverage,identity:{...getIdentity(D,anchor,date),ownConcepts:[...own].map(i=>({code:D.concepts[i].code,name:conceptName(D.concepts[i],date)}))},keywordSamples:{leaders:[...leaderSet].filter(i=>i!==anchor).length,similar:[...similarSet].filter(i=>i!==anchor).length},concepts:leaderGroups,topCount:top.length,complementCount:complement.length,similar,qualified:ranked.length,scanned,eligible,keywords:keywordRows.slice(0,12),threshold:.8,minWindow,identityIndex:anchor};
 }
 function chart(D,code,date,range=120){
  const i=D.stocks.findIndex(s=>s.code===code),end=D.dates.indexOf(date);if(i<0||end<0)throw Error('无图表对象');const s=D.stocks[i],start=Math.max(0,end-range+1),rows=[];let level=100,broken=false;
