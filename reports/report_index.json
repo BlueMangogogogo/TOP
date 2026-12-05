@@ -1,7 +1,7 @@
 {
-  "last_updated": "2026-12-06T00:32:06",
-  "total": 476,
-  "daily_count": 390,
+  "last_updated": "2026-12-06T01:03:01",
+  "total": 477,
+  "daily_count": 391,
   "industry_count": 86,
   "reports": [
     {
@@ -178,6 +178,17 @@
       "type": "daily",
       "quality": "degraded",
       "size_kb": 97.3,
+      "date": "2026-12-04"
+    },
+    {
+      "relative_path": "reports/2026-12-04/午盘复盘_盘前验证样稿.html",
+      "id": "2026-12-04-午盘复盘_盘前验证样稿",
+      "display_date": "12月4日",
+      "title": "午盘复盘_盘前验证样稿",
+      "category": "日常复盘",
+      "type": "daily",
+      "quality": "degraded",
+      "size_kb": 187.8,
       "date": "2026-12-04"
     },
     {
