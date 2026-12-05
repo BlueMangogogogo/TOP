@@ -51,8 +51,11 @@ function getIdentity(D,index,date){
  const s=D.stocks[index],industry=(s.industries||[]).filter(r=>r.in_date&&r.in_date<=date&&(!r.out_date||r.out_date>=date)).sort((a,b)=>b.in_date.localeCompare(a.in_date));
  const unique=[...new Set(industry.map(r=>r.l1_name+' / '+r.l2_name))];
  const evidence=(D.business_evidence||[]).filter(r=>r.code===s.code&&r.ann_date&&r.ann_date<=date&&/^https?:\/\//.test(r.source_url||'')).sort((a,b)=>b.ann_date.localeCompare(a.ann_date));
- return {emotion:(D.emotion||[]).find(r=>r.code===s.code&&r.date===date)||null,name:nameAt(s,date,D.asof),code:s.code,industry:unique.length===1?unique[0]:unique.length?'历史行业区间重叠，待核':'历史申万一/二级行业待补',business:evidence[0]||null};
+ const end=D.dates.indexOf(date),history=s.bars[5],last5=history.slice(Math.max(0,end-4),end+1),five=last5.length===5&&last5.every(finite)?(last5.reduce((v,r)=>v*(1+r/100),1)-1)*100:null;
+ const daily=(D.trading_features||[]).find(r=>r.code===s.code&&r.date===date)||{};
+ return {limitExcluded:/ST/i.test(nameAt(s,date,D.asof)),emotion:(D.emotion||[]).find(r=>r.code===s.code&&r.date===date)||null,limitCovered:(D.trading_coverage||[]).some(r=>r.date===date&&r.api==='limit_list_d'&&r.complete),trading:{...daily,change:history[end]??null,return5:five},name:nameAt(s,date,D.asof),code:s.code,industry:unique.length===1?unique[0]:unique.length?'历史行业区间重叠，待核':'历史申万一/二级行业待补',business:evidence[0]||null};
 }
+function businessMatches(business,concept){if(!business)return [];const generic=new Set(['产品','其他','其他业务','服务','系统','软件','硬件','设备','制造','贸易','业务']);return (business.products||[]).filter(p=>p.name.length>=2&&!generic.has(p.name)&&concept.includes(p.name)).map(p=>p.name);}
 function analyze(D,request,progress=()=>{}){
  const {code,date,scope='market',range=120,minWindow=20}=request;
  if(!['market','concept'].includes(scope)||!Number.isInteger(range)||range<60||range>120||!Number.isInteger(minWindow)||minWindow<8||minWindow>range)throw Error('分析参数不合法');
@@ -67,7 +70,7 @@ function analyze(D,request,progress=()=>{}){
  const leaderSet=new Set(),leaderGroups=[...top,...complement].map(r=>{
   const c=D.concepts[r.c],leaders=[...conceptMembers[r.c]].filter(i=>active(D.stocks[i],date)).map(i=>({index:i,ret:relative15(D.stocks[i],end)})).filter(s=>finite(s.ret)).sort((a,b)=>b.ret-a.ret||D.stocks[a.index].code.localeCompare(D.stocks[b.index].code)).slice(0,5).map(s=>{
    leaderSet.add(s.index);const stock=D.stocks[s.index],tag=(D.labels||[]).find(t=>t.code===stock.code&&t.concept===c.code&&['核','妖'].includes(t.label)&&t.known_at&&t.known_at.slice(0,10).replaceAll('-','')<=date&&/^https?:\/\//.test(t.source_url||'')&&t.reason);
-   return {index:s.index,code:stock.code,name:nameAt(stock,date,D.asof),return15:s.ret,business:getIdentity(D,s.index,date).business,emotion:getIdentity(D,s.index,date).emotion,label:tag?{label:tag.label,reason:tag.reason,source_url:tag.source_url}:null};
+   return {index:s.index,code:stock.code,name:nameAt(stock,date,D.asof),return15:s.ret,businessMatches:businessMatches(getIdentity(D,s.index,date).business,conceptName(c,date)),business:getIdentity(D,s.index,date).business,emotion:getIdentity(D,s.index,date).emotion,label:tag?{label:tag.label,reason:tag.reason,source_url:tag.source_url}:null};
   });return {index:r.c,code:c.code,name:conceptName(c,date),r:r.r,n:r.n,member:r.member,leaders};
  });
  const candidateSet=scope==='concept'?new Set([...own].flatMap(c=>[...conceptMembers[c]])):null,ranked=[];let scanned=0,eligible=0;
