@@ -1,7 +1,7 @@
 {
-  "last_updated": "2026-12-05T19:59:51",
-  "total": 474,
-  "daily_count": 388,
+  "last_updated": "2026-12-05T21:30:07",
+  "total": 475,
+  "daily_count": 389,
   "industry_count": 86,
   "reports": [
     {
@@ -24,6 +24,17 @@
       "type": "daily",
       "quality": "complete",
       "size_kb": 21.4,
+      "date": "2026-12-04"
+    },
+    {
+      "relative_path": "reports/2026-12-04/盘前简报_统一整理版.html",
+      "id": "2026-12-04-盘前简报_统一整理版",
+      "display_date": "12月4日",
+      "title": "盘前简报_统一整理版",
+      "category": "日常复盘",
+      "type": "daily",
+      "quality": "degraded",
+      "size_kb": 121.5,
       "date": "2026-12-04"
     },
     {
