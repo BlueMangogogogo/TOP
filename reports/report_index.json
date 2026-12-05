@@ -1,7 +1,7 @@
 {
-  "last_updated": "2026-12-05T16:08:02",
-  "total": 472,
-  "daily_count": 386,
+  "last_updated": "2026-12-05T19:56:51",
+  "total": 474,
+  "daily_count": 388,
   "industry_count": 86,
   "reports": [
     {
@@ -49,6 +49,17 @@
       "date": "2026-12-04"
     },
     {
+      "relative_path": "reports/2026-12-04/深度复盘_活跃市值说明增补_参考报告增补.html",
+      "id": "2026-12-04-深度复盘_活跃市值说明增补_参考报告增补",
+      "display_date": "12月4日",
+      "title": "深度复盘_活跃市值说明增补_参考报告增补",
+      "category": "日常复盘",
+      "type": "daily",
+      "quality": "degraded",
+      "size_kb": 432.5,
+      "date": "2026-12-04"
+    },
+    {
       "relative_path": "reports/2026-12-04/深度复盘_活跃市值说明增补.html",
       "id": "2026-12-04-深度复盘_活跃市值说明增补",
       "display_date": "12月4日",
@@ -68,6 +79,17 @@
       "type": "daily",
       "quality": "degraded",
       "size_kb": 358.6,
+      "date": "2026-12-04"
+    },
+    {
+      "relative_path": "reports/2026-12-04/收盘总结_市场看板完善版_参考报告增补.html",
+      "id": "2026-12-04-收盘总结_市场看板完善版_参考报告增补",
+      "display_date": "12月4日",
+      "title": "收盘总结_市场看板完善版_参考报告增补",
+      "category": "日常复盘",
+      "type": "daily",
+      "quality": "degraded",
+      "size_kb": 412.3,
       "date": "2026-12-04"
     },
     {
