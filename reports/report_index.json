@@ -1,7 +1,7 @@
 {
-  "last_updated": "2026-12-06T10:44:16",
-  "total": 478,
-  "daily_count": 391,
+  "last_updated": "2026-12-06T10:46:41",
+  "total": 481,
+  "daily_count": 394,
   "industry_count": 87,
   "reports": [
     {
@@ -46,6 +46,17 @@
       "type": "daily",
       "quality": "complete",
       "size_kb": 21.4,
+      "date": "2026-12-04"
+    },
+    {
+      "relative_path": "reports/2026-12-04/盘前简报_统一整理版_主线追踪版.html",
+      "id": "2026-12-04-盘前简报_统一整理版_主线追踪版",
+      "display_date": "12月4日",
+      "title": "盘前简报_统一整理版_主线追踪版",
+      "category": "日常复盘",
+      "type": "daily",
+      "quality": "degraded",
+      "size_kb": 313.1,
       "date": "2026-12-04"
     },
     {
@@ -137,6 +148,17 @@
       "date": "2026-12-04"
     },
     {
+      "relative_path": "reports/2026-12-04/收盘总结_主线追踪版.html",
+      "id": "2026-12-04-收盘总结_主线追踪版",
+      "display_date": "12月4日",
+      "title": "收盘总结_主线追踪版",
+      "category": "日常复盘",
+      "type": "daily",
+      "quality": "degraded",
+      "size_kb": 379.9,
+      "date": "2026-12-04"
+    },
+    {
       "relative_path": "reports/2026-12-04/收盘总结.html",
       "id": "2026-12-04-收盘总结",
       "display_date": "12月4日",
@@ -189,6 +211,17 @@
       "type": "daily",
       "quality": "degraded",
       "size_kb": 97.3,
+      "date": "2026-12-04"
+    },
+    {
+      "relative_path": "reports/2026-12-04/午盘复盘_盘前验证样稿_主线追踪版.html",
+      "id": "2026-12-04-午盘复盘_盘前验证样稿_主线追踪版",
+      "display_date": "12月4日",
+      "title": "午盘复盘_盘前验证样稿_主线追踪版",
+      "category": "日常复盘",
+      "type": "daily",
+      "quality": "degraded",
+      "size_kb": 204.6,
       "date": "2026-12-04"
     },
     {
