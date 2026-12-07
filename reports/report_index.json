@@ -1,7 +1,7 @@
 {
-  "last_updated": "2026-12-07T19:50:04",
-  "total": 496,
-  "daily_count": 408,
+  "last_updated": "2026-12-07T22:49:05",
+  "total": 497,
+  "daily_count": 409,
   "industry_count": 88,
   "reports": [
     {
@@ -24,6 +24,17 @@
       "type": "daily",
       "quality": "degraded",
       "size_kb": 162.0,
+      "date": "2026-12-07"
+    },
+    {
+      "relative_path": "reports/2026-12-07/研报巡逻.html",
+      "id": "2026-12-07-研报巡逻",
+      "display_date": "12月7日",
+      "title": "研报巡逻",
+      "category": "日常复盘",
+      "type": "daily",
+      "quality": "complete",
+      "size_kb": 22.1,
       "date": "2026-12-07"
     },
     {
