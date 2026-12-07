@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>行业调研 · 新能源（2026-12-07）</title>
+<style>
+:root{--yellow:#ebb543;--yellow-light:#f7e8c5;--red:#c0392b;--black:#1a1a1a;--gray-900:#2c2c2c;--gray-700:#555;--gray-500:#888;--gray-300:#bbb;--gray-100:#f0f0f0;--white:#fff;--font:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans SC",system-ui,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--font);font-size:15px;line-height:1.78;color:var(--gray-900);background:var(--white);max-width:860px;margin:0 auto;padding:40px 28px 60px;-webkit-font-smoothing:antialiased}
+header{border-bottom:3px solid var(--yellow);padding-bottom:18px;margin-bottom:20px}
+header h1{font-size:25px;font-weight:700;color:var(--black);margin-bottom:8px;letter-spacing:.4px}
+header .meta{font-size:13px;color:var(--gray-500)}
+header .meta span{margin-right:14px}
+h2{font-size:18px;font-weight:700;color:var(--black);margin:28px 0 10px;padding-left:12px;border-left:4px solid var(--yellow)}
+h3{font-size:15.5px;font-weight:700;color:var(--gray-900);margin:18px 0 6px}
+p{margin:8px 0}
+ul,ol{margin:8px 0 8px 22px}
+li{margin:5px 0}
+.meta-box{background:var(--gray-100);border-left:4px solid var(--gray-300);padding:11px 14px;font-size:13px;color:var(--gray-700);margin:12px 0 4px;line-height:1.7}
+.verdict{border:1px solid var(--yellow);background:var(--yellow-light);padding:13px 16px;margin:12px 0}
+.verdict h3{margin-top:0;color:var(--black)}
+.verdict ol{margin-left:20px}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:3px;margin-left:6px;vertical-align:2px;font-weight:700}
+.tag.fact{background:#e8f3e8;color:#2d6a2d}
+.tag.view{background:#eaf0f8;color:#24507f}
+.tag.inf{background:#f7e8c5;color:#8a5a09}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:11px 0;display:block;overflow-x:auto;white-space:nowrap}
+th,td{border:1px solid #e2e2e2;padding:7px 9px;text-align:right}
+th{background:#faf6ea;font-weight:700;color:var(--black);text-align:center}
+td:first-child,th:first-child,td.l,th.l{text-align:left;white-space:normal}
+tr:nth-child(even) td{background:#fcfcfa}
+.up{color:var(--red);font-weight:600}
+.down{color:#1e7a3c;font-weight:600}
+.note{font-size:12.5px;color:var(--gray-500);margin-top:4px}
+.formula{background:#f7f7f7;border-left:3px solid var(--gray-300);padding:10px 12px;font-size:13.5px;margin:10px 0;line-height:1.7}
+.toc{font-size:13px;background:#fafafa;border:1px solid var(--gray-100);padding:9px 14px;margin:12px 0}
+.toc a{color:var(--gray-700);text-decoration:none;margin-right:12px;white-space:nowrap}
+.appendix{font-size:13.5px;color:var(--gray-700)}
+.appendix h2{font-size:16px;margin-top:24px}
+footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--gray-100);font-size:12px;color:var(--gray-500)}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>行业调研 · 新能源</h1>
+  <div class="meta"><span>目标日 2026-12-07（周一，交易日）</span><span>行情 cutoff 15:00</span><span>资讯 cutoff 19:40</span><span>生成 19:45（未迟到）</span><span>主题轮换 3/4（2026-W50）</span></div>
+</header>
+
+<div class="meta-box">
+<b>数据质量</b>：①板块资金为东财 <code>bkzj</code> 单供应商、单一时点（14:59 采样），属算法指标，非机构持仓；②30 日波段适配器今日未产出（研报巡逻无输出、push2 长期断连），改用本地 11 个交易日（11-23—12-07）同源采样逐日累加，<b>窗口不足 30 日</b>；③研报 10 条全为亿信摘要，<b>未取全文</b>；④财务为东财结构化三季报字段，<b>未与巨潮原文核对</b>。缺失标“—”，未填 0。
+</div>
+
+<div class="toc">
+<a href="#verdict">一页判断</a><a href="#debate">核心分歧</a><a href="#chain">产业链</a><a href="#peers">同业比较</a><a href="#sens">量价敏感性</a><a href="#flow">资金与阶段</a><a href="#dispute">争议表</a><a href="#scenario">情景</a><a href="#track">跟踪卡</a><a href="#concl">结论</a><a href="#next">次日清单</a><a href="#appendix">附录</a>
+</div>
+
+<h2 id="verdict">一、一页判断</h2>
+
+<div class="verdict">
+<h3>三条结论</h3>
+<ol>
+<li><b>光伏主链的利润修复只能来自价格，不能来自装机。</b><span class="tag fact">算术已证</span>前三季毛利率：通威 −0.44%、隆基 3.05%、天合 7.60%，全部低于 10%。单位成本刚性下，降价 10% 保住毛利额所需量增 <code>q*=δ/(g−δ)</code> 因分母 ≤0 <b>无解</b>，毛利额本身转负（隆基 −327.9%、天合 −131.6%）。同期致密料持稳 40 元/千克、210RN 电池片周跌 4.9%，价格仍在磨底（太平洋证券 12-04，摘要转述）。<b>置信高</b>（敏感性为静态算术；价格仅摘要级）。</li>
+<li><b>电池与储能的分化由“单位毛利额”而非出货量决定。</b><span class="tag fact">已证实</span>宁德时代收入 +56.2%、归母 +31.6%，差 24.6pp；按毛利率 22.72% 需销量 +78.6% 才保住毛利额，实际未达。亿纬锂能 +63.1%／+86.1% 属成本改善型，但 OCF/净利仅 0.32。德业股份 +94.2%／+82.0%、毛利率 36.45%、OCF/净利 1.67，是本轮唯一量价双升样本。<b>置信中高</b>。</li>
+<li><b>资金与景气已背离 11 个交易日，今日仍在撤离。</b><span class="tag fact">已证实</span>11-23 至 12-07 累计主力净额：光伏 −169.29 亿（543/567）、储能 −168.90（542）、电池技术 −161.43（539）、锂电池 −138.57（532）、新能源车 −118.03（518），期间净流入仅 3—4 天。今日新能源车 −66.07（508）、储能 −23.06（420）、光伏 −18.37（398），板块等权上涨占比 15.7%—25.4%，低于全市场 29.4%。<b>置信高</b>（同源同字段同时点）。</li>
+</ol>
+<p class="note">最大反证：12-04→12-07 流出收窄约六成（新能源车 −180.87→−66.07 亿、电池技术 −132.13→−55.12 亿），汽车整车 +4.40 亿（23）、麒麟电池 +2.47 亿（44）转正。若 12-08 起连续两日净额转正且上涨占比回到 50% 以上，“退潮”应下调为“回流”。待验证：12 月组件新单价、2h 储能系统均价能否守住 0.63 元/Wh。</p>
+</div>
+
+<h2 id="debate">二、核心分歧：装机扩张能否抵消单价下降</h2>
+<p>多头依据在量：前三季全球储能电池出货约 750GWh、CR10 82.6%，宁德居首；系统出货约 420GWh、CR10 仅 59.21%，阳光居首（华安 12-02 引 Lithink，摘要）。10 月国内新型储能投运 3.16GW/10.42GWh，时长 3.30 小时、连续四个月超 3 小时；周招中标 46.09GWh（太平洋 12-04）。空头依据在价：2h／4h 系统均价 0.6307／0.557 元/Wh，EPC 1.0827／0.927 元/Wh；碳酸锂加速下行带动电芯探底。</p>
+<p>两者同时成立，因为量与价落在不同环节。<b>电池 CR10 82.6%，能把部分降价转嫁材料端；系统集成 CR10 只有 59.21%，议价弱，价格下行先吃掉集成商的单位毛利。</b>所以这不是行业级问题，必须按毛利率分层回答，本稿的敏感性表即为此设。</p>
+<p>可检验推论：若量真能抵价，集成商收入应随出货增长。实际阳光电源前三季收入 −26.4%、归母 −44.5%，而系统出货已升至全球第一（华安摘要）；东吴 11-11 归因于大储确收滞后叠加碳酸锂涨价、出口退税与汇率。量增与收入背离，说明单价降幅大于出货增幅或收入确认滞后。</p>
+
+<h2 id="chain">三、产业链传导（已证实 / 假设分开）</h2>
+<table>
+<tr><th class="l">环节</th><th class="l">本轮事实（含日期与来源）</th><th class="l">性质</th></tr>
+<tr><td class="l">需求</td><td class="l">储能周招中标 46.09GWh；10 月投运 3.16GW/10.42GWh；2026 新能源车销量预测 1876 万辆、+14%（中信建投 11-23）</td><td class="l">招标与预测已证，全年兑现待核</td></tr>
+<tr><td class="l">价格</td><td class="l">致密料 40 元/千克持平两周；210RN 电池片单周 −4.9%；储能系统 0.557—0.6307 元/Wh</td><td class="l">摘要转述，方向一致</td></tr>
+<tr><td class="l">订单/交付</td><td class="l">风电周开标 4082.5MW、招标 2210MW，不含塔筒陆上均价 1469.9 元/kW；光伏组件 26Q3 合同负债环比 +11.8%</td><td class="l">量与订单在，价格弱</td></tr>
+<tr><td class="l">收入</td><td class="l">宁德 +56.2%、亿纬 +63.1%、德业 +94.2%；阳光 −26.4%、隆基 −13.8%、通威 −9.7%</td><td class="l">已证实，方向分化</td></tr>
+<tr><td class="l">利润</td><td class="l">宁德 +31.6%、亿纬 +86.1%、德业 +82.0%；通威 −67.59 亿、隆基 −47.13 亿、天合 −19.42 亿</td><td class="l">已证实，分化扩大</td></tr>
+<tr><td class="l">现金流</td><td class="l">OCF/净利：大金 2.88、德业 1.67、宁德 0.95、阳光 0.55、亿纬 0.32、金风 −0.01；隆基 OCF −34.67 亿</td><td class="l">已证实，扩产期错位明显</td></tr>
+</table>
+<p>瓶颈两处，均不在需求侧。<b>一是价格传导方向不对称</b>：成本下行未转化为毛利，反成组件厂压价理由（太平洋 12-04）——硅料降价给下游的是报价空间而非利润空间，这解释了硅料 40 元/千克持稳而组件单瓦盈利仍为负。<b>二是利润到现金的时滞</b>：亿纬 capex 82.2 亿对 OCF 17.0 亿（4.84 倍），金风 OCF 近零而 capex 71.1 亿，扩产期利润无现金流背书。替代路线（BC 溢价、非锂长时储能）只有渗透率数据、无收入证据，列观察项。</p>
+
+<h2 id="peers">四、同业比较（统一 2026 三季报，亿元）</h2>
+<table>
+<tr><th class="l">公司</th><th class="l">业务暴露</th><th>收入</th><th>收入同比</th><th>归母</th><th>归母同比</th><th>净利率</th><th>毛利率</th><th>经营现金流</th><th>OCF/净利</th><th>capex</th><th>capex/OCF</th></tr>
+<tr><td class="l">宁德时代</td><td class="l">动力/储能电池·龙头</td><td>4421.4</td><td class="up">+56.2%</td><td>645.30</td><td class="up">+31.6%</td><td>14.6%</td><td>22.72%</td><td>616.25</td><td>0.95</td><td>421.67</td><td>0.68</td></tr>
+<tr><td class="l">亿纬锂能</td><td class="l">电池·二线扩张</td><td>733.9</td><td class="up">+63.1%</td><td>52.40</td><td class="up">+86.1%</td><td>7.1%</td><td>14.45%</td><td>16.98</td><td class="down">0.32</td><td>82.19</td><td class="down">4.84</td></tr>
+<tr><td class="l">阳光电源</td><td class="l">储能系统/PCS</td><td>488.6</td><td class="down">−26.4%</td><td>65.99</td><td class="down">−44.5%</td><td>13.5%</td><td>33.54%</td><td>36.48</td><td>0.55</td><td>20.37</td><td>0.56</td></tr>
+<tr><td class="l">德业股份</td><td class="l">户储逆变器·海外</td><td>171.8</td><td class="up">+94.2%</td><td>42.72</td><td class="up">+82.0%</td><td>24.9%</td><td>36.45%</td><td>71.17</td><td class="up">1.67</td><td>8.84</td><td>0.12</td></tr>
+<tr><td class="l">通威股份</td><td class="l">硅料/电池片</td><td>583.4</td><td class="down">−9.7%</td><td>−67.59</td><td class="down">−28.2%</td><td>−11.6%</td><td>−0.44%</td><td>20.24</td><td>—</td><td>47.40</td><td>2.34</td></tr>
+<tr><td class="l">隆基绿能</td><td class="l">硅片/组件</td><td>438.6</td><td class="down">−13.8%</td><td>−47.13</td><td class="down">−38.5%</td><td>−10.7%</td><td>3.05%</td><td>−34.67</td><td>—</td><td>24.32</td><td>—</td></tr>
+<tr><td class="l">天合光能</td><td class="l">组件/分布式</td><td>479.8</td><td>−4.0%</td><td>−19.42</td><td class="up">+53.8%</td><td>−4.0%</td><td>7.60%</td><td>47.03</td><td>—</td><td>40.59</td><td>0.86</td></tr>
+<tr><td class="l">金风科技</td><td class="l">风机整机</td><td>520.2</td><td class="up">+8.1%</td><td>28.75</td><td class="up">+11.2%</td><td>5.5%</td><td>15.95%</td><td>−0.30</td><td class="down">−0.01</td><td>71.10</td><td>—</td></tr>
+<tr><td class="l">大金重工</td><td class="l">海风塔筒·出口</td><td>43.6</td><td class="down">−5.1%</td><td>7.10</td><td class="down">−20.0%</td><td>16.3%</td><td>35.63%</td><td>20.43</td><td class="up">2.88</td><td>23.46</td><td>1.15</td></tr>
+</table>
+<p class="note">口径：前三季度累计，东财结构化字段，未复权；净利率＝归母/营业收入；OCF＝经营活动现金流量净额；capex＝购建固定资产、无形资产和其他长期资产支付的现金。归母为负者两项比率不适用，记“—”。天合归母同比 +53.8% 系亏损同比收窄，不是盈利转正。</p>
+<p>表里最需注意的是<b>收入与利润增速的先后顺序</b>。宁德收入跑在利润前 24.6pp、金风 8.1% 收入只换来 11.2% 利润且 OCF 为零，说明量的扩张要先付价格与营运资本的账；亿纬与德业利润跑在收入前，靠成本下降与产品结构。把“装机增长”当作买入理由会把这两类公司拉平，是常见误判来源。</p>
+
+<h2 id="sens">五、量价敏感性（可复算，区分销量、价格、毛利）</h2>
+<table>
+<tr><th class="l">公司</th><th>毛利率</th><th>单价−5% 需量增</th><th>单价−10% 需量增</th><th>单价−15% 需量增</th><th>−10% 毛利额变化</th><th>实际收入同比</th><th class="l">量能否补价</th></tr>
+<tr><td class="l">德业股份</td><td>36.45%</td><td>15.9%</td><td>37.8%</td><td>69.9%</td><td>−27.4%</td><td class="up">+94.2%</td><td class="l">能（实际量增已超阈值）</td></tr>
+<tr><td class="l">大金重工</td><td>35.63%</td><td>16.3%</td><td>39.0%</td><td>72.7%</td><td>−28.1%</td><td class="down">−5.1%</td><td class="l">否（收入在收缩）</td></tr>
+<tr><td class="l">阳光电源</td><td>33.54%</td><td>17.5%</td><td>42.5%</td><td>80.9%</td><td>−29.8%</td><td class="down">−26.4%</td><td class="l">否（量价同时下行）</td></tr>
+<tr><td class="l">宁德时代</td><td>22.72%</td><td>28.2%</td><td>78.6%</td><td>194.3%</td><td>−44.0%</td><td class="up">+56.2%</td><td class="l">临界不足（差 22.4pp）</td></tr>
+<tr><td class="l">金风科技</td><td>15.95%</td><td>45.7%</td><td>168.1%</td><td>1578.9%</td><td>−62.7%</td><td class="up">+8.1%</td><td class="l">否（阈值远超实际）</td></tr>
+<tr><td class="l">亿纬锂能</td><td>14.45%</td><td>52.9%</td><td>224.7%</td><td>—</td><td>−69.2%</td><td class="up">+63.1%</td><td class="l">否（−15% 已无解）</td></tr>
+<tr><td class="l">天合光能</td><td>7.60%</td><td>192.3%</td><td>—</td><td>—</td><td>−131.6%</td><td>−4.0%</td><td class="l">否（−10% 起无解）</td></tr>
+<tr><td class="l">隆基绿能</td><td>3.05%</td><td>—</td><td>—</td><td>—</td><td>−327.9%</td><td class="down">−13.8%</td><td class="l">否（−5% 起无解）</td></tr>
+<tr><td class="l">通威股份</td><td>−0.44%</td><td>—</td><td>—</td><td>—</td><td>—</td><td class="down">−9.7%</td><td class="l">不适用（毛利率为负）</td></tr>
+</table>
+<p class="note">假设：单价为唯一外生变量，单位成本刚性，销量为唯一可调项；<code>q*=δ/(g−δ)</code>，<code>Δ毛利额/毛利额≈−δ/g</code>。若改为“成本随价格同比例下降”，保额量增统一为 11.1%，各公司无差异——本表的判别力全部来自单位成本刚性这一更接近现实的假设。</p>
+<p>这张表给分界线而非预测：<b>毛利率 35% 以上，降价 10% 只需约 38% 的量增；20% 附近需 79%，基本只能靠成本；10% 以下数学上没有解，只能等价格回升或产能退出。</b>这也是把光伏与电池分开判断的依据——同一“新能源”标签下，两者利润方程不同构。</p>
+
+<h2 id="flow">六、资金验证与板块阶段（同供应商、同字段、同时点）</h2>
+<table>
+<tr><th class="l">六项</th><th class="l">读数（日期·口径）</th><th class="l">判断</th></tr>
+<tr><td class="l">波段净额与金额名次</td><td class="l">11 日累计：新能源车 −118.03 亿、第 518/567；电池技术 −161.43、539；储能 −168.90、542</td><td class="l">30 日波段适配器今日未产出，以同源 11 日累加替代（GAP）</td></tr>
+<tr><td class="l">当日净额与流入率同向</td><td class="l">12-07 新能源车 −66.07 亿，板块等权 −2.37%、上涨占比 15.7%</td><td class="l">同向：资金流出与价格下跌一致，无背离</td></tr>
+<tr><td class="l">进攻/撤离榜累计次数</td><td class="l">11 日净流入天数：储能 3/11、锂电 3/11、光伏 3/11、新能源车 4/11</td><td class="l">撤离天数 7—8 天，持续性撤离而非单日</td></tr>
+<tr><td class="l">盘中路径与跨日延续</td><td class="l">12-04 新能源车 −180.87（540）、电池技术 −132.13（522）→ 12-07 −66.07（508）、−55.12（492）</td><td class="l">流出延续但规模收窄约六成，名次仅微升</td></tr>
+<tr><td class="l">领涨股与跟随股扩散</td><td class="l">新能源车领涨智动力 +11.4%、储能昆船智能 +20.0%、光伏晶科科技 +10.0%；板块中位 −2.56%／−1.79%／−1.58%</td><td class="l">无扩散：领涨为个股题材，中位数同步下跌</td></tr>
+<tr><td class="l">产业证据及反证</td><td class="l">正：周招中标 46.09GWh、10 月投运 3.16GW/10.42GWh；反：2h 系统均价 0.6307 元/Wh、碳酸锂下行</td><td class="l">景气与价格反向，利润端未验证</td></tr>
+</table>
+<p><b>阶段：退潮。</b>依据是 11 日累计净流出居 567 个板块的后 10%，两日等权累计光伏 −5.6%、储能 −5.9%、锂电 −7.0%、新能源车 −6.8%；反证是流出两日收窄六成、汽车整车与麒麟电池转正。下次验证：12-08 15:00 新能源车与储能净额是否转正、上涨占比是否回到 50% 以上。</p>
+<p>口径纪律：主力净额是<b>供应商算法指标</b>，等同不了机构持仓；储能、锂电、新能源车成员高度重叠，<b>禁止相加</b>，不得用净额差解释资金“从 A 搬到 B”；<b>板块名跨源不可比</b>，东财 567 板与通达信 268 板成员集合不同，跨源差值只记 GAP。今日全市场上涨占比 29.4%、中位 −1.47%（涨 1534／跌 3555）、涨停 53 家，新能源各板上涨占比 15.7%—25.4%，<b>系统性跑输市场宽度</b>，属独立弱势而非跟跌；但风电 25.4%、锂矿 25.5% 相对抗跌，内部并非一律。</p>
+
+<h2 id="dispute">七、争议表</h2>
+<table>
+<tr><th class="l">争点</th><th class="l">正方证据</th><th class="l">反方证据</th><th class="l">差异来源</th><th class="l">当前结论</th></tr>
+<tr><td class="l">光伏是否见底</td><td class="l">通威 26Q3 单季毛利率由 −2.55% 升至 3.32%（+5.87pp）、环比减亏 10.36 亿；硅料 40 元/千克持稳两周（华创 12-01）</td><td class="l">前三季仍亏 67.59 亿、资产减值 27.22 亿、财务费用 21.83 亿；组件新签不足、库存仍高（太平洋 12-04）</td><td class="l">时间：单季改善 vs 累计亏损</td><td class="l">单季修复、累计未修复；价格是唯一开关</td></tr>
+<tr><td class="l">储能量增能否转利润</td><td class="l">电池出货 750GWh、CR10 82.6%；周招中标 46.09GWh；10 月投运时长 3.30h 连续四个月超 3h</td><td class="l">系统均价 0.557 元/Wh；阳光电源收入 −26.4%、归母 −44.5%</td><td class="l">环节：电池集中度 82.6% vs 系统 59.21%</td><td class="l">电池端成立、系统端不成立</td></tr>
+<tr><td class="l">资金撤离是否过度</td><td class="l">两日流出收窄六成；汽车整车 +4.40 亿（23）、麒麟电池 +2.47 亿（44）转正</td><td class="l">11 日累计 −118 至 −169 亿、名次 508—543；宽度低于全市场</td><td class="l">样本：单日 vs 11 日</td><td class="l">单日企稳不构成反转，需两日确认</td></tr>
+</table>
+
+<h2 id="scenario">八、情景（只写驱动与触发条件，不赋概率）</h2>
+<table>
+<tr><th class="l">情景</th><th class="l">驱动</th><th class="l">触发条件（可观测）</th></tr>
+<tr><td class="l">基准</td><td class="l">硅料与组件价格横盘，储能招标维持高位但系统均价继续阴跌，电池龙头靠成本与结构守住毛利</td><td class="l">致密料维持 40 元/千克附近；2h 系统均价不低于 0.55 元/Wh；宁德单季毛利率不低于 21%</td></tr>
+<tr><td class="l">积极</td><td class="l">反内卷约束落地到产能与价格，组件单瓦盈利转正；储能系统价格止跌</td><td class="l">组件新单价格连续两周上调；光伏主链单季毛利率回到 10% 以上；2h 系统均价回到 0.65 元/Wh</td></tr>
+<tr><td class="l">不利</td><td class="l">碳酸锂继续下行带动电芯与系统再降价，光伏组件补跌向下游传导</td><td class="l">2h 系统均价跌破 0.55 元/Wh；210RN 电池片周跌幅再超 5%；组件厂新签订单价格下调</td></tr>
+</table>
+
+<h2 id="track">九、跟踪卡</h2>
+<table>
+<tr><th class="l">指标</th><th class="l">当前值 / 日期</th><th class="l">转强条件</th><th class="l">证伪条件</th><th class="l">来源</th><th class="l">下次检查</th></tr>
+<tr><td class="l">致密料价格</td><td class="l">40 元/千克（12-04，持平两周）</td><td class="l">连续两周上调</td><td class="l">跌破 38 元/千克</td><td class="l">太平洋（摘要）</td><td class="l">2026-12-11</td></tr>
+<tr><td class="l">2h 储能系统均价</td><td class="l">0.6307 元/Wh（12-04）</td><td class="l">回到 0.65 以上</td><td class="l">跌破 0.55</td><td class="l">太平洋（摘要）</td><td class="l">2026-12-11</td></tr>
+<tr><td class="l">新能源车板块主力净额</td><td class="l">−66.07 亿、第 508/567（12-07 15:00）</td><td class="l">连续两日转正且上涨占比 &gt;50%</td><td class="l">连续三日流出扩大</td><td class="l">东财 bkzj</td><td class="l">2026-12-08</td></tr>
+<tr><td class="l">宁德时代单季毛利率</td><td class="l">22.72%（前三季累计）</td><td class="l">Q4 累计不低于 21%</td><td class="l">跌破 20%</td><td class="l">东财结构化</td><td class="l">2027-03 年报</td></tr>
+<tr><td class="l">亿纬锂能 capex/OCF</td><td class="l">4.84（前三季）</td><td class="l">降至 2 以下</td><td class="l">升至 6 以上</td><td class="l">东财结构化</td><td class="l">2027-03 年报</td></tr>
+</table>
+
+<h2 id="concl">十、结论与校准建议</h2>
+<ol>
+<li><b>标签写“光伏等价格、电池看成本”，不写“新能源反转”。</b>光伏主链毛利率全低于 10%，量增无法抵消 10% 降价；电池端由单位毛利额分化：宁德量增未覆盖价降、亿纬靠成本、德业量价双升。用一个行业结论覆盖这四种形态必然错配。</li>
+<li><b>用“毛利率是否高于 20%”作第一道筛，而不是装机增速。</b>20% 是分水岭：其上降价 10% 需 38%—47% 量增；其下跳到 78%—225% 且多数无解。这条筛子能事前排除“量增很美、利润无解”的公司。</li>
+<li><b>跟踪顺序：价格 &gt; 现金流 &gt; 出货量。</b>价格决定毛利额方向，现金流决定利润质量（亿纬 0.32、金风 −0.01 已报警），出货量最慢且被卖方充分预期，等验证会晚两个季度。</li>
+</ol>
+<p><b>校准建议</b>：把“2h 储能系统均价 0.55 元/Wh”与“致密料 38 元/千克”设为两条硬阈值，任一跌破即下调第 1、2 条结论强度；光伏主链在单季毛利率未回到 10% 前，不以装机、出货或招标数据作为看多依据，只跟踪价格与减值。</p>
+
+<h2 id="next">十一、次日观察清单（研究约定，非交易指令）</h2>
+<table>
+<tr><th class="l">检查时间</th><th class="l">样本</th><th class="l">触发条件</th><th class="l">成立则上调</th><th class="l">落空则撤回</th></tr>
+<tr><td class="l">12-08 15:00</td><td class="l">新能源车、储能、光伏（东财 BK0900/BK0989/BK0588）</td><td class="l">三者净额同时转正，且板块上涨占比 &gt;50%</td><td class="l">“退潮”下调为“回流”，允许把阶段改为“启动候选”</td><td class="l">维持退潮，不因单日收窄改口</td></tr>
+<tr><td class="l">12-08 15:00</td><td class="l">汽车整车（BK1029）、麒麟电池（BK1092）</td><td class="l">连续两日净流入且名次进前 30</td><td class="l">确认资金在链内向整车与高镍环节集中</td><td class="l">视为一日游，记入观察</td></tr>
+<tr><td class="l">12-11</td><td class="l">周度产业链报价（硅料、电池片、储能系统）</td><td class="l">致密料上调或系统均价回到 0.65 元/Wh</td><td class="l">上调价格见底判断，重算敏感性</td><td class="l">维持“价格是唯一开关、开关未动”</td></tr>
+</table>
+
+<h2 id="appendix">附录</h2>
+<div class="appendix">
+
+<h3>A. 来源清单</h3>
+<table>
+<tr><th class="l">ID</th><th class="l">来源</th><th class="l">发布</th><th class="l">数据期</th><th class="l">级别</th><th class="l">定位</th></tr>
+<tr><td class="l">S1</td><td class="l">长江证券《周专题：历史几轮特高压建设复盘的启示》</td><td class="l">2026-11-29</td><td class="l">2026-11</td><td class="l">snippet</td><td class="l">_raw/research_1207_a1/query-1.json</td></tr>
+<tr><td class="l">S2</td><td class="l">湘财证券《十五五新型储能发展目标明确，市场化机制有望加速完善》</td><td class="l">2026-11-15</td><td class="l">2026-11</td><td class="l">snippet</td><td class="l">同上</td></tr>
+<tr><td class="l">S3</td><td class="l">中信建投《国内新能源车跟踪：10月产销延续回暖，继续看好26年锂电超预期》</td><td class="l">2026-11-23</td><td class="l">2026-10</td><td class="l">snippet</td><td class="l">同上</td></tr>
+<tr><td class="l">S4</td><td class="l">华安证券《国内储能容量补偿加速落地，欧洲气价破百推升电价》（引 Lithink）</td><td class="l">2026-12-02</td><td class="l">2026Q3</td><td class="l">snippet</td><td class="l">同上</td></tr>
+<tr><td class="l">S5</td><td class="l">五矿证券《非锂储能商业化进展如何？》</td><td class="l">2026-11-26</td><td class="l">2025-12-31</td><td class="l">snippet</td><td class="l">同上</td></tr>
+<tr><td class="l">S6</td><td class="l">东吴证券《晨会纪要 2026-11-11》（含光伏/储能 PCS 季报跟踪）</td><td class="l">2026-11-11</td><td class="l">2026Q3</td><td class="l">snippet</td><td class="l">_raw/research_1207_a2/query-1.json</td></tr>
+<tr><td class="l">S7</td><td class="l">东吴证券《新能源行业26Q3财务报告总结》</td><td class="l">2026-11-10</td><td class="l">2026-09-30</td><td class="l">snippet</td><td class="l">同上</td></tr>
+<tr><td class="l">S8</td><td class="l">太平洋证券《新能源周报：风电储能招标景气延续，产业链报价持续分化》</td><td class="l">2026-12-04</td><td class="l">2026-12 第 1 周</td><td class="l">snippet</td><td class="l">同上</td></tr>
+<tr><td class="l">S9</td><td class="l">华创证券《通威股份：2026年三季报点评》</td><td class="l">2026-12-01</td><td class="l">2026-09-30</td><td class="l">snippet</td><td class="l">同上</td></tr>
+<tr><td class="l">S10</td><td class="l">中银国际《电力设备与新能源行业11月第4周周报》</td><td class="l">2026-11-29</td><td class="l">2026-11</td><td class="l">snippet</td><td class="l">同上</td></tr>
+<tr><td class="l">D1</td><td class="l">东财 bkzj 板块资金 15:00 采样（567 板）</td><td class="l">2026-12-07 15:00</td><td class="l">2026-12-07</td><td class="l">structured</td><td class="l">_raw/板块资金采样/1500.json</td></tr>
+<tr><td class="l">D2</td><td class="l">本地 11 日资金累加自算（11-23—12-07）</td><td class="l">2026-12-07 19:35</td><td class="l">11-23—12-07</td><td class="l">structured</td><td class="l">_raw/industry_1207_flow.json</td></tr>
+<tr><td class="l">D3</td><td class="l">通达信 TQLEX 板块收盘横截面（268 板）</td><td class="l">2026-12-07 15:33</td><td class="l">2026-12-07</td><td class="l">structured</td><td class="l">_raw/board_close_stats_20261207.json</td></tr>
+<tr><td class="l">D4</td><td class="l">东财结构化三季报字段（9 家）</td><td class="l">2026-10/11</td><td class="l">2026-09-30</td><td class="l">structured</td><td class="l">_raw/fin_q3_1207.json</td></tr>
+<tr><td class="l">D5</td><td class="l">通达信 TQLEX 全市场宽度（5248 只，complete 5221）</td><td class="l">2026-12-07 15:33</td><td class="l">2026-12-07</td><td class="l">structured</td><td class="l">_raw/close_breadth_20261207.json</td></tr>
+<tr><td class="l">D6</td><td class="l">指数收盘（通达信云端 5 分钟切片末值）</td><td class="l">2026-12-07 15:00</td><td class="l">2026-12-07</td><td class="l">structured</td><td class="l">_raw/close_index_1500.json</td></tr>
+</table>
+
+<h3>B. 计算口径与可复算公式</h3>
+<div class="formula">
+净利率＝归母净利/营业收入；OCF/净利＝经营活动现金流量净额/归母净利（净利为负记 null）；capex/OCF＝购建长期资产支付的现金/经营现金流净额。<br>
+多日累计净额＝Σ(逐日 15:00 东财 bkzj 主力净额)，仅累加本机实际存在采样的交易日（本期 11 日），缺记录日跳过并在 days_used 披露；名次为同日在 567 个板块中的降序位置。<br>
+量价敏感性（单位成本刚性）：单位毛利额＝ASP×(g+δ)，g 为毛利率、δ 为单价变动率。<br>
+保毛利额量增 q*＝δ/(g−δ)，δ 取正值：g≤δ 时分母 ≤0，无解；<br>
+毛利额变化率＝(1+δ)(1−(1−g)/(1+δ))/g−1＝δ/g（δ 取负值）。<br>
+宁德：g＝22.72%，δ＝10% → q*＝0.10/0.1272＝78.6%；Δ毛利额＝−10%/22.72%＝−44.0%。<br>
+天合：g＝7.60%，δ＝5% → q*＝0.05/0.026＝192.3%；δ＝10% → 分母 −2.4% 无解。<br>
+隆基：g＝3.05%，δ＝5% → 分母 −1.95% 无解；Δ毛利额＝−5%/3.05%＝−163.9%。<br>
+对照口径（成本随价格同比例下降，毛利率不变）：q*＝1/(1−δ)−1，δ＝10% 时为 11.1%，各公司相同，故不作判别用。<br>
+脚本：_raw/compute_1207.py（输入 _raw/fin_q3_1207.json → 输出 _raw/metrics_1207.json）；_raw/build_industry_1207.py（→ _raw/industry_1207_flow.json）。
+</div>
+
+<h3>C. 缺口</h3>
+<ul>
+<li><b>30 日波段净额与进攻/撤离榜天数未取得</b>：雷达适配器今日未产出（12-07 研报巡逻无输出、东财 push2 长期断连），改用本地 11 个交易日同源采样累加替代，窗口不足 30 日，与“波段净额”口径不完全等价。</li>
+<li>亿信 10 条资料全为 snippet、url 为空仅有 doc_id，<b>未取全文</b>；本文所有价格、出货、招标数据均为卖方摘要转述，未回溯原始报价平台或行业协会原文。</li>
+<li>财务字段未与巨潮三季报原文逐项核对；天合光能归母同比 +53.8% 系亏损收窄，本文未据此外推盈利转正。</li>
+<li>“装机量”“出货量”缺公司级季度数据，无法把收入增速拆成“量×价”，表中“量能否补价”为基于毛利率的阈值判断，非实测销量。</li>
+<li>东财与通达信同名板块成员集合不同，跨源差值不比较；储能、锂电、新能源车成员重叠，净额不可相加。</li>
+<li>12-07 全日成交额未采用：本地切片聚合口径（7840.6 亿）与前一交易日（20232.6 亿）差异过大，疑为分时 Amount 累加不全，本轮不引用。</li>
+</ul>
+
+</div>
+
+<footer>研究记录，不构成投资建议。行情截止 2026-12-07 15:00；财务期 2026-09-30；资讯截止 2026-12-07 19:40（Asia/Shanghai）。生成 2026-12-07 19:45。</footer>
+
+</body>
+</html>
