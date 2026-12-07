@@ -1,7 +1,7 @@
 {
-  "last_updated": "2026-12-07T09:40:28",
-  "total": 485,
-  "daily_count": 398,
+  "last_updated": "2026-12-07T12:30:04",
+  "total": 486,
+  "daily_count": 399,
   "industry_count": 87,
   "reports": [
     {
@@ -35,6 +35,17 @@
       "type": "daily",
       "quality": "degraded",
       "size_kb": 165.7,
+      "date": "2026-12-07"
+    },
+    {
+      "relative_path": "reports/2026-12-07/午盘扫描.html",
+      "id": "2026-12-07-午盘扫描",
+      "display_date": "12月7日",
+      "title": "午盘扫描",
+      "category": "日常复盘",
+      "type": "daily",
+      "quality": "degraded",
+      "size_kb": 209.3,
       "date": "2026-12-07"
     },
     {
