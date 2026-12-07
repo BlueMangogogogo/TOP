@@ -1,7 +1,7 @@
 {
-  "last_updated": "2026-12-07T12:30:04",
-  "total": 486,
-  "daily_count": 399,
+  "last_updated": "2026-12-07T13:14:40",
+  "total": 489,
+  "daily_count": 402,
   "industry_count": 87,
   "reports": [
     {
@@ -16,6 +16,17 @@
       "date": "2026-12-07"
     },
     {
+      "relative_path": "reports/2026-12-07/盘前简报_新版修订.html",
+      "id": "2026-12-07-盘前简报_新版修订",
+      "display_date": "12月7日",
+      "title": "盘前简报_新版修订",
+      "category": "日常复盘",
+      "type": "daily",
+      "quality": "degraded",
+      "size_kb": 239.8,
+      "date": "2026-12-07"
+    },
+    {
       "relative_path": "reports/2026-12-07/盘前简报.html",
       "id": "2026-12-07-盘前简报",
       "display_date": "12月7日",
@@ -24,6 +35,17 @@
       "type": "daily",
       "quality": "degraded",
       "size_kb": 342.6,
+      "date": "2026-12-07"
+    },
+    {
+      "relative_path": "reports/2026-12-07/盘中追踪_新版排版预览.html",
+      "id": "2026-12-07-盘中追踪_新版排版预览",
+      "display_date": "12月7日",
+      "title": "盘中追踪_新版排版预览",
+      "category": "日常复盘",
+      "type": "daily",
+      "quality": "degraded",
+      "size_kb": 163.2,
       "date": "2026-12-07"
     },
     {
@@ -46,6 +68,17 @@
       "type": "daily",
       "quality": "degraded",
       "size_kb": 209.3,
+      "date": "2026-12-07"
+    },
+    {
+      "relative_path": "reports/2026-12-07/午盘复盘_新版修订.html",
+      "id": "2026-12-07-午盘复盘_新版修订",
+      "display_date": "12月7日",
+      "title": "午盘复盘_新版修订",
+      "category": "日常复盘",
+      "type": "daily",
+      "quality": "degraded",
+      "size_kb": 171.2,
       "date": "2026-12-07"
     },
     {
