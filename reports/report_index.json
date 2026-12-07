@@ -1,7 +1,7 @@
 {
-  "last_updated": "2026-12-07T14:18:02",
-  "total": 493,
-  "daily_count": 406,
+  "last_updated": "2026-12-07T16:58:23",
+  "total": 495,
+  "daily_count": 408,
   "industry_count": 87,
   "reports": [
     {
@@ -82,6 +82,17 @@
       "date": "2026-12-07"
     },
     {
+      "relative_path": "reports/2026-12-07/收盘总结.html",
+      "id": "2026-12-07-收盘总结",
+      "display_date": "12月7日",
+      "title": "收盘总结",
+      "category": "日常复盘",
+      "type": "daily",
+      "quality": "degraded",
+      "size_kb": 250.6,
+      "date": "2026-12-07"
+    },
+    {
       "relative_path": "reports/2026-12-07/开盘速览.html",
       "id": "2026-12-07-开盘速览",
       "display_date": "12月7日",
@@ -90,6 +101,17 @@
       "type": "daily",
       "quality": "degraded",
       "size_kb": 165.7,
+      "date": "2026-12-07"
+    },
+    {
+      "relative_path": "reports/2026-12-07/宏观择时日报_MTIv3_20261207.html",
+      "id": "2026-12-07-宏观择时日报_MTIv3_20261207",
+      "display_date": "12月7日",
+      "title": "宏观择时日报_MTIv3_20261207",
+      "category": "宏观择时",
+      "type": "daily",
+      "quality": "degraded",
+      "size_kb": 95.1,
       "date": "2026-12-07"
     },
     {
