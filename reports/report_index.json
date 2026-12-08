@@ -1,9 +1,20 @@
 {
-  "last_updated": "2026-12-07T23:35:30",
-  "total": 498,
-  "daily_count": 410,
+  "last_updated": "2026-12-08T09:27:38",
+  "total": 499,
+  "daily_count": 411,
   "industry_count": 88,
   "reports": [
+    {
+      "relative_path": "reports/2026-12-08/竞价快报.html",
+      "id": "2026-12-08-竞价快报",
+      "display_date": "12月8日",
+      "title": "竞价快报",
+      "category": "日常复盘",
+      "type": "daily",
+      "quality": "degraded",
+      "size_kb": 153.0,
+      "date": "2026-12-08"
+    },
     {
       "relative_path": "reports/2026-12-07/行业调研_新能源.html",
       "id": "2026-12-07-行业调研_新能源",
