@@ -1128,7 +1128,7 @@ window.INTRADAY_FUNDS = {"date":"2026-12-10","updated_at":"15:00","times":["09:3
       ctx.save();
       ctx.strokeStyle = color;
       ctx.globalAlpha = isDim ? 0.16 : isFocused ? 1 : 0.85;
-      ctx.lineWidth = isFocused ? 2.2 : 1.2;
+      ctx.lineWidth = isFocused ? 2.0 : 1.1;
       ctx.beginPath();
       let started = false;
       for (let i = 0; i <= maxIdx; i++) {
@@ -1138,10 +1138,15 @@ window.INTRADAY_FUNDS = {"date":"2026-12-10","updated_at":"15:00","times":["09:3
         else ctx.lineTo(xOf(i), yOf(v));
       }
       ctx.stroke();
-      // Observations separated by gaps remain dots; no invented line between missing minutes.
+      // Only isolated observations need a dot; continuous minute curves stay sharp.
       ctx.fillStyle=color;
-      for(let i=0;i<=maxIdx;i++)if(Number.isFinite(s.cum?.[i])){
-        ctx.beginPath();ctx.arc(xOf(i),yOf(s.cum[i]),isFocused?2.2:1.4,0,Math.PI*2);ctx.fill();
+      for(let i=0;i<=maxIdx;i++){
+        if(!Number.isFinite(s.cum?.[i]))continue;
+        const hasPrev=i>0&&Number.isFinite(s.cum?.[i-1]);
+        const hasNext=i<maxIdx&&Number.isFinite(s.cum?.[i+1]);
+        if(!hasPrev&&!hasNext){
+          ctx.beginPath();ctx.arc(xOf(i),yOf(s.cum[i]),isFocused?2.2:1.4,0,Math.PI*2);ctx.fill();
+        }
       }
       ctx.restore();
     });
