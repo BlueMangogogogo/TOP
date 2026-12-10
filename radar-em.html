@@ -962,6 +962,7 @@ window.INTRADAY_FUNDS = {"date":"2026-12-10","updated_at":"15:00","times":["09:3
     body[data-theme="light"] .id-bar button.sel{background:#dceaf7;color:#184f80;border-color:#9bc2e6}
     .id-sep{width:1px;height:15px;background:var(--border);margin:0 5px}
     .id-bar-right{margin-left:auto;display:flex;align-items:center;gap:10px;color:var(--t2);font-size:12px;font-variant-numeric:tabular-nums}
+    .id-data-note{font-size:11px;white-space:nowrap}.id-live-status{font-size:11px;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.id-axis-reset,.id-member{border:1px solid var(--border);border-radius:4px;background:transparent;color:var(--t2);font:inherit;font-size:11px;padding:2px 5px;cursor:pointer}.id-member{margin-left:6px}.id-axis-reset[hidden]{display:none}.id-info-dialog{max-width:620px;width:90vw;background:var(--bg2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:18px;margin:auto}.id-info-dialog::backdrop{background:rgba(0,0,0,.6)}.id-info-dialog header{display:flex;justify-content:space-between;gap:20px}.id-info-dialog p{font-size:12px;line-height:1.7;white-space:pre-wrap}
     .id-refresh{border:1px solid var(--border)!important;background:var(--bg3)!important;color:var(--text)!important;padding:4px 10px!important}
     .id-main{display:grid;grid-template-columns:minmax(0,61fr) minmax(0,39fr);min-height:620px}
     .id-left{display:flex;flex-direction:column;border-right:1px solid var(--border);padding:12px 14px;gap:10px;min-width:0}
@@ -1019,7 +1020,7 @@ window.INTRADAY_FUNDS = {"date":"2026-12-10","updated_at":"15:00","times":["09:3
   const PALETTE = ['#e06c75','#61afef','#e5c07b','#56b6c2','#c678dd','#98c379','#d19a66','#f07178','#82aaff','#ffcb6b','#89ddff','#c792ea','#c3e88d','#f78c6c','#a6accd'];
   const groups = ['二级行业','三级行业','概念板块','风格板块'];
   let activeGroup = groups.find(g => window.INTRADAY_FUNDS?.groups?.[g]?.inflow?.length || window.INTRADAY_FUNDS?.groups?.[g]?.outflow?.length) || groups[0], showBars = true, focusCode = null, pinnedCode = null, playTimer = null;
-  let sortKey = 'cum', sortDesc = true, cursorIdx = -1, hoverTimeIdx = -1;
+  let sortKey = 'cum', sortDesc = true, cursorIdx = -1, hoverTimeIdx = -1, axisOverview=false, renderFrame=0;
 
   const section = make('section');
   section.id = 'intraday-radar';
@@ -1038,10 +1039,30 @@ window.INTRADAY_FUNDS = {"date":"2026-12-10","updated_at":"15:00","times":["09:3
     if (!src || !src.groups) return null;
     const g = src.groups[activeGroup] || src.groups[activeGroup.replace('板块', '')];
     if (!g || (!g.inflow?.length && !g.outflow?.length)) return null;
-    return { date: src.date || '', updated: src.updated_at || (src.times?.at(-1) || ''), times: src.times || [], inflow: g.inflow || [], outflow: g.outflow || [] };
+    return { date: g.date || src.date || '', updated: g.updated_at || src.updated_at || (src.times?.at(-1) || ''), times: g.times || src.times || [], inflow: g.inflow || [], outflow: g.outflow || [] };
   }
 
-  function stopPlay() { if (playTimer) { clearInterval(playTimer); playTimer = null; } }
+  const infoDialog=make('dialog');infoDialog.className='id-info-dialog';infoDialog.id='intraday-info-dialog';
+  const infoHead=make('header'),infoClose=make('button','关闭'),infoBody=make('p');
+  infoHead.append(make('strong','分时数据与交互说明'),infoClose);infoDialog.append(infoHead,infoBody);document.body.append(infoDialog);
+  infoClose.onclick=()=>infoDialog.close();infoDialog.onclick=e=>{if(e.target===infoDialog)infoDialog.close();};
+  function stopPlay() { if (playTimer) { clearInterval(playTimer); playTimer = null; const b=section.querySelector('.id-play-btn');if(b)b.textContent='▶ 播放'; } }
+  function nearestCurve(series,times,index,g,px,py){
+    let best=null,distance=9;
+    const lo=Math.max(0,Math.min(g.maxIdx,Math.floor(index))),hi=Math.min(g.maxIdx,lo+1);
+    for(const row of series){
+      const a=row.cum?.[lo],b=row.cum?.[hi];let d=Infinity;
+      if(Number.isFinite(a))d=Math.hypot(px-g.xOf(lo),py-g.yOf(a));
+      if(hi!==lo&&Number.isFinite(b))d=Math.min(d,Math.hypot(px-g.xOf(hi),py-g.yOf(b)));
+      if(hi!==lo&&times[hi]!=='13:01'&&Number.isFinite(a)&&Number.isFinite(b)){
+        const ax=g.xOf(lo),ay=g.yOf(a),dx=g.xOf(hi)-ax,dy=g.yOf(b)-ay;
+        const f=Math.max(0,Math.min(1,((px-ax)*dx+(py-ay)*dy)/(dx*dx+dy*dy||1)));
+        d=Math.min(d,Math.hypot(px-ax-f*dx,py-ay-f*dy));
+      }
+      if(d<distance){best=row.code;distance=d;}
+    }
+    return best;
+  }
 
   // Anti-overlap vertical placement for right-side endpoint legend (OneChart style)
   function layoutLegend(items, yOf, containerH) {
@@ -1070,7 +1091,9 @@ window.INTRADAY_FUNDS = {"date":"2026-12-10","updated_at":"15:00","times":["09:3
     const totalN = Math.max(times.length - 1, 1);
 
     let minV = 0, maxV = 0;
-    for (const s of series) {
+    const pinned=series.find(row=>row.code===pinnedCode);
+    const axisSeries=pinned&&!axisOverview?[pinned]:series;
+    for (const s of axisSeries) {
       for (let i = 0; i <= maxIdx; i++) {
         const v = s.cum?.[i];
         if (Number.isFinite(v)) { if (v < minV) minV = v; if (v > maxV) maxV = v; }
@@ -1083,14 +1106,15 @@ window.INTRADAY_FUNDS = {"date":"2026-12-10","updated_at":"15:00","times":["09:3
     const yOf = v => padT + (maxV - v) / (maxV - minV) * plotH;
 
     // Store geometry for canvas mouse crosshair
-    canvas._geom = { padL, plotW, totalN, maxIdx };
+    canvas._geom = { padL, padT, plotW, plotH, totalN, maxIdx, xOf, yOf };
+    canvas.setAttribute('role','img');canvas.setAttribute('aria-label',`${pinned&&!axisOverview?'聚焦':'全榜'}纵轴 ${fmt(minV)} 至 ${fmt(maxV)} 亿元`);
 
     ctx.strokeStyle = gridColor; ctx.lineWidth = 1; ctx.font = '10px system-ui,sans-serif'; ctx.fillStyle = textColor; ctx.textAlign = 'left';
     for (let k = 0; k <= 4; k++) {
       const val = minV + (maxV - minV) * (k / 4);
       const y = yOf(val);
       ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + plotW, y); ctx.stroke();
-      ctx.fillText((Math.abs(val) < 0.05 ? '0' : val.toFixed(0)) + '亿', padL + plotW + 5, y + 3);
+      ctx.textAlign='right';ctx.fillText((Math.abs(val) < 0.05 ? '0' : val.toFixed(Math.abs(maxV-minV)<5?1:0)) + '亿', padL + plotW - 4, y + 3);
     }
 
     // Noon vertical dashed divider (index 119/120 for 240 mins)
@@ -1105,13 +1129,15 @@ window.INTRADAY_FUNDS = {"date":"2026-12-10","updated_at":"15:00","times":["09:3
       ctx.fillText(lbl, xOf(idx), H - 5);
     }
 
+    ctx.save();ctx.beginPath();ctx.rect(padL,padT,plotW,plotH);ctx.clip();
     const focused = series.find(s => s.code === focusCode);
     if (focused && showBars && Array.isArray(focused.min)) {
       const mins = focused.min.slice(0, maxIdx + 1).filter(Number.isFinite);
       const maxAbsMin = Math.max(0.01, ...mins.map(Math.abs));
-      const zeroY = yOf(0);
+      const zeroY = padT+plotH*.68; // Minute bars have their own symmetric scale.
+      ctx.save();ctx.strokeStyle='rgba(124,184,240,.24)';ctx.setLineDash([2,3]);ctx.beginPath();ctx.moveTo(padL,zeroY);ctx.lineTo(padL+plotW,zeroY);ctx.stroke();ctx.restore();
       const barW = Math.max(1.5, plotW / totalN * 0.72);
-      const maxBarH = plotH * 0.45;
+      const maxBarH = plotH * 0.28;
       for (let i = 0; i <= maxIdx; i++) {
         const mv = focused.min[i];
         if (!Number.isFinite(mv) || mv === 0) continue;
@@ -1134,7 +1160,7 @@ window.INTRADAY_FUNDS = {"date":"2026-12-10","updated_at":"15:00","times":["09:3
       for (let i = 0; i <= maxIdx; i++) {
         const v = s.cum?.[i];
         if (!Number.isFinite(v)) { started = false; continue; }
-        if (!started) { ctx.moveTo(xOf(i), yOf(v)); started = true; }
+        if (!started || times[i]==='13:01') { ctx.moveTo(xOf(i), yOf(v)); started = true; }
         else ctx.lineTo(xOf(i), yOf(v));
       }
       ctx.stroke();
@@ -1142,14 +1168,16 @@ window.INTRADAY_FUNDS = {"date":"2026-12-10","updated_at":"15:00","times":["09:3
       ctx.fillStyle=color;
       for(let i=0;i<=maxIdx;i++){
         if(!Number.isFinite(s.cum?.[i]))continue;
-        const hasPrev=i>0&&Number.isFinite(s.cum?.[i-1]);
-        const hasNext=i<maxIdx&&Number.isFinite(s.cum?.[i+1]);
+        const hasPrev=i>0&&times[i]!=='13:01'&&Number.isFinite(s.cum?.[i-1]);
+        const hasNext=i<maxIdx&&times[i+1]!=='13:01'&&Number.isFinite(s.cum?.[i+1]);
         if(!hasPrev&&!hasNext){
           ctx.beginPath();ctx.arc(xOf(i),yOf(s.cum[i]),isFocused?2.2:1.4,0,Math.PI*2);ctx.fill();
         }
       }
       ctx.restore();
     });
+
+    ctx.restore();
 
     // Interactive crosshair when hovering canvas
     const inspectIdx = (hoverTimeIdx >= 0 && hoverTimeIdx <= maxIdx) ? hoverTimeIdx : maxIdx;
@@ -1170,7 +1198,7 @@ window.INTRADAY_FUNDS = {"date":"2026-12-10","updated_at":"15:00","times":["09:3
         if (yy != null) {
           el.style.top = Math.round(yy) + 'px';
           const value=series[idx]?.cum?.[maxIdx];
-          if(Number.isFinite(value)){
+          if(Number.isFinite(value)&&yOf(value)>=padT&&yOf(value)<=padT+plotH){
             ctx.save();ctx.strokeStyle=PALETTE[idx%PALETTE.length];ctx.globalAlpha=focusCode&&focusCode!==series[idx].code?0.16:0.45;
             ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(xOf(maxIdx),yOf(value));ctx.lineTo(padL+plotW+4,yOf(value));ctx.lineTo(W-2,yy+8);ctx.stroke();ctx.restore();
           }
@@ -1182,7 +1210,7 @@ window.INTRADAY_FUNDS = {"date":"2026-12-10","updated_at":"15:00","times":["09:3
       const tStr = times[inspectIdx] || '';
       if (focused) {
         const cv = focused.cum?.[inspectIdx], mv = focused.min?.[inspectIdx];
-        readoutEl.innerHTML = `<span>${esc(focused.name)}</span><span>${tStr}</span><span>累计额 <b class="${cv>=0?'pos':'neg'}">${fmt(cv,2,true)}亿</b></span><span>分钟额 <b class="${mv>=0?'pos':'neg'}">${fmt(mv,2,true)}亿</b></span>`;
+        readoutEl.innerHTML = `<span>${esc(focused.name)}</span><span>${tStr}</span><span>累计额 <b class="${cv>=0?'pos':'neg'}">${fmt(cv,2,true)}亿</b></span><span title="分钟柱使用独立比例，琥珀金流入、钢蓝流出">分钟额 <b class="${mv>=0?'pos':'neg'}">${fmt(mv,2,true)}亿</b></span>`;
       } else if (hoverTimeIdx >= 0) {
         readoutEl.textContent = `当前指针 ${tStr} · 点击或悬停板块可锁定查看分钟柱`;
       } else {
@@ -1192,12 +1220,13 @@ window.INTRADAY_FUNDS = {"date":"2026-12-10","updated_at":"15:00","times":["09:3
   }
 
   function renderIntraday() {
+    stopPlay();if(renderFrame){cancelAnimationFrame(renderFrame);renderFrame=0;}
     const data = getGroupData();
     bar.replaceChildren();
     for (const g of groups) {
       const b = make('button', g.replace('板块', ''));
       b.classList.toggle('sel', g === activeGroup);
-      b.onclick = () => { activeGroup = g; focusCode = pinnedCode = null;hoverTimeIdx=-1; stopPlay(); renderIntraday(); };
+      b.onclick = () => { activeGroup = g; focusCode = pinnedCode = null;axisOverview=false;hoverTimeIdx=-1; stopPlay(); renderIntraday(); };
       bar.append(b);
     }
     const sep = make('span'); sep.className = 'id-sep'; bar.append(sep);
@@ -1210,12 +1239,14 @@ window.INTRADAY_FUNDS = {"date":"2026-12-10","updated_at":"15:00","times":["09:3
     const rightBar = make('div'); rightBar.className = 'id-bar-right';
     const stamp = make('span', data ? `${data.date.slice(5)} · 更新至${data.updated}` : '该分类尚无真实分钟资金观测');
     const refBtn = make('button', '刷新数据'); refBtn.className = 'id-refresh'; refBtn.onclick = () => location.reload();
-    rightBar.append(stamp, refBtn);
+    const note=make('span',window.INTRADAY_FUNDS?.frequency==='1min'?'原生1分钟':'归档采样');note.className='id-data-note';
+    const info=make('button');info.className='id-info';info.ariaLabel='分时数据说明';info.title='分时数据与交互说明';info.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.5" r=".8" fill="currentColor"/></svg>';
+    info.onclick=()=>{const src=window.INTRADAY_FUNDS||{};infoBody.textContent=(src.note||'暂无来源说明')+'\n'+(src.live_status||'')+'\n点击曲线、图例或榜单锁定板块，自动适应纵轴；还原纵轴可恢复全榜范围。分钟柱使用独立比例；成分详情按弹窗标示的归档日期展示。';infoDialog.showModal();};
+    const liveStatus=make('span',window.INTRADAY_FUNDS?.live_status||'');liveStatus.className='id-live-status';liveStatus.title=liveStatus.textContent;
+    rightBar.append(note,stamp,liveStatus,info,refBtn);
     bar.append(rightBar);
 
     main.replaceChildren();
-    const oldNote = shell.querySelector('.id-data-note');if(oldNote)oldNote.remove();
-    const note=make('div',window.INTRADAY_FUNDS?.note || '未取得真实分时资金流');note.className='id-data-note';note.style.cssText='padding:8px 14px;color:var(--t2);font-size:11px;line-height:1.6;border-bottom:1px solid var(--border)';bar.after(note);
     if (!data) {
       const emptyL = make('div'); emptyL.className = 'id-left';
       const emptyBox = make('div'); emptyBox.className = 'id-empty';
@@ -1232,37 +1263,41 @@ window.INTRADAY_FUNDS = {"date":"2026-12-10","updated_at":"15:00","times":["09:3
 
     const left = make('div'); left.className = 'id-left';
     const blocks = [];
+    function scheduleVisuals(){if(!renderFrame)renderFrame=requestAnimationFrame(()=>{renderFrame=0;syncVisuals(false);});}
     for (const [title, list] of [['净流入前十五', data.inflow.slice(0, 15)], ['净流出前十五', data.outflow.slice(0, 15)]]) {
       const blk = make('div'); blk.className = 'id-chart-block';
       const head = make('div'); head.className = 'id-chart-head';
       const readout = make('div'); readout.className = 'id-readout';
-      head.append(make('strong', title), readout);
+      const reset=make('button','还原纵轴');reset.className='id-axis-reset';reset.onclick=()=>{axisOverview=!axisOverview;syncVisuals(false);};
+      head.append(make('strong', title), readout,reset);
       const wrap = make('div'); wrap.className = 'id-canvas-wrap';
       const cbox = make('div'); cbox.className = 'id-canvas-box';
       const canvas = make('canvas'); cbox.append(canvas);
-      canvas.onpointermove = e => {
-        const g = canvas._geom; if (!g) return;
-        const r = canvas.getBoundingClientRect();
-        const rel = (e.clientX - r.left - g.padL) / Math.max(1, g.plotW);
-        hoverTimeIdx = Math.max(0, Math.min(g.maxIdx, Math.round(rel * g.totalN)));
-        syncVisuals();
+      const pointer=e=>{
+        const g=canvas._geom;if(!g)return null;
+        const rect=canvas.getBoundingClientRect(),px=e.clientX-rect.left,py=e.clientY-rect.top;
+        if(px<g.padL||px>g.padL+g.plotW||py<g.padT||py>g.padT+g.plotH)return null;
+        const index=Math.max(0,Math.min(g.maxIdx,(px-g.padL)/g.plotW*g.totalN));
+        return {index,code:nearestCurve(list,data.times,index,g,px,py)};
       };
-      canvas.onpointerleave = () => { hoverTimeIdx = -1; syncVisuals(); };
+      canvas.onpointermove=e=>{const hit=pointer(e);hoverTimeIdx=hit?Math.round(hit.index):-1;focusCode=hit?.code||pinnedCode;scheduleVisuals();};
+      canvas.onpointerleave=()=>{hoverTimeIdx=-1;focusCode=pinnedCode;scheduleVisuals();};
+      canvas.onclick=e=>{const hit=pointer(e);if(!hit?.code)return;pinnedCode=pinnedCode===hit.code?null:hit.code;focusCode=pinnedCode;axisOverview=false;syncVisuals(false);};
       const leg = make('div'); leg.className = 'id-legend';
       list.forEach((s, idx) => {
         const item = make('div'); item.className = 'id-leg-item';
         const val = s.cum?.[cursorIdx];
         const color = PALETTE[idx % PALETTE.length];
         item.innerHTML = `<span class="id-leg-rank" style="color:${color}">${idx+1}</span><span class="id-leg-name" title="${esc(s.name)}">${esc(s.name)}</span><span class="id-leg-val ${val>=0?'pos':'neg'}">${fmt(val,2,true)}</span>`;
-        item.onmouseenter = () => { focusCode = s.code; syncVisuals(); };
-        item.onmouseleave = () => { focusCode = pinnedCode; syncVisuals(); };
-        item.onclick = () => { pinnedCode = pinnedCode === s.code ? null : s.code; focusCode=pinnedCode;syncVisuals(); };
+        item.onmouseenter = () => { focusCode = s.code; syncVisuals(false); };
+        item.onmouseleave = () => { focusCode = pinnedCode; syncVisuals(false); };
+        item.onclick = () => { pinnedCode = pinnedCode === s.code ? null : s.code; focusCode=pinnedCode;axisOverview=false;syncVisuals(false); };
         leg.append(item);
       });
       wrap.append(cbox, leg);
       blk.append(head, wrap);
       left.append(blk);
-      blocks.push({ canvas, list, readout, leg });
+      blocks.push({ canvas, list, readout, leg,reset });
     }
 
     // Playback bar with drag-scrubbing support
@@ -1316,24 +1351,43 @@ window.INTRADAY_FUNDS = {"date":"2026-12-10","updated_at":"15:00","times":["09:3
     const table = make('table'); table.className = 'id-table';
     const thead = table.createTHead().insertRow();
     const cols = [['name','板块'],['change','涨跌幅'],['cum','主力净额 (亿)'],['min','分钟额 (亿)']];
+    const headers=new Map();
     for (const [k, lbl] of cols) {
       const th = make('th');
       const arrow = sortKey === k ? (sortDesc ? ' ▼' : ' ▲') : ' ↕';
       const b = make('button', lbl + (k === 'name' ? '' : arrow));
       if (k !== 'name') b.onclick = () => { sortDesc = sortKey === k ? !sortDesc : true; sortKey = k; syncVisuals(); };
-      th.append(b); thead.append(th);
+      th.append(b); thead.append(th);headers.set(k,{th,button:b,label:lbl});
     }
     const tbody = table.createTBody();
+    const rowViews=new Map();
+    for(const row of [...data.inflow.slice(0,15),...data.outflow.slice(0,15)]){
+      if(rowViews.has(row.code))continue;
+      const tr=tbody.insertRow();tr.dataset.code=row.code;
+      const name=tr.insertCell(),label=make('span',row.name),member=make('button','成分');member.className='id-member';member.ariaLabel='查看'+row.name+'成分股';
+      member.onclick=e=>{e.stopPropagation();window.openRadarBoardDetail?.(row.code,data.date);};
+      member.disabled=!window.RADAR_DETAIL?.members?.[row.code]?.length;member.title=member.disabled?'该板块暂无成分归档':'成分与排名按详情弹窗标示的日期展示';
+      name.append(label,member);const cells=[tr.insertCell(),tr.insertCell(),tr.insertCell()];
+      tr.onmouseenter=()=>{focusCode=row.code;syncVisuals(false);};tr.onmouseleave=()=>{focusCode=pinnedCode;syncVisuals(false);};
+      tr.onclick=()=>{pinnedCode=pinnedCode===row.code?null:row.code;focusCode=pinnedCode;axisOverview=false;syncVisuals(false);};
+      rowViews.set(row.code,{tr,row,cells});
+    }
     tWrap.append(table); right.append(rHead, tWrap);
     main.append(left, right);
 
-    function syncVisuals(updateTable=true) {
+    function syncVisuals(reorder=true) {
+      for(const [key,h] of headers){
+        const text=h.label+(key==='name'?'':sortKey===key?(sortDesc?' ▼':' ▲'):' ↕');
+        if(h.button.textContent!==text)h.button.textContent=text;
+        if(key!=='name')h.th.setAttribute('aria-sort',sortKey===key?(sortDesc?'descending':'ascending'):'none');
+      }
       const idxNow = (hoverTimeIdx >= 0 && hoverTimeIdx <= cursorIdx) ? hoverTimeIdx : cursorIdx;
       timeBadge.textContent = data.times[cursorIdx] || '15:00';
       rStamp.textContent = '更新至' + (data.times[idxNow] || data.updated);
       amSeg.fill.style.width = (cursorIdx < half ? ((cursorIdx + 1) / Math.max(1, half)) * 100 : 100) + '%';
       pmSeg.fill.style.width = (cursorIdx < half ? 0 : ((cursorIdx - half + 1) / Math.max(1, totalPts - half)) * 100) + '%';
       for (const b of blocks) {
+        b.reset.hidden=!b.list.some(row=>row.code===pinnedCode);b.reset.textContent=axisOverview?'聚焦纵轴':'还原纵轴';
         drawPanel(b.canvas, b.list, data.times, cursorIdx, b.readout, b.leg);
         [...b.leg.children].forEach((el, idx) => {
           const s = b.list[idx];
@@ -1344,23 +1398,21 @@ window.INTRADAY_FUNDS = {"date":"2026-12-10","updated_at":"15:00","times":["09:3
           if (valEl) { valEl.textContent = fmt(v, 2, true); valEl.className = 'id-leg-val ' + (v >= 0 ? 'pos' : 'neg'); }
         });
       }
-      const combined = [...data.inflow.slice(0, 15), ...data.outflow.slice(0, 15)];
-      combined.sort((a, b) => {
-        const av = sortKey === 'cum' ? (a.cum?.[idxNow] ?? -1e9) : sortKey === 'min' ? (a.min?.[idxNow] ?? -1e9) : (a.change ?? -1e9);
-        const bv = sortKey === 'cum' ? (b.cum?.[idxNow] ?? -1e9) : sortKey === 'min' ? (b.min?.[idxNow] ?? -1e9) : (b.change ?? -1e9);
-        if(av===-1e9)return bv===-1e9?0:1;if(bv===-1e9)return -1;
-        return (av - bv) * (sortDesc ? -1 : 1);
-      });
-      if(!updateTable){for(const row of tbody.rows)row.classList.toggle('active',row.dataset.code===focusCode);return;}
-      tbody.replaceChildren();
-      for (const s of combined) {
-        const tr = tbody.insertRow();tr.dataset.code=s.code;
-        tr.classList.toggle('active', focusCode === s.code);
-        const cv = s.cum?.[idxNow], mv = s.min?.[idxNow];
-        tr.innerHTML = `<td>${esc(s.name)}</td><td class="${s.change>=0?'pos':'neg'}">${fmt(s.change,2,true)}%</td><td class="${cv>=0?'pos':'neg'}">${fmt(cv,2,true)}</td><td class="${mv>=0?'pos':'neg'}">${fmt(mv,2,true)}</td>`;
-        tr.onmouseenter = () => { focusCode = s.code; syncVisuals(false); };
-        tr.onmouseleave = () => { focusCode = pinnedCode; syncVisuals(false); };
-        tr.onclick=()=>{pinnedCode=pinnedCode===s.code?null:s.code;focusCode=pinnedCode;syncVisuals(false);};
+      const combined=[...rowViews.values()].map(view=>view.row);
+      const value=row=>sortKey==='cum'?row.cum?.[idxNow]:sortKey==='min'?row.min?.[idxNow]:row.change;
+      if(reorder){
+        combined.sort((a,b)=>{const av=value(a),bv=value(b);if(!Number.isFinite(av))return Number.isFinite(bv)?1:0;if(!Number.isFinite(bv))return -1;return (av-bv)*(sortDesc?-1:1)||a.code.localeCompare(b.code);});
+        const scroll=tWrap.scrollTop;
+        combined.forEach((row,i)=>{const tr=rowViews.get(row.code).tr;if(tbody.children[i]!==tr)tbody.insertBefore(tr,tbody.children[i]||null);});
+        tWrap.scrollTop=scroll;
+      }
+      for(const {tr,row,cells} of rowViews.values()){
+        tr.classList.toggle('active',focusCode===row.code);
+        for(const [i,v] of [row.change,row.cum?.[idxNow],row.min?.[idxNow]].entries()){
+          const text=fmt(v,2,true)+(i===0&&Number.isFinite(v)?'%':'');
+          if(cells[i].textContent!==text)cells[i].textContent=text;
+          const cls=Number.isFinite(v)?v>=0?'pos':'neg':'';if(cells[i].className!==cls)cells[i].className=cls;
+        }
       }
     }
     requestAnimationFrame(()=>syncVisuals());
@@ -1371,6 +1423,7 @@ window.INTRADAY_FUNDS = {"date":"2026-12-10","updated_at":"15:00","times":["09:3
   window.addEventListener('resize', () => { stopPlay();if (getGroupData()) renderIntraday(); });
   new MutationObserver(()=>{stopPlay();renderIntraday();}).observe(document.body,{attributes:true,attributeFilter:['data-theme']});
 })();
+
 
 (() => {
   const snap = window.ALIGNED_FUNDS, evidence = window.RADAR_DETAIL;
@@ -1564,8 +1617,8 @@ window.INTRADAY_FUNDS = {"date":"2026-12-10","updated_at":"15:00","times":["09:3
     const observer=new ResizeObserver(sync);observer.observe(row);sync();
     button.setAttribute('aria-expanded','true');expanded={row,button,spacer,observer,parentRow:tr};
   }
-  function rankChart(code, metric, compact, highlighted=new Set()){
-    const days=dates.filter(d=>d<=date).slice(-30);
+  function rankChart(code, metric, compact, highlighted=new Set(),cutoffDate=date){
+    const days=dates.filter(d=>d<=cutoffDate).slice(-30);
     const ranks=days.map(d=>evidence.history[d]?.[code]?.[metric]);
     const valid=ranks.filter(Number.isFinite);
     if(!valid.length)return make('small','该时段暂无排名记录');
@@ -1630,7 +1683,9 @@ window.INTRADAY_FUNDS = {"date":"2026-12-10","updated_at":"15:00","times":["09:3
     canvas.onpointerleave=()=>{draw(-1);rankTip.hidden=true;};
     return canvas;
   }
-  function detail(r){
+  function detail(r,detailDate=date,detailPeers=peers){
+    const date=detailDate;
+    const ranking=i=>detailPeers.filter(row=>Number.isFinite(row.rankingValues[i])).sort((a,b)=>b.rankingValues[i]-a.rankingValues[i]||a.code.localeCompare(b.code));
     const current=date===snap.date,members=current?evidence.members[r.code]||[]:[],head=make('header'),left=make('section'),right=make('section'),layout=make('div');layout.className='af-detail';
     const lead=current?evidence.leads[r.code]:null;
     head.append(make('h2',r.name),make('small',[r.group||group,r.code,lead?.[0]?'当日领涨 '+lead[0]+(Number.isFinite(lead[1])?' '+fmt(lead[1],2,true)+'%':''):'',date].filter(Boolean).join('　')));
@@ -1651,7 +1706,7 @@ window.INTRADAY_FUNDS = {"date":"2026-12-10","updated_at":"15:00","times":["09:3
     chartHead.className='af-chart-head';chartHead.append(chartTitle,tools);left.append(chartHead,chart);
     function plot(i){
       chartTitle.textContent='近30日 · '+modes[i]+'排名轨迹';
-      chart.replaceChildren(rankChart(r.code,i,false));
+      chart.replaceChildren(rankChart(r.code,i,false,new Set(),date));
       [...tools.children].forEach(b=>b.classList.toggle('sel',b.textContent===modes[i]));
     }
     for(const i of [0,2,1])tools.append(btn(modes[i],()=>plot(i)));plot(mode===3?0:mode);
@@ -1665,13 +1720,18 @@ window.INTRADAY_FUNDS = {"date":"2026-12-10","updated_at":"15:00","times":["09:3
     const similar=Object.entries(current?evidence.members:{}).filter(([k])=>k!==r.code).map(([code,m])=>[code,m.filter(x=>set.has(x)).length/(new Set([...members,...m]).size||1)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);
     for(const [code,v] of similar.slice(0,6)){
       const peer=snap.rows.find(x=>x.code===code);
-      const chip=btn((peer?.name||code)+(peer?'（'+peer.group.replace('板块','')+'）':'')+' '+fmt(v*100,1)+'%',()=>{if(peer)detail(peer);});
+      const chip=btn((peer?.name||code)+(peer?'（'+peer.group.replace('板块','')+'）':'')+' '+fmt(v*100,1)+'%',()=>{if(peer)detail(peer,detailDate,snap.rows.filter(row=>row.group===peer.group));});
       chip.disabled=!peer;
       chips.append(chip);
     }
     chips.title='重合度按共同成分占并集计算';if(!members.length)right.append(make('small','该日成分数据暂缺。'));
     layout.append(left,right);dialog.replaceChildren(head,layout);if(!dialog.open)dialog.showModal();
   }
+  window.openRadarBoardDetail=(code,fromDate)=>{
+    const row=snap.rows.find(r=>r.code===code);if(!row)return;
+    detail(row,snap.date,snap.rows.filter(r=>r.group===row.group));
+    if(fromDate&&fromDate!==snap.date){const note=make('p',`来自 ${fromDate} 分时榜；此弹窗的成分、个股与排名资料截至 ${snap.date}。`);note.style.cssText='font-size:12px;color:var(--t2)';dialog.querySelector('header').after(note);}
+  };
   function refresh(){document.body.classList.toggle('af-active',aligned);root.hidden=query.hidden=!aligned;toggle.textContent=aligned?'本地扩展榜':'东财分类榜';if(aligned)render();}
   const shot=document.querySelector('[aria-label="保存雷达截图"]');
   if(shot)shot.addEventListener('click',event=>{
@@ -1812,7 +1872,12 @@ window.INTRADAY_FUNDS = {"date":"2026-12-10","updated_at":"15:00","times":["09:3
   let busy=false;
   function clock(){const d=new Date(Date.now()+8*3600000);return {date:d.toISOString().slice(0,10),time:d.toISOString().slice(11,16),weekday:d.getUTCDay()};}
   function trading(){const c=clock();return c.weekday>0&&c.weekday<6&&(c.time>='09:31'&&c.time<='11:30'||c.time>='13:01'&&c.time<='15:01');}
-  function status(text){const shell=document.querySelector('#intraday-radar .id-shell');if(!shell)return;let el=shell.querySelector('.id-live-status');if(!el){el=document.createElement('div');el.className='id-live-status';el.style.cssText='padding:5px 14px;color:var(--t2);font-size:11px';shell.querySelector('.id-bar').after(el);}el.textContent=text;}
+  function status(text){
+    if(window.INTRADAY_FUNDS)window.INTRADAY_FUNDS.live_status=text;
+    const bar=document.querySelector('#intraday-radar .id-bar-right');if(!bar)return;
+    let el=bar.querySelector('.id-live-status');if(!el){el=document.createElement('span');el.className='id-live-status';bar.append(el);}
+    el.textContent=text;el.title=text;
+  }
   async function api(path,params){
     for(const host of hosts){
       try{
@@ -1833,42 +1898,50 @@ window.INTRADAY_FUNDS = {"date":"2026-12-10","updated_at":"15:00","times":["09:3
     const catalog=(window.ALIGNED_FUNDS?.rows||[]).filter(r=>r.group===group&&/^BK\d{4}\.DC$/.test(r.code));
     busy=true;status('正在直连获取原生一分钟资金流…');
     try{
-      const quotes=[];
+      const quoteMap=new Map(),failures=[];
       for(let i=0;i<catalog.length;i+=150){
-        const rows=await api('/api/qt/ulist.np/get',{secids:catalog.slice(i,i+150).map(r=>'90.'+r.code.slice(0,-3)).join(','),fields:'f12,f14,f3,f62',fltt:'2',np:'1'});
-        const allowed=new Set(catalog.slice(i,i+150).map(r=>r.code));
-        quotes.push(...Object.values(rows.diff||{}).filter(r=>allowed.has(r.f12+'.DC')&&valid(r.f62)));
+        try{
+          const data=await api('/api/qt/ulist.np/get',{secids:catalog.slice(i,i+150).map(r=>'90.'+r.code.slice(0,-3)).join(','),fields:'f12,f14,f3,f62',fltt:'2',np:'1'});
+          const allowed=new Set(catalog.slice(i,i+150).map(r=>r.code));
+          for(const row of Object.values(data.diff||{}))if(allowed.has(row.f12+'.DC')&&valid(row.f62))quoteMap.set(row.f12,row);
+        }catch{failures.push('ranking_batch_'+i);}
       }
-      if(quotes.length!==catalog.length)throw Error('ranking_incomplete');
+      const quotes=[...quoteMap.values()];if(!quotes.length)throw Error('no_valid_ranking');
       quotes.sort((a,b)=>b.f62-a.f62||a.f12.localeCompare(b.f12));
       const candidates=[...quotes.filter(r=>r.f62>0).slice(0,15),...quotes.filter(r=>r.f62<0).reverse().slice(0,15)];
       const series=[],queue=candidates.values();
       await Promise.all(Array.from({length:6},async()=>{
         for(const row of queue){
-          const data=await api('/api/qt/stock/fflow/kline/get',{secid:'90.'+row.f12,klt:'1',lmt:'0',fields1:'f1,f2,f3,f7',fields2:'f51,f52'});
-          if(data.code!==row.f12||String(data.market)!=='90'||!Array.isArray(data.klines))throw Error('wrong_identity');
-          const points=new Map();
-          for(const line of data.klines){
-            const [stamp,raw]=line.split(',');const value=Number(raw),date=stamp.slice(0,10),time=stamp.slice(11,16);
-            if(date!==c.date)throw Error('provider_returned_other_day');
-            if(!raw||!valid(value)||time>cutoff||!grid.includes(time))continue;
-            if(points.has(time)&&points.get(time)!==value/1e8)throw Error('conflicting_minute');
-            points.set(time,value/1e8);
-          }
-          if(!points.size)throw Error('no_closed_minutes');
-          series.push({code:row.f12+'.DC',name:row.f14,change:valid(row.f3)?row.f3:null,points});
+          try{
+            const data=await api('/api/qt/stock/fflow/kline/get',{secid:'90.'+row.f12,klt:'1',lmt:'0',fields1:'f1,f2,f3,f7',fields2:'f51,f52'});
+            if(data.code!==row.f12||String(data.market)!=='90'||!Array.isArray(data.klines))throw Error('wrong_identity');
+            const points=new Map();
+            for(const line of data.klines){
+              const [stamp,raw]=line.split(',');const value=Number(raw),date=stamp.slice(0,10),time=stamp.slice(11,16);
+              if(date!==c.date)throw Error('provider_returned_other_day');
+              if(!raw?.trim()||!valid(value)||time>cutoff||!grid.includes(time))continue;
+              if(points.has(time)&&points.get(time)!==value/1e8)throw Error('conflicting_minute');
+              points.set(time,value/1e8);
+            }
+            if(!points.size)throw Error('no_closed_minutes');
+            series.push({code:row.f12+'.DC',name:row.f14,change:valid(row.f3)?row.f3:null,points});
+          }catch{failures.push(row.f12);}
         }
       }));
-      const last=series.map(r=>[...r.points.keys()].sort().at(-1)).sort()[0];
+      const last=series.map(r=>[...r.points.keys()].sort().at(-1)).sort().at(-1);
       if(!last)throw Error('empty_report');
       const times=grid.slice(0,grid.indexOf(last)+1);
-      const rows=series.map(r=>{const cum=times.map(t=>r.points.get(t)??null);return {code:r.code,name:r.name,change:r.change,cum,min:cum.map((v,i)=>i>0&&times[i]!=='13:01'&&valid(v)&&valid(cum[i-1])?v-cum[i-1]:null)};});
+      const rows=series.map(r=>{const cum=times.map(t=>r.points.get(t)??null);return {code:r.code,name:r.name,change:r.change,cum,min:cum.map((v,i)=>i>0&&times[i]!=='13:01'&&valid(v)&&valid(cum[i-1])?v-cum[i-1]:null)};}).filter(r=>valid(r.cum.at(-1)));
+      if(!rows.length)throw Error('no_valid_endpoint');
       rows.sort((a,b)=>b.cum.at(-1)-a.cum.at(-1));
+      const partial=quotes.length<catalog.length||rows.length<candidates.length||rows.some(r=>r.cum.some(v=>!valid(v)));
+      const coverage={ranked:quotes.length,catalog:catalog.length,curves:rows.length,candidates:candidates.length};
       const old=window.INTRADAY_FUNDS;
       const next=old?.date===c.date?{...old}:{date:c.date,groups:Object.fromEntries(groups.map(g=>[g,{inflow:[],outflow:[]}]))};
-      next.groups={...next.groups,[group]:{inflow:rows.filter(r=>r.cum.at(-1)>0).slice(0,15),outflow:rows.filter(r=>r.cum.at(-1)<0).reverse().slice(0,15)}};
+      next.groups=Object.fromEntries(Object.entries(next.groups).map(([g,value])=>[g,{...value,times:value.times||old?.times,updated_at:value.updated_at||old?.updated_at,date:value.date||old?.date}]));
+      next.groups={...next.groups,[group]:{partial,coverage,failures,times,updated_at:last,date:c.date,inflow:rows.filter(r=>r.cum.at(-1)>0).slice(0,15),outflow:rows.filter(r=>r.cum.at(-1)<0).reverse().slice(0,15)}};
       Object.assign(next,{times,updated_at:last,frequency:'1min',mode:'native_1m',note:`东财原生一分钟资金流 · ${c.date} ${last}；交易时段每60秒直接刷新。缺口留空，首分钟和13:01分钟净额留空；日线榜日期独立标示。`});
-      window.INTRADAY_FUNDS=next;window.renderIntradayFunds?.();status('原生一分钟数据已更新 · '+c.date+' '+last+' · '+group);
+      window.INTRADAY_FUNDS=next;window.renderIntradayFunds?.();status((partial?'部分更新':'已更新')+' · '+last+' · 排名 '+coverage.ranked+'/'+coverage.catalog+' · 曲线 '+coverage.curves+'/'+coverage.candidates);
     }catch{status('一分钟接口本次未更新，保留已验证快照；稍后自动重试。');}
     finally{busy=false;}
   }
