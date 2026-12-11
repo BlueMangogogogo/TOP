@@ -1,0 +1,894 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="review-schema" content="3"><meta name="report-layout" content="desktop-tracker-v1"><title>收盘总结 · 2026-12-11</title><style>
+
+/* ============================================================
+
+   TdxClaw Report Style — 红·黄·灰·黑 简洁风
+
+   品牌黄: #ebb543 (rgb 235,189,67)
+
+   ============================================================ */
+
+
+
+:root {
+
+  --yellow:  #ebb543;
+
+  --yellow-light: #f7e8c5;
+
+  --red:     #c0392b;
+
+  --red-light: #fdf0ef;
+
+  --black:   #1a1a1a;
+
+  --gray-900:#2c2c2c;
+
+  --gray-700:#555;
+
+  --gray-500:#888;
+
+  --gray-300:#bbb;
+
+  --gray-100:#f0f0f0;
+
+  --white:   #fff;
+
+  --font:    "Microsoft YaHei", "微软雅黑", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+
+}
+
+
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+
+
+body {
+
+  font-family: var(--font);
+
+  font-size: 15px;
+
+  line-height: 1.75;
+
+  color: var(--gray-900);
+
+  background: var(--white);
+
+  max-width: 820px;
+
+  margin: 0 auto;
+
+  padding: 40px 28px 60px;
+
+  -webkit-font-smoothing: antialiased;
+
+}
+
+
+
+/* ===== 头部 ===== */
+
+header {
+
+  border-bottom: 3px solid var(--yellow);
+
+  padding-bottom: 20px;
+
+  margin-bottom: 28px;
+
+}
+
+header h1 {
+
+  font-size: 24px;
+
+  font-weight: 700;
+
+  color: var(--black);
+
+  margin-bottom: 6px;
+
+  letter-spacing: 0.5px;
+
+}
+
+header .meta {
+
+  font-size: 13px;
+
+  color: var(--gray-500);
+
+}
+
+header .meta span {
+
+  margin-right: 16px;
+
+}
+
+
+
+/* ===== 小标题 ===== */
+
+h2 {
+
+  font-size: 18px;
+
+  font-weight: 700;
+
+  color: var(--black);
+
+  margin: 32px 0 10px;
+
+  padding-left: 12px;
+
+  border-left: 4px solid var(--yellow);
+
+}
+
+h3 {
+
+  font-size: 16px;
+
+  font-weight: 700;
+
+  color: var(--gray-900);
+
+  margin: 22px 0 8px;
+
+}
+
+h4 {
+
+  font-size: 15px;
+
+  font-weight: 700;
+
+  color: var(--gray-700);
+
+  margin: 16px 0 6px;
+
+}
+
+
+
+/* ===== 段落 ===== */
+
+p {
+
+  margin: 8px 0;
+
+}
+
+
+
+/* ===== 表格 ===== */
+
+.table-wrapper {
+
+  overflow-x: auto;
+
+  -webkit-overflow-scrolling: touch;
+
+  margin: 14px 0 20px;
+
+  border: 1px solid var(--gray-300);
+
+  border-radius: 6px;
+
+}
+
+table {
+
+  width: 100%;
+
+  border-collapse: collapse;
+
+  font-size: 14px;
+
+  min-width: 500px;
+
+}
+
+thead th {
+
+  background: var(--yellow);
+
+  color: var(--black);
+
+  font-weight: 700;
+
+  padding: 10px 12px;
+
+  text-align: left;
+
+  white-space: nowrap;
+
+  border-bottom: 2px solid #d4a734;
+
+}
+
+thead th:first-child { border-radius: 5px 0 0 0; }
+
+thead th:last-child  { border-radius: 0 5px 0 0; }
+
+tbody td {
+
+  padding: 9px 12px;
+
+  border-bottom: 1px solid var(--gray-100);
+
+  vertical-align: top;
+
+}
+
+tbody tr:nth-child(even) { background: #fafafa; }
+
+tbody tr:hover { background: var(--yellow-light); }
+
+
+
+/* 数字列右对齐 */
+
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+
+
+/* ===== 高亮/警告框 ===== */
+
+.highlight {
+
+  background: var(--yellow-light);
+
+  border-left: 4px solid var(--yellow);
+
+  padding: 12px 16px;
+
+  margin: 14px 0;
+
+  border-radius: 0 6px 6px 0;
+
+  font-size: 14px;
+
+}
+
+.warning {
+
+  background: var(--red-light);
+
+  border-left: 4px solid var(--red);
+
+  padding: 12px 16px;
+
+  margin: 14px 0;
+
+  border-radius: 0 6px 6px 0;
+
+  font-size: 14px;
+
+  color: #8b1a1a;
+
+}
+
+
+
+/* ===== 列表 ===== */
+
+ul, ol {
+
+  margin: 8px 0 8px 20px;
+
+}
+
+li {
+
+  margin: 4px 0;
+
+}
+
+
+
+/* ===== 分隔线 ===== */
+
+hr {
+
+  border: none;
+
+  border-top: 1px solid var(--gray-100);
+
+  margin: 24px 0;
+
+}
+
+
+
+/* ===== 标签 ===== */
+
+.tag {
+
+  display: inline-block;
+
+  background: var(--yellow-light);
+
+  color: #8b6914;
+
+  font-size: 12px;
+
+  font-weight: 600;
+
+  padding: 2px 8px;
+
+  border-radius: 3px;
+
+  margin: 0 4px 4px 0;
+
+}
+
+.tag-red {
+
+  background: var(--red-light);
+
+  color: var(--red);
+
+}
+
+
+
+/* ===== 底部 ===== */
+
+footer {
+
+  margin-top: 40px;
+
+  padding-top: 16px;
+
+  border-top: 1px solid var(--gray-100);
+
+  font-size: 12px;
+
+  color: var(--gray-500);
+
+  line-height: 1.6;
+
+}
+
+
+
+/* ===== 加粗/强调 ===== */
+
+strong { color: var(--black); }
+
+em { color: var(--gray-700); }
+
+
+
+/* ===== 响应式 ===== */
+
+@media (max-width: 600px) {
+
+  body { padding: 20px 14px 40px; font-size: 14px; }
+
+  header h1 { font-size: 20px; }
+
+  h2 { font-size: 16px; }
+
+  table { font-size: 12px; }
+
+  thead th, tbody td { padding: 7px 8px; }
+
+}
+
+
+
+
+
+.table-wrap{overflow-x:auto}.source-ref{white-space:nowrap}main section{margin-bottom:1rem}
+
+
+
+.report-summary{color:#162e50;background:#fff;border:1px solid #d3dce9;padding:16px;margin:16px 0}.summary-heading{font-weight:800;font-size:29px;color:#0a285c}.summary-heading small{float:right;font-size:14px}.summary-route{background:#102d60;color:white;border-radius:16px;padding:7px 12px;margin:12px 0}.summary-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}.summary-box{min-width:0}.report-summary .summary-box h2{border:0;background:transparent;color:#fff;margin:0;font-size:16px;line-height:30px;padding:0}.summary-box h2 span{display:inline-block;background:#102d60;padding:0 14px;border-radius:8px 12px 0 0}.summary-body{border:1px solid #bdcce2;padding:7px;border-radius:0 6px 6px 6px;height:calc(100% - 30px)}.summary-grid>.quality,.summary-grid>.prior{grid-column:span 3}.summary-grid>.market,.summary-grid>.verification{grid-column:span 9}.summary-grid>.themes,.summary-grid>.next,.summary-grid>.final{grid-column:1/-1}.summary-grid>.companies,.summary-grid>.rules{grid-column:span 7}.summary-grid>.checks,.summary-grid>.causes{grid-column:span 5}.summary-three{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:7px}.summary-three>div{min-width:0}.summary-three>div+div{border-left:1px solid #d4deec;padding-left:6px}.report-summary table{min-width:0;width:100%;font-size:12px;border-collapse:collapse}.report-summary th,.report-summary td{padding:6px;line-height:1.5;white-space:normal;overflow-wrap:anywhere}.report-summary p{font-size:12px;line-height:1.65;margin:5px}.summary-table{overflow-x:auto}.report-summary h3{font-size:13px;background:#edf2f9;padding:6px}.summary-gap{color:#806337}.summary-three .summary-table th:first-child{min-width:52px}.summary-three table td{font-size:11px}.summary-route{font-size:12px}
+
+
+
+
+
+/* Desktop landscape report canvas, independent of the prose page's 820px column. */
+
+body:has(.report-summary){max-width:1720px;padding:24px 24px 48px}
+
+body:has(.report-summary)>header{max-width:1640px;margin:0 auto 16px}
+
+body:has(.report-summary) main{max-width:none}
+
+body:has(.report-summary) main>section,body:has(.report-summary) main>details{max-width:1480px;margin:18px auto}
+
+.report-summary{max-width:1640px;width:100%;margin:12px auto 24px;padding:16px}
+
+.report-summary .summary-box{margin:0;max-width:none}
+
+.report-summary .summary-body{background:#fff}
+
+.report-summary .summary-three{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr)}
+
+.report-summary table{table-layout:auto;margin:0}
+
+.report-summary th,.report-summary td{padding:7px 8px;border:1px solid #e2e8f1}
+
+.report-summary .market td,.report-summary .market th{white-space:nowrap;overflow-wrap:normal}
+
+.report-summary .summary-grid>.quality{grid-column:span 3}
+
+.report-summary .summary-grid>.market{grid-column:span 9}
+
+.report-summary details{font-size:12px;margin:4px 0}
+
+.report-summary summary{cursor:pointer;color:#406386}
+
+.report-summary h3{margin:0 0 5px}
+
+.report-summary .summary-heading{line-height:1.3}
+
+@media(min-width:1100px){.report-summary .summary-body{font-size:13px}.report-summary .market .summary-body,.report-summary .quality .summary-body{min-height:260px}}
+
+@media(max-width:1099px){body:has(.report-summary){min-width:1200px}.report-summary .summary-grid>.quality{grid-column:span 3}.report-summary .summary-grid>.market{grid-column:span 9}}
+
+@media print{@page{size:A3 landscape;margin:8mm}body:has(.report-summary){padding:0;max-width:none}.report-summary{break-inside:avoid;font-size:11px}.report-header{display:none}}
+
+
+
+/* The overview fills the available desktop browser width. */
+
+@media screen {
+
+ html:has(.report-summary),html:has(#summary){width:100%;max-width:none}
+
+ body:has(.report-summary),body:has(#summary){width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:12px 14px 36px!important;box-sizing:border-box}
+
+ body:has(.report-summary) main{width:100%;max-width:none!important;margin:0}
+
+ body:has(.report-summary)>.report-header{width:100%;max-width:none!important}
+
+ .report-summary,#summary.sheet{width:100%!important;max-width:none!important;margin:8px 0 20px!important;box-sizing:border-box;padding:14px}
+
+ body:has(.report-summary) main>section,body:has(.report-summary) main>details,body:has(#summary)>.detail{width:100%;max-width:none!important}
+
+ .report-summary .summary-grid{grid-template-columns:repeat(12,minmax(0,1fr))}
+
+ .report-summary .summary-grid>.quality,.report-summary .summary-grid>.prior{grid-column:span 3}
+
+ .report-summary .summary-grid>.market,.report-summary .summary-grid>.verification{grid-column:span 9}
+
+ .report-summary table{font-size:13px}
+
+ .report-summary .summary-three td{font-size:12px}
+
+}
+
+
+
+/* Keep width controls in the document head for export tools as well as browsers. */
+
+html{width:100%}
+
+body.report-wide{box-sizing:border-box;width:100%!important;min-width:0!important;max-width:none!important;margin:0!important;padding:14px!important}
+
+body.report-wide>header,body.report-wide main{width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important}
+
+body.report-wide .report-summary{box-sizing:border-box;width:100%!important;max-width:none!important;margin:8px 0 20px!important}
+
+body.report-wide main>section,body.report-wide main>details{max-width:none!important;width:100%!important}
+
+@media print{
+
+ @page{size:A3 landscape;margin:6mm}
+
+ html,body.report-wide{width:100%!important;max-width:none!important;min-width:0!important;padding:0!important;margin:0!important}
+
+ .report-summary{break-inside:auto!important}
+
+ .summary-box{break-inside:avoid}
+
+ .summary-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+
+ .summary-box h2 span{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+
+}
+
+
+
+.report-summary .themes h3{margin-top:12px;padding:8px;border-left:4px solid #254a7a}.report-summary .themes td:first-child{min-width:72px}.report-summary .themes td:last-child{min-width:150px}.report-summary .themes p{padding:6px;background:#f2f5fa}
+
+
+
+/* Fixed, shared desktop board for premarket, auction, open and intraday reports. */
+
+.report-summary .summary-up{color:#d83246!important;font-weight:750;font-variant-numeric:tabular-nums}
+
+.report-summary .summary-down{color:#138263!important;font-weight:750;font-variant-numeric:tabular-nums}
+
+.report-summary .summary-website{margin-top:10px;border-top:1px solid #d4deec;padding-top:7px}
+
+.report-summary .summary-website table{font-size:12px}
+
+.report-summary .summary-mainline{padding:7px;background:#f0f5fc;border:1px solid #d4deec;border-radius:5px}
+
+.report-summary .summary-mainline summary{font-weight:700}
+
+.report-summary .summary-grid{align-items:stretch}
+
+.report-summary .summary-body{box-sizing:border-box;height:calc(100% - 30px)}
+
+.report-summary .summary-table th{background:#eef3fa;color:#18365b}
+
+.report-summary .summary-table tbody tr:nth-child(even){background:#f8faff}
+
+.report-summary .summary-heading{display:flex;align-items:center;justify-content:space-between;gap:16px}
+
+.report-summary .summary-heading small{float:none;white-space:nowrap}
+
+.report-summary .summary-grid>.market .summary-website td{white-space:normal}
+
+.report-summary[data-session="morning"] .summary-grid>.themes{grid-column:1/-1}
+
+@media screen and (min-width:1250px){.report-summary th,.report-summary td{padding:8px 9px}.report-summary .summary-body p{font-size:13px}}
+
+@media screen and (max-width:800px){.report-summary .summary-grid{min-width:1060px}.report-summary{overflow-x:auto}.report-summary .summary-heading{font-size:24px}}
+
+.report-summary{font-family:'Microsoft YaHei',sans-serif}
+
+.report-summary .market td,.report-summary .market th{white-space:normal!important;overflow-wrap:anywhere}
+
+.report-summary .summary-three table{table-layout:fixed}
+
+.report-summary .summary-three th,.report-summary .summary-three td{font-size:12px;line-height:1.6}
+
+.report-summary h2:before,.report-summary h2:after{display:none!important}
+
+.summary-axis-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:8px 0}
+
+.summary-axis-grid>div{border:1px solid #d6e0ee;background:#f5f8fd;padding:8px;border-radius:5px;font-size:12px;line-height:1.7}
+
+.summary-axis-grid b{display:block;color:#18365b}
+
+.compact-signals table{table-layout:fixed!important}
+
+.compact-signals td,.compact-signals th{vertical-align:middle!important;padding:7px 6px!important}
+
+.compact-signals td:first-child,.compact-signals th:first-child{width:27%}
+
+.compact-signals td:last-child,.compact-signals th:last-child{width:30%}
+
+.mini-chart{display:block;min-width:68px;max-width:146px;margin:0 auto;text-align:center}
+
+.mini-chart svg{display:block;width:100%;height:32px;max-width:146px}
+
+.mini-chart small{display:block;font-size:10px;line-height:1.35;color:#75869b;font-weight:400}
+
+.mini-unavailable{display:block;text-align:center;color:#9aabba;font-size:16px}
+
+.signal-summary{border:1px solid #ccd9e9;border-left:3px solid #466d9a;background:#f2f6fb;border-radius:5px;padding:9px 10px;margin-top:9px;color:#253d59;line-height:1.7}
+
+.signal-summary>b{font-size:12px;color:#163859;display:block;margin-bottom:4px}
+
+.signal-summary p{margin:4px 0!important;font-size:12px!important}
+
+.signal-details,.mini-note{font-size:11px!important;color:#728398;line-height:1.6}
+
+.report-summary .compact-signals .summary-up,.report-summary .compact-signals .summary-down{white-space:nowrap;font-size:13px}
+
+.mini-chart-axes{width:100%;min-width:0;max-width:200px}
+
+.mini-chart-axes svg{max-width:none;height:auto;aspect-ratio:164/78}
+
+.mini-chart-axes svg text{font:10px 'Microsoft YaHei',sans-serif;fill:#687d95;stroke:none;font-variant-numeric:tabular-nums}
+
+.mini-grid{stroke:#d7e1ec;stroke-width:.7;stroke-dasharray:2 3}
+
+.mini-zero{stroke:#72849a;stroke-width:1.1;stroke-dasharray:4 3}
+
+.compact-signals .asset-summary-row td{width:auto!important;padding:0 5px 8px!important;border-top:0;background:#fff!important}
+
+.asset-summary{border-left:2px solid #9bb2ce;background:#f3f7fc;padding:7px 9px;border-radius:0 4px 4px 0}
+
+.asset-summary>b{display:block;font-size:11px;color:#587393;margin-bottom:2px}
+
+.asset-summary p{font-size:12px!important;line-height:1.7!important;margin:0!important;color:#253e5c}
+
+.asset-summary details{font-size:11px}
+
+.asset-group+.asset-group>tr:first-child>td{border-top:2px solid #ccd9e9}
+
+.compact-signals td:first-child,.compact-signals th:first-child,.compact-signals td:last-child,.compact-signals th:last-child{width:auto}
+
+.report-summary[data-session="morning"] .summary-grid>.market,.report-summary[data-session="morning"] .summary-grid>.sector-review{grid-column:1/-1}
+
+.morning-quality{display:flex;align-items:baseline;gap:8px 18px;flex-wrap:wrap;background:#f1f5fa;color:#45617d;padding:8px 11px;margin-top:9px;border-left:3px solid #a3b7d0;font-size:12px;line-height:1.7}
+
+.morning-quality details{margin:0}.morning-quality details[open]{flex-basis:100%}
+
+.morning-sector-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+
+.morning-sector-grid>div{min-width:0}.morning-sector-grid th,.morning-sector-grid td{white-space:normal!important;vertical-align:top}
+
+.morning-sector-grid .asset-summary{font-size:12px;line-height:1.8}
+
+.sector-item+ .sector-item>tr:first-child>td{border-top:2px solid #ccd9e9}
+
+.sector-scope{font-size:11px!important;color:#677d94}
+
+.market-svg{display:block;width:100%;height:auto;overflow:visible}
+
+.market-svg text{font:12px 'Microsoft YaHei',sans-serif;fill:#6b7c8d;stroke:none;font-variant-numeric:tabular-nums}
+
+.market-caption{font-size:11px!important;color:#6b7d91!important;line-height:1.7!important;margin:5px 0!important}
+
+.breadth-cards{display:grid;gap:10px;margin-bottom:12px}
+
+.breadth-tile{background:#f6f8fb;border:1px solid #e4eaf2;border-radius:10px;padding:10px 12px}
+
+.breadth-tile h4{font-size:15px;margin:0 0 6px;color:#283d55}.breadth-tile h4 small{font-size:10px;color:#758398;font-weight:400}
+
+.breadth-score{display:flex;gap:12px;align-items:center;justify-content:center;font-size:36px;line-height:1.5;font-variant-numeric:tabular-nums}.breadth-score span{color:#8a929d}
+
+.market-diagnostics{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;margin-top:16px;border-top:1px solid #d5e0ed;padding-top:12px}
+
+.market-diagnostics>div{min-width:0}.market-index-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+
+.market-index-card{padding:9px 11px;border:1px solid #dce4ee;border-radius:5px;background:#fff;min-width:0}
+
+.market-index-card header{display:flex;gap:7px;align-items:baseline;font-size:12px;font-variant-numeric:tabular-nums;border:0;padding:0;margin:0;background:none}.market-index-card header strong{margin-left:auto}
+
+.market-index-note{font-size:11px!important;line-height:1.7!important;margin:4px 0!important;color:#4a6078}
+
+.market-distribution{border:1px solid #dce4ee;border-radius:5px;padding:8px 10px;align-self:start;position:sticky;top:10px}
+
+.distribution-badges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;background:#f4f6fa;font-size:12px;text-align:center;padding:9px 4px}
+
+.distribution-badges span{white-space:nowrap}.chart-missing{padding:20px 5px;font-size:12px;color:#8b7a5d;background:#faf8f2;text-align:center}
+
+.amount-card{margin-top:16px;border:1px solid #dce4ee;padding:12px;border-radius:7px;break-inside:avoid}
+
+.amount-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;background:#f3f5f8;padding:16px;border-radius:8px}
+
+.amount-kpis>div{display:flex;flex-direction:column;gap:6px;text-align:center}.amount-kpis span{font-size:13px;color:#687688}.amount-kpis b{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}.amount-kpis b strong{font-size:24px}
+
+.market-legend{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin:14px 0 5px;font-size:12px;color:#61718a}.market-legend span:before{content:'';display:inline-block;width:16px;height:3px;background:var(--legend);vertical-align:middle;margin-right:6px}.market-legend small{margin-left:auto}
+
+.amount-card>.market-svg{max-height:330px}.amount-card>.delta-bars{max-height:120px}.amount-card h4{font-size:13px;margin:10px 0 2px}.amount-history summary{font-size:12px}.amount-history .market-svg{max-height:140px}
+
+@media print{.market-distribution{position:static}.market-index-card{break-inside:avoid}.market-diagnostics{break-inside:auto}}
+
+
+
+/* Premarket: market dashboard first, mainline research on the following screen. */
+
+.morning-screen-nav{display:flex;gap:12px;margin:9px 0 12px;font-size:12px}
+
+.morning-screen-nav a{padding:6px 12px;background:#eaf0f8;color:#254c7b;border-radius:5px;text-decoration:none}
+
+.report-summary .screen-heading{font-size:17px;color:#173c6c;background:#edf3fa;padding:8px 11px;margin:0 0 9px;line-height:1.5;border-left:4px solid #244e83}
+
+.morning-screen{scroll-margin-top:12px}.morning-screen-research{margin-top:24px;padding-top:16px;border-top:2px solid #cad8e9}
+
+.morning-market-columns{display:grid;grid-template-columns:minmax(380px,1fr) minmax(0,2fr);gap:14px;align-items:start}
+
+.morning-pane{box-sizing:border-box;min-width:0;height:clamp(600px,calc(100svh - 300px),940px);overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;border:1px solid #d3dfed;border-radius:6px;padding:9px;background:#fff}
+
+.report-summary .morning-pane>h2{position:sticky;top:-9px;z-index:2;background:#eaf0f8;color:#183c69;font-size:15px;line-height:1.5;padding:8px;margin:0 0 8px}
+
+.sentiment-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.sentiment-grid>div{min-width:0}
+
+.sentiment-card{border:1px solid #dce5ef;border-radius:5px;padding:7px 8px;margin-bottom:7px;background:#fff}
+
+.sentiment-card h4{font-size:12px;line-height:1.5;margin:0 0 4px;color:#294764}
+
+.sentiment-quote{display:flex;gap:8px;justify-content:space-between;align-items:baseline;font-size:12px;font-variant-numeric:tabular-nums}
+
+.sentiment-card .mini-chart-axes{max-width:164px;margin:4px auto}
+
+.sentiment-comment{font-size:11px!important;line-height:1.6!important;margin:2px 0!important;color:#48617d}
+
+.sentiment-comment summary{color:#48617d}.sentiment-comment p{font-size:11px!important;line-height:1.7!important;margin:4px 0!important}
+
+.sentiment-extra,.domestic-extra{font-size:11px!important;padding:6px 2px;border-top:1px solid #e2e8f1}
+
+.domestic-overview>.domestic-indices>.market-index-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+
+.domestic-overview .market-index-card{padding:6px 7px}
+
+.domestic-overview .market-index-card header{font-size:11px;gap:5px;flex-wrap:wrap}
+
+.domestic-overview .market-index-card header span{margin-left:auto}.domestic-overview .market-index-card header strong{margin-left:0}
+
+.market-index-comment{font-size:10px!important;margin:1px 0!important}.market-index-comment>summary{font-size:10px;color:#71879e}
+
+.domestic-pulse-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:9px;margin-top:9px;align-items:start}
+
+.domestic-pulse-grid .market-distribution{position:static;padding:6px}
+
+.domestic-pulse-grid .breadth-cards{margin:0;gap:6px}
+
+.breadth-cards-compact .breadth-tile{padding:6px 8px;border-radius:6px}
+
+.breadth-cards-compact .breadth-tile h4{font-size:12px;margin:0}
+
+.breadth-cards-compact .breadth-score{font-size:25px;line-height:1.25;gap:8px}
+
+.breadth-cards-compact .market-caption{font-size:10px!important;margin:2px 0!important}
+
+.breadth-cards-compact .limit-counts{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap}
+
+.breadth-cards-compact .limit-counts .breadth-score{font-size:22px}
+
+.breadth-cards-compact .limit-counts .market-caption{flex-basis:100%}
+
+.domestic-pulse-grid .distribution-badges{font-size:10px;padding:4px 1px;gap:2px}
+
+.domestic-pulse-grid .market-caption{font-size:10px!important;line-height:1.45!important}
+
+.domestic-overview h3{font-size:12px;padding:5px 6px;margin:0 0 6px}
+
+.amount-card-compact{margin-top:9px;padding:7px}
+
+.amount-card-compact .amount-kpis{padding:7px;gap:4px}
+
+.amount-card-compact .amount-kpis span{font-size:11px}.amount-card-compact .amount-kpis b,.amount-card-compact .amount-kpis b strong{font-size:19px}
+
+.amount-card-compact .market-legend{font-size:10px;gap:12px;margin:5px 0 2px}.amount-card-compact .market-legend small{font-size:10px}
+
+.amount-card-compact>.market-caption{font-size:10px!important;margin:2px 0!important}
+
+.amount-card-compact>.market-svg{max-height:none}.amount-detail{font-size:11px!important;padding:3px 0}
+
+.morning-screen-research .summary-grid>.morning-mainlines{grid-column:1/-1}
+
+body:has(.morning-screen)>.report-header{padding-bottom:7px;margin-bottom:8px;border-bottom-width:1px}
+
+body:has(.morning-screen)>.report-header h1{font-size:22px;margin:0 0 4px}
+
+body:has(.morning-screen)>.report-header .meta{font-size:11px;line-height:1.5}
+
+body:has(.morning-screen) .report-summary>.summary-heading{font-size:23px}
+
+@media screen and (max-width:1599px){.morning-market-columns{grid-template-columns:minmax(340px,.9fr) minmax(0,1.8fr)}.domestic-overview>.domestic-indices>.market-index-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.sentiment-grid{gap:6px}.sentiment-card{padding:6px}.sentiment-card .mini-chart-axes{max-width:146px}}
+
+@media screen and (max-width:1099px){.morning-market-columns{min-width:1050px}.morning-pane{height:760px}}
+
+@media print{.morning-pane{height:auto;overflow:visible}.morning-pane>h2{position:static}.morning-screen-nav{display:none}.morning-screen-research{break-before:page}}
+
+.sentiment-card{display:grid;grid-template-columns:72px minmax(0,1fr);column-gap:4px;align-items:center}
+
+.sentiment-card h4,.sentiment-card>.sentiment-comment{grid-column:1/-1}
+
+.sentiment-card .sentiment-quote{flex-direction:column;justify-content:center;align-items:flex-start;gap:3px}
+
+.sentiment-card .mini-chart-axes{max-width:146px;margin:0 auto}
+
+.domestic-overview{display:grid;grid-template-columns:1.15fr 1fr;gap:8px;align-items:start}
+
+.domestic-overview>.domestic-indices{grid-column:1/-1}
+
+.domestic-overview>.domestic-pulse-grid{grid-column:2;grid-row:2;grid-template-columns:1fr;margin:0;gap:6px}
+
+.domestic-overview>.amount-card-compact{grid-column:1;grid-row:2;margin:0}
+
+.domestic-overview>.market-caption{grid-column:1/-1}
+
+.domestic-overview .amount-card-compact .amount-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+.domestic-overview .amount-card-compact .amount-kpis b,.domestic-overview .amount-card-compact .amount-kpis b strong{font-size:18px}
+
+.domestic-overview .amount-card-compact .market-legend small{margin-left:0}
+
+@media screen{.report-summary:has(.morning-screen)>.summary-heading,.morning-screen-market>.screen-heading{display:none}}
+
+.report-summary .morning-pane>h2{border:0;border-left:3px solid #406895}
+
+.domestic-pulse-grid .breadth-cards-compact .limit-counts .market-caption{flex-basis:auto;white-space:nowrap}
+
+@media screen{.domestic-pane .domestic-indices>h3{display:none}}
+
+.domestic-pulse-grid .market-distribution h3{padding:3px 5px;line-height:1.3;margin-bottom:3px}
+
+.breadth-cards-compact .limit-inline{font-size:10px!important;line-height:1.5!important;margin:0!important;padding:2px 5px;background:#f4f7fb;color:#61788f}
+
+.domestic-pulse-grid .market-distribution>.market-caption{margin:0!important;line-height:1.2!important}
+
+
+
+.sentiment-card>.sentiment-data-time{grid-column:1/-1;display:block;color:#718096;font-size:10px;line-height:1.4;margin-top:3px}
+.morning-screen-research .summary-grid>.premarket-news{grid-column:1/-1;min-width:0}
+.sentiment-macro-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sentiment-macro-grid .sentiment-card{min-width:0}
+.premarket-news table{width:100%;table-layout:fixed}
+.premarket-news th:nth-child(1){width:23%}.premarket-news th:nth-child(2){width:10%}
+.premarket-news th:nth-child(3){width:5%}.premarket-news th:nth-child(4){width:29%}
+.premarket-news th:nth-child(5){width:12%}.premarket-news th:nth-child(6){width:21%}
+.premarket-news td{vertical-align:top;overflow-wrap:anywhere}
+.news-subtitle{font-weight:600;color:#214972}.news-scope,.news-check{color:#64748b;font-size:12px}
+@media(max-width:700px){.premarket-news table{min-width:950px}.sentiment-macro-grid{grid-template-columns:1fr}}
+
+.morning-pane{height:clamp(600px,calc(100svh - 300px),1200px)}
+.premarket-greed{margin-top:14px;padding:12px;border:1px solid #d6e1ed;background:#f8fafc;border-radius:6px}
+.premarket-greed h3{font-size:15px;margin:0 0 10px;color:#234b76}
+.greed-overview{display:grid;grid-template-columns:230px 1fr;gap:20px;align-items:center}
+.greed-overview strong{font-size:36px;color:#bf7431;margin-right:8px}.greed-overview small{display:block;color:#718096;font-size:11px}
+.greed-track{position:relative;height:13px;border-radius:9px;background:linear-gradient(90deg,#cf6a71,#e4b799,#d5d9c8,#a4c2b1,#448b78)}
+.greed-marker{position:absolute;top:-4px;width:4px;height:22px;transform:translateX(-2px);background:#243d56;border:1px solid white;border-radius:2px}
+.greed-ticks{display:flex;justify-content:space-between;font-size:11px;color:#64748b;margin-top:7px}
+.greed-components{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:12px}
+.greed-components article{padding:8px;background:#fff;border:1px solid #dbe4ed;border-radius:5px;min-width:0}
+.greed-components strong{display:block;font-size:19px;color:#315572}.greed-components small{font-size:10px;display:block;color:#718096}
+.greed-reading{font-size:12px;line-height:1.7}.premarket-greed details{font-size:11px;line-height:1.7}
+.morning-screen-research .summary-grid>.premarket-layers{grid-column:1/-1;min-width:0}
+.tier-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tier-cards article{border:1px solid #d1ddeb;border-top:3px solid #4f779e;border-radius:6px;padding:12px;background:#f9fbfd;min-width:0}
+.tier-cards h4{font-size:16px;margin:6px 0}.tier-cards p{font-size:12px;line-height:1.7}.tier-cards small{font-size:10px}
+.tier-label{background:#e5edf6;color:#315777;border-radius:4px;padding:3px 7px;font-size:12px}
+.layer-cutoff,.lifecycle-track{font-size:12px;color:#64748b}.premarket-layers h3{font-size:16px;margin:16px 0 10px}
+.premarket-layers table{table-layout:fixed;width:100%}.premarket-layers td{vertical-align:top;overflow-wrap:anywhere}
+@media(max-width:700px){.tier-cards{grid-template-columns:1fr}.greed-overview{grid-template-columns:1fr}.greed-components{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.six-step .logic-intro{font-size:13px;line-height:1.8;color:#52677d}
+.logic-nav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 20px}.logic-nav a{padding:5px 10px;background:#e9f0f8;border-radius:4px;font-size:12px;text-decoration:none;color:#315777}
+.six-step .logic-step{margin:22px 0;scroll-margin-top:12px}.six-step .logic-step>h3{font-size:19px;background:#e9f0f8;border-left:3px solid #4c719d;padding:10px;margin:0 0 14px}
+.logic-correction{padding:10px 13px;border-left:3px solid #b3915d;background:#fbf7ef;color:#685737;font-size:12px;line-height:1.8;margin:14px 0}
+.logic-note{font-size:12px;line-height:1.8;color:#60758c}.logic-forecasts,.logic-mainlines{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.logic-forecast,.logic-mainline{min-width:0;border:1px solid #d0deeb;border-top:3px solid #50789f;border-radius:6px;padding:14px;background:#fafcfe}
+.six-step h4{font-size:16px;margin:10px 0}.logic-forecast p,.logic-mainline p{font-size:13px;line-height:1.8}.logic-mainline h4 small{font-size:11px;font-weight:normal;color:#9b6b36}.logic-mainline>small{font-size:10px}
+.logic-mainline .logic-chain{padding:10px;background:#eef3f8;border-radius:4px;line-height:1.9}
+.six-step .logic-step table{table-layout:fixed;width:100%;font-size:12px}.six-step .logic-step th,.six-step .logic-step td{padding:9px;vertical-align:top;overflow-wrap:anywhere}
+.six-step .logic-mother{margin:20px 0;border:1px solid #d1dce8;padding:10px;border-radius:5px}.logic-mother>summary{font-size:13px;font-weight:600;color:#355b80;cursor:pointer}
+@media(max-width:850px){.logic-forecasts,.logic-mainlines{grid-template-columns:1fr}.six-step .logic-step>.table-wrapper>table{min-width:900px}}
+
+.sentiment-supplement .sentiment-quote{grid-column:1/-1;overflow-wrap:anywhere;white-space:normal}
+
+.market-environment,.premarket-greed{scroll-margin-top:58px}
+.market-environment{margin-top:14px;padding:12px;border:1px solid #d6e1ed;border-radius:6px;background:#f8fafc}
+.market-environment>h3{font-size:16px;margin:0 0 7px}.environment-cutoff,.environment-caveat{font-size:11px;color:#60758a;line-height:1.7}
+.environment-panels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.environment-panels>article{padding:10px;min-width:0;border:1px solid #d4dfeb;border-radius:5px;background:white}
+.environment-panels h4{font-size:13px;margin:0 0 6px}.environment-panels>article>strong{font-size:25px;display:block;color:#315c7f}.environment-panels small{display:block;font-size:10px;color:#6b7e92}
+.environment-panels p{font-size:11px;line-height:1.8;margin:8px 0}.environment-curve{width:100%;height:auto;display:block;margin:8px 0}.environment-curve text{font-size:10px;fill:#718096}
+.sdr-interpretation{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;margin:9px 0;color:#5f7590}.sdr-interpretation span{padding:3px 7px;background:#eaf0f6;border-radius:3px}
+.environment-leaders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.environment-leaders h4{font-size:12px;margin:8px 0}.environment-leaders table{font-size:10px;table-layout:fixed;width:100%}.environment-evidence{font-size:11px;line-height:1.8}
+.domestic-jumps{display:flex;gap:10px;margin:6px 0 9px;font-size:11px}.domestic-jumps a{padding:4px 9px;background:#edf2f8;border-radius:4px}
+.card-six-checks{margin-top:15px}.card-six-checks h5{font-size:13px;margin:10px 0;color:#315b80}.six-step .card-six-checks table{font-size:11px}.card-six-checks th:first-child{width:13%}.card-six-checks th:nth-child(2){width:45%}
+#evidence-dialog{max-width:650px;width:80%;border:1px solid #c9d6e5;border-radius:8px;padding:22px;color:#31506c;box-shadow:0 15px 60px #182b3d44}#evidence-dialog::backdrop{background:#14253655}#evidence-note{font-size:13px;line-height:1.9;white-space:pre-wrap}#evidence-close{float:right;cursor:pointer;padding:5px 12px}
+@media(max-width:700px){.environment-panels,.environment-leaders{grid-template-columns:1fr}}
+
+.funds-proxy{display:block;font-size:10px;color:#6b7d90;margin-top:4px}.execution-note{font-size:12px;line-height:1.8;color:#5c7188;margin:10px 0}
+.board-validation,.stock-validation{margin:14px 0}.board-validation h5,.stock-validation h5{font-size:14px;color:#315b80;margin:12px 0 8px}
+.six-step .board-validation table,.six-step .stock-validation table{font-size:11px}.stock-validation th:first-child{width:27%}.board-validation th:first-child{width:15%}
+.card-methodology{border:1px solid #d9e2ed;background:#fff;padding:9px;border-radius:4px;margin-top:12px}.card-methodology>summary{font-size:12px;color:#365e83;cursor:pointer;font-weight:600}
+.risk-path-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.risk-path-cards>article{padding:13px;border:1px solid #dccfc4;border-top:3px solid #ae8b62;border-radius:5px;background:#fffaf4;min-width:0}
+.risk-path-cards h5{font-size:14px;margin:0 0 8px}.risk-path-cards p{font-size:12px;line-height:1.8}.risk-flow-bars{width:100%;height:90px;display:block}.risk-flow-bars text{font-size:10px;fill:#718096}
+.concrete-noise>h4{font-size:16px;margin:18px 0 10px}.concrete-noise> .table-wrapper th:last-child{width:30%}
+@media(max-width:850px){.risk-path-cards{grid-template-columns:1fr}}
+
+.review-additions{margin:24px 0;padding:22px;border:1px solid #cbd7e3;border-radius:9px;background:#f8fafc;color:#18354b}.review-additions h2{font-size:23px;margin:0 0 12px}.review-additions h3{font-size:19px;margin:24px 0 10px}.review-additions h4{font-size:15px;margin:10px 0}.review-additions .addition-note{font-size:13px;line-height:1.8;color:#536b7d;margin:10px 0}.addition-components{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.addition-components article{padding:13px;border:1px solid #d8e1e9;border-radius:7px;background:#fff}.addition-components strong{display:block;font-size:16px;margin:8px 0}.addition-components small{display:block;font-size:12px;color:#617486}.addition-dual{display:grid;grid-template-columns:1fr 1fr;gap:18px}.addition-scroll{overflow:auto}.review-additions table{width:100%;border-collapse:collapse;font-size:13px}.review-additions th,.review-additions td{padding:9px;border:1px solid #d6e0e8;text-align:left;vertical-align:top}.review-additions th{background:#eaf0f6}.review-additions td{background:white}.review-additions td p{margin:0}.review-additions a{color:#356691}@media(max-width:850px){.addition-components,.addition-dual{grid-template-columns:1fr 1fr}}@media(max-width:560px){.addition-components,.addition-dual{grid-template-columns:1fr}}</style><style>
+html{width:100%;max-width:none}body.approved-session{box-sizing:border-box;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:12px 14px 32px!important}
+body.approved-session>header,body.approved-session>main{width:100%!important;max-width:none!important;margin:0!important;box-sizing:border-box}body.approved-session main>section{width:100%!important;max-width:none!important;box-sizing:border-box}
+body.approved-session h1{color:#244d78;font-size:26px}.approved-session .summary-up{color:#ef334f!important}.approved-session .summary-down{color:#149d80!important}.approved-session .morning-pane>h2{border-left:3px solid #527da2;background:#eaf0f7;padding:10px;font-size:17px;margin:0 0 12px}
+.approved-quality,.approved-preview{padding:12px;margin:12px 0;background:#edf3f9;font-size:13px;line-height:1.8}.approved-preview{background:#fff7df;border-left:3px solid #b48a3d}
+.approved-first,.approved-research{border:1px solid #cddbe9;padding:14px;margin:16px 0}.approved-first>h2,.approved-research>h2{font-size:22px;color:#315371}.approved-research>h3{font-size:20px;padding:10px;background:#eaf0f7;border-left:3px solid #527da2;margin:24px 0 12px}
+.approved-session .morning-market-columns{display:grid;grid-template-columns:minmax(310px,1fr) minmax(0,2fr);gap:14px}.approved-session .morning-pane{min-width:0;max-height:none!important;overflow:visible!important}.approved-session .market-index-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.approved-session .domestic-pulse-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.approved-session .market-distribution{min-width:0}.approved-session .amount-card{min-width:0}
+.approved-table{overflow-x:auto;min-width:0;margin:12px 0}.approved-table table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:13px}.approved-table th,.approved-table td{padding:10px 12px;white-space:normal;overflow-wrap:anywhere;vertical-align:top;border:1px solid #d7e1eb;line-height:1.8}.approved-table th{background:#eaf0f7;color:#315371}
+.approved-section th:first-child{width:21%}.approved-section th:nth-child(2),.approved-section th:nth-child(3),.approved-section th:nth-child(4){width:12%}.approved-section th:last-child{width:43%}
+.approved-mainlines{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}.approved-mainline{padding:18px;border:1px solid #cddbe9;border-top:3px solid #527da2;background:#fafcfe;min-width:0}.approved-mainline h4{margin:0 0 10px;font-size:19px;color:#315371}.approved-mainline p,.approved-research>p{font-size:14px;line-height:1.9;overflow-wrap:anywhere}.approved-badges span{display:inline-block;background:#eaf0f7;color:#315371;margin:0 7px 7px 0;padding:5px 9px;font-size:12px}
+.approved-mainline details,.approved-detail{margin:14px 0;padding:10px;background:#f0f5fa}.approved-mainline summary,.approved-detail summary{cursor:pointer;color:#416d95}.approved-gap{font-size:12px;line-height:1.8;color:#946c36;background:#fcf7e9;padding:8px}
+.approved-environment{margin-top:14px;border-top:1px solid #cddbe9;padding-top:10px}.approved-env-curves .research-spark{width:100%;height:120px}.approved-session .research-features>h2{font-size:15px}.approved-session .research-features{margin:8px 0;padding:8px}.approved-env-curves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#approved-evidence-dialog{max-width:720px;width:80vw;border:1px solid #b9ccdf;padding:20px;color:#294c70}#approved-evidence-dialog::backdrop{background:#0005}
+@media(min-width:1800px){.approved-session .market-index-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:1100px){.approved-session .morning-market-columns{grid-template-columns:minmax(0,1fr)}.approved-session .market-index-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:700px){.approved-table table{min-width:680px}.approved-env-curves,.approved-session .domestic-pulse-grid{grid-template-columns:minmax(0,1fr)}}
+</style><style id="concept-tracker-style">
+.concept-tracker{margin:24px 0;padding:20px;border:1px solid #ccd9e6;background:#f7f9fc;color:#23364d;clear:both;min-width:0;grid-column:1/-1}
+.concept-tracker h2{margin:0 0 8px;font-size:20px;color:#244d78}.concept-tracker .ct-note{font-size:12px;line-height:1.75;color:#617287}
+.ct-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.ct-card{padding:16px;background:#fff;border:1px solid #d8e1ed;min-width:0;border-radius:6px}
+.ct-card h3{margin:0 0 8px;font-size:16px;color:#315371}.ct-badge{display:inline-block;padding:3px 8px;margin:0 5px 5px 0;background:#eaf0f7;font-size:12px;border-radius:4px}
+.ct-card p{font-size:13px;line-height:1.8;margin:8px 0;overflow-wrap:anywhere}.ct-card summary{cursor:pointer;color:#41698e;font-size:12px;padding:8px 0}.ct-card details{margin-top:8px}
+.ct-card table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:12px}.ct-card th,.ct-card td{padding:8px;border-bottom:1px solid #e1e8ef;vertical-align:top;overflow-wrap:anywhere;white-space:normal}.ct-card th{background:#eaf0f7;color:#315371;text-align:left}
+.ct-card .ct-flow{font-variant-numeric:tabular-nums}.ct-gap{color:#92652e}.ct-card a{color:#396b99}.ct-evidence{font-size:12px;background:#f5f7fa;padding:10px;overflow-wrap:anywhere}
+@media(max-width:1000px){.ct-grid{grid-template-columns:1fr}}
+</style></head><body class="profile-finance report-wide approved-session"><header class="report-header"><h1>收盘总结 · 2026-12-11</h1><p class="meta">行情截至 2026-12-11T15:00:00+08:00 · 资讯截至 2026-12-11T15:35:00+08:00 · 收盘复盘</p></header><aside class="approved-quality">行情截至 15:00。通达信云端通道本轮不可用（tdx-local process failed），指数与成交额回落新浪 5 分钟末根；涨跌家数、分布与涨跌停改由 TQLEX 直连横截面（S2，5220/5249）承担，板块等权与成分中位按 268 块逐板自算（S3）；板块资金为东财 15:00 采样（S5，exchange_clock 14:59:00）。资讯 15:35 取回，隔夜美股与韩股、中央经济工作会议扩内需表述均取到原文摘要。 · 外部杀估值 · 内需承接 · 指数全跌而宽度 54.3% · 半导体两日兑现 · 8项口径或缺口，分别列在对应研究卡片与核对说明中。</aside><main><section id="session-market" class="approved-first"><h2>第一屏 · 海外情绪与国内行情</h2><div class="morning-market-columns"><section class="morning-pane overseas-pane"><h2>海外与亚太 · 市场情绪</h2><p class="approved-gap">外盘沿用盘前背景，保留原时段；不标为当前报价。</p><div class="sentiment-grid"><div><h3>美股市场情绪</h3><div class="sentiment-card" data-sentiment-asset="DJI"><h4>道琼斯工业平均</h4><div class="sentiment-quote"><span>49148.59（美东 12-10 收盘）</span><strong class="summary-down">−3.13%</strong></div><span class="mini-chart mini-chart-axes" title="道琼斯工业指数 · 最近完整交易时段 · 昨收=0% · 78个真实点 · 2026-12-10T22:35:00+08:00 至 2026-12-11T05:00:00+08:00"><svg viewBox="0 0 164 78" role="img" aria-label="道琼斯工业指数 · 最近完整交易时段 · 昨收=0% · 78个真实点 · 2026-12-10T22:35:00+08:00 至 2026-12-11T05:00:00+08:00"><line class="mini-grid" x1="35" x2="157" y1="8.00" y2="8.00"/><text x="32" y="11.00" text-anchor="end">+3.5%</text><line class="mini-grid mini-zero" x1="35" x2="157" y1="32.50" y2="32.50" data-zero-pct="0"/><text x="32" y="35.50" text-anchor="end">0%</text><line class="mini-grid" x1="35" x2="157" y1="57.00" y2="57.00"/><text x="32" y="60.00" text-anchor="end">-3.5%</text><line class="mini-grid" x1="35.00" x2="35.00" y1="8" y2="57"/><text x="35.00" y="71" text-anchor="start">22:35</text><line class="mini-grid" x1="95.21" x2="95.21" y1="8" y2="57"/><text x="95.21" y="71" text-anchor="middle">01:45</text><line class="mini-grid" x1="157.00" x2="157.00" y1="8" y2="57"/><text x="157.00" y="71" text-anchor="end">05:00</text><polyline fill="none" stroke="#138263" stroke-width="1.7" points="35.00,39.09 36.58,37.95 38.17,38.69 39.75,39.99 41.34,39.94 42.92,41.25 44.51,44.10 46.09,43.08 47.68,43.58 49.26,44.38 50.84,46.30 52.43,45.81 54.01,46.57 55.60,45.72 57.18,44.38 58.77,45.07 60.35,45.46 61.94,47.69 63.52,47.51 65.10,47.08 66.69,46.81 68.27,47.00 69.86,48.06 71.44,47.99 73.03,47.75 74.61,48.34 76.19,49.00 77.78,49.06 79.36,47.78 80.95,47.95 82.53,47.61 84.12,48.45 85.70,49.01 87.29,49.15 88.87,49.39 90.45,50.17 92.04,49.62 93.62,49.96 95.21,49.94 96.79,50.81 98.38,50.66 99.96,51.44 101.55,51.88 103.13,50.64 104.71,51.60 106.30,50.96 107.88,51.44 109.47,52.16 111.05,52.34 112.64,52.23 114.22,52.14 115.81,52.02 117.39,51.77 118.97,51.59 120.56,51.88 122.14,52.00 123.73,52.63 125.31,52.61 126.90,51.69 128.48,51.44 130.06,50.61 131.65,50.79 133.23,51.61 134.82,51.73 136.40,51.98 137.99,52.32 139.57,52.35 141.16,52.56 142.74,52.47 144.32,52.82 145.91,53.43 147.49,53.48 149.08,52.69 150.66,52.40 152.25,52.80 153.83,53.13 155.42,54.18 157.00,54.39"/></svg></span><p class="sentiment-comment">跌 1586.58 点，近月最大单日跌幅，卖压集中在权重与 AI 硬件</p></div><div class="sentiment-card" data-sentiment-asset="SPX"><h4>标普500</h4><div class="sentiment-quote"><span>7046.57</span><strong class="summary-down">-2.91%</strong></div><span class="mini-chart mini-chart-axes" title="标普500 · 最近完整交易时段 · 昨收=0% · 78个真实点 · 2026-12-10T22:35:00+08:00 至 2026-12-11T05:00:00+08:00"><svg viewBox="0 0 164 78" role="img" aria-label="标普500 · 最近完整交易时段 · 昨收=0% · 78个真实点 · 2026-12-10T22:35:00+08:00 至 2026-12-11T05:00:00+08:00"><line class="mini-grid" x1="35" x2="157" y1="8.00" y2="8.00"/><text x="32" y="11.00" text-anchor="end">+3.0%</text><line class="mini-grid mini-zero" x1="35" x2="157" y1="32.50" y2="32.50" data-zero-pct="0"/><text x="32" y="35.50" text-anchor="end">0%</text><line class="mini-grid" x1="35" x2="157" y1="57.00" y2="57.00"/><text x="32" y="60.00" text-anchor="end">-3.0%</text><line class="mini-grid" x1="35.00" x2="35.00" y1="8" y2="57"/><text x="35.00" y="71" text-anchor="start">22:35</text><line class="mini-grid" x1="95.21" x2="95.21" y1="8" y2="57"/><text x="95.21" y="71" text-anchor="middle">01:45</text><line class="mini-grid" x1="157.00" x2="157.00" y1="8" y2="57"/><text x="157.00" y="71" text-anchor="end">05:00</text><polyline fill="none" stroke="#138263" stroke-width="1.7" points="35.00,36.52 36.58,33.92 38.17,33.78 39.75,35.11 41.34,34.73 42.92,35.56 44.51,39.45 46.09,39.15 47.68,40.04 49.26,42.19 50.84,44.49 52.43,43.64 54.01,45.43 55.60,44.34 57.18,42.63 58.77,42.95 60.35,43.81 61.94,47.07 63.52,47.19 65.10,46.36 66.69,45.56 68.27,45.86 69.86,47.07 71.44,46.78 73.03,46.89 74.61,47.65 76.19,48.92 77.78,49.40 79.36,47.60 80.95,48.17 82.53,47.53 84.12,48.61 85.70,49.24 87.29,49.24 88.87,49.29 90.45,49.84 92.04,49.18 93.62,49.93 95.21,50.06 96.79,51.10 98.38,50.91 99.96,52.03 101.55,52.99 103.13,51.49 104.71,53.11 106.30,52.20 107.88,52.67 109.47,53.72 111.05,54.22 112.64,54.16 114.22,53.68 115.81,53.60 117.39,53.00 118.97,53.12 120.56,53.64 122.14,53.57 123.73,54.46 125.31,54.23 126.90,53.04 128.48,52.80 130.06,51.84 131.65,52.32 133.23,53.46 134.82,53.38 136.40,53.41 137.99,54.22 139.57,54.30 141.16,54.39 142.74,54.53 144.32,54.61 145.91,55.35 147.49,55.16 149.08,53.77 150.66,53.41 152.25,53.90 153.83,54.31 155.42,55.70 157.00,56.23"/></svg></span><p class="sentiment-comment">前一完整交易时段的表现；对A股的影响仍需开盘后的量价与资金验证。</p></div><div class="sentiment-card" data-sentiment-asset="IXIC"><h4>纳斯达克综合</h4><div class="sentiment-quote"><span>23334.34（美东 12-10 收盘）</span><strong class="summary-down">−3.03%</strong></div><span class="mini-chart mini-chart-axes" title="纳斯达克综合指数 · 最近完整交易时段 · 昨收=0% · 78个真实点 · 2026-12-10T22:35:00+08:00 至 2026-12-11T05:00:00+08:00"><svg viewBox="0 0 164 78" role="img" aria-label="纳斯达克综合指数 · 最近完整交易时段 · 昨收=0% · 78个真实点 · 2026-12-10T22:35:00+08:00 至 2026-12-11T05:00:00+08:00"><line class="mini-grid" x1="35" x2="157" y1="8.00" y2="8.00"/><text x="32" y="11.00" text-anchor="end">+3.5%</text><line class="mini-grid mini-zero" x1="35" x2="157" y1="32.50" y2="32.50" data-zero-pct="0"/><text x="32" y="35.50" text-anchor="end">0%</text><line class="mini-grid" x1="35" x2="157" y1="57.00" y2="57.00"/><text x="32" y="60.00" text-anchor="end">-3.5%</text><line class="mini-grid" x1="35.00" x2="35.00" y1="8" y2="57"/><text x="35.00" y="71" text-anchor="start">22:35</text><line class="mini-grid" x1="95.21" x2="95.21" y1="8" y2="57"/><text x="95.21" y="71" text-anchor="middle">01:45</text><line class="mini-grid" x1="157.00" x2="157.00" y1="8" y2="57"/><text x="157.00" y="71" text-anchor="end">05:00</text><polyline fill="none" stroke="#138263" stroke-width="1.7" points="35.00,34.54 36.58,31.62 38.17,30.92 39.75,31.81 41.34,30.82 42.92,31.14 44.51,35.28 46.09,35.37 47.68,36.34 49.26,39.28 50.84,41.34 52.43,40.41 54.01,42.78 55.60,41.61 57.18,40.10 58.77,40.20 60.35,41.09 61.94,44.94 63.52,45.08 65.10,43.83 66.69,42.81 68.27,43.43 69.86,44.48 71.44,44.10 73.03,44.35 74.61,44.84 76.19,46.06 77.78,46.62 79.36,44.84 80.95,45.88 82.53,45.02 84.12,45.89 85.70,46.61 87.29,46.41 88.87,46.38 90.45,46.87 92.04,46.32 93.62,47.34 95.21,47.23 96.79,48.19 98.38,48.08 99.96,49.16 101.55,50.19 103.13,48.79 104.71,50.65 106.30,49.72 107.88,50.23 109.47,51.61 111.05,52.11 112.64,52.12 114.22,51.59 115.81,51.75 117.39,50.62 118.97,51.24 120.56,51.70 122.14,51.46 123.73,52.37 125.31,52.06 126.90,50.95 128.48,50.71 130.06,49.80 131.65,50.28 133.23,51.39 134.82,51.17 136.40,51.05 137.99,52.24 139.57,52.12 141.16,52.10 142.74,52.37 144.32,52.35 145.91,52.98 147.49,52.65 149.08,51.20 150.66,50.80 152.25,51.40 153.83,51.62 155.42,52.99 157.00,53.71"/></svg></span><p class="sentiment-comment">回到 12-04 附近水平</p></div><div class="sentiment-card" data-sentiment-asset="QQQ"><h4>QQQ（纳指 100 ETF）</h4><div class="sentiment-quote"><span>632.60（美东 12-10 收盘）</span><strong class="summary-down">−3.24%</strong></div><span class="mini-chart mini-chart-axes" title="QQQ · 最近完整交易时段 · 昨收=0% · 78个真实点 · 2026-12-10T22:35:00+08:00 至 2026-12-11T05:00:00+08:00"><svg viewBox="0 0 164 78" role="img" aria-label="QQQ · 最近完整交易时段 · 昨收=0% · 78个真实点 · 2026-12-10T22:35:00+08:00 至 2026-12-11T05:00:00+08:00"><line class="mini-grid" x1="35" x2="157" y1="8.00" y2="8.00"/><text x="32" y="11.00" text-anchor="end">+3.5%</text><line class="mini-grid mini-zero" x1="35" x2="157" y1="32.50" y2="32.50" data-zero-pct="0"/><text x="32" y="35.50" text-anchor="end">0%</text><line class="mini-grid" x1="35" x2="157" y1="57.00" y2="57.00"/><text x="32" y="60.00" text-anchor="end">-3.5%</text><line class="mini-grid" x1="35.00" x2="35.00" y1="8" y2="57"/><text x="35.00" y="71" text-anchor="start">22:35</text><line class="mini-grid" x1="95.21" x2="95.21" y1="8" y2="57"/><text x="95.21" y="71" text-anchor="middle">01:45</text><line class="mini-grid" x1="157.00" x2="157.00" y1="8" y2="57"/><text x="157.00" y="71" text-anchor="end">05:00</text><polyline fill="none" stroke="#138263" stroke-width="1.7" points="35.00,35.47 36.58,31.62 38.17,30.74 39.75,32.11 41.34,31.37 42.92,31.26 44.51,35.93 46.09,36.13 47.68,37.84 49.26,40.79 50.84,43.20 52.43,42.20 54.01,44.27 55.60,42.92 57.18,40.80 58.77,41.15 60.35,42.04 61.94,46.10 63.52,46.23 65.10,45.13 66.69,43.98 68.27,44.10 69.86,45.52 71.44,44.95 73.03,45.18 74.61,45.47 76.19,47.18 77.78,47.78 79.36,45.77 80.95,46.88 82.53,46.07 84.12,47.17 85.70,47.68 87.29,47.58 88.87,47.49 90.45,47.89 92.04,47.23 93.62,48.17 95.21,48.23 96.79,49.21 98.38,48.91 99.96,50.18 101.55,51.45 103.13,49.93 104.71,51.85 106.30,50.90 107.88,51.21 109.47,52.71 111.05,53.24 112.64,53.20 114.22,52.71 115.81,52.55 117.39,51.77 118.97,52.49 120.56,52.94 122.14,52.60 123.73,53.52 125.31,53.37 126.90,52.00 128.48,52.02 130.06,50.98 131.65,51.35 133.23,52.50 134.82,52.06 136.40,52.04 137.99,53.09 139.57,53.17 141.16,52.87 142.74,53.09 144.32,53.17 145.91,53.97 147.49,53.28 149.08,51.75 150.66,51.58 152.25,52.12 153.83,52.57 155.42,54.39 157.00,55.21"/></svg></span><p class="sentiment-comment">ETF 跌幅大于指数，卖压集中在大型科技</p></div><div class="sentiment-card" data-sentiment-asset="SPY"><h4>SPY</h4><div class="sentiment-quote"><span>703.50</span><strong class="summary-down">-2.92%</strong></div><span class="mini-chart mini-chart-axes" title="SPY · 最近完整交易时段 · 昨收=0% · 78个真实点 · 2026-12-10T22:35:00+08:00 至 2026-12-11T05:00:00+08:00"><svg viewBox="0 0 164 78" role="img" aria-label="SPY · 最近完整交易时段 · 昨收=0% · 78个真实点 · 2026-12-10T22:35:00+08:00 至 2026-12-11T05:00:00+08:00"><line class="mini-grid" x1="35" x2="157" y1="8.00" y2="8.00"/><text x="32" y="11.00" text-anchor="end">+3.0%</text><line class="mini-grid mini-zero" x1="35" x2="157" y1="32.50" y2="32.50" data-zero-pct="0"/><text x="32" y="35.50" text-anchor="end">0%</text><line class="mini-grid" x1="35" x2="157" y1="57.00" y2="57.00"/><text x="32" y="60.00" text-anchor="end">-3.0%</text><line class="mini-grid" x1="35.00" x2="35.00" y1="8" y2="57"/><text x="35.00" y="71" text-anchor="start">22:35</text><line class="mini-grid" x1="95.21" x2="95.21" y1="8" y2="57"/><text x="95.21" y="71" text-anchor="middle">01:45</text><line class="mini-grid" x1="157.00" x2="157.00" y1="8" y2="57"/><text x="157.00" y="71" text-anchor="end">05:00</text><polyline fill="none" stroke="#138263" stroke-width="1.7" points="35.00,36.47 36.58,33.92 38.17,33.77 39.75,35.18 41.34,35.02 42.92,35.48 44.51,39.51 46.09,39.00 47.68,40.04 49.26,42.08 50.84,44.53 52.43,43.84 54.01,45.49 55.60,44.47 57.18,42.60 58.77,42.99 60.35,43.87 61.94,47.15 63.52,47.16 65.10,46.46 66.69,45.62 68.27,45.69 69.86,47.13 71.44,46.90 73.03,46.97 74.61,47.41 76.19,49.02 77.78,49.34 79.36,47.68 80.95,48.24 82.53,47.54 84.12,48.74 85.70,49.28 87.29,49.25 88.87,49.29 90.45,49.88 92.04,49.13 93.62,49.87 95.21,50.12 96.79,51.10 98.38,50.87 99.96,51.99 101.55,52.88 103.13,51.39 104.71,53.05 106.30,52.19 107.88,52.62 109.47,53.73 111.05,54.21 112.64,54.09 114.22,53.70 115.81,53.39 117.39,52.93 118.97,53.21 120.56,53.64 122.14,53.52 123.73,54.39 125.31,54.24 126.90,52.82 128.48,52.72 130.06,51.82 131.65,52.36 133.23,53.51 134.82,53.37 136.40,53.47 137.99,54.19 139.57,54.31 141.16,54.27 142.74,54.41 144.32,54.47 145.91,55.41 147.49,55.03 149.08,53.65 150.66,53.44 152.25,53.72 153.83,54.40 155.42,55.66 157.00,56.31"/></svg></span><p class="sentiment-comment">前一完整交易时段的表现；对A股的影响仍需开盘后的量价与资金验证。</p></div><div class="sentiment-card" data-sentiment-asset="IWM"><h4>IWM（罗素 2000 ETF）</h4><div class="sentiment-quote"><span>264.13（美东 12-10 收盘）</span><strong class="summary-down">−3.05%</strong></div><span class="mini-chart mini-chart-axes" title="IWM · 最近完整交易时段 · 昨收=0% · 78个真实点 · 2026-12-10T22:35:00+08:00 至 2026-12-11T05:00:00+08:00"><svg viewBox="0 0 164 78" role="img" aria-label="IWM · 最近完整交易时段 · 昨收=0% · 78个真实点 · 2026-12-10T22:35:00+08:00 至 2026-12-11T05:00:00+08:00"><line class="mini-grid" x1="35" x2="157" y1="8.00" y2="8.00"/><text x="32" y="11.00" text-anchor="end">+3.5%</text><line class="mini-grid mini-zero" x1="35" x2="157" y1="32.50" y2="32.50" data-zero-pct="0"/><text x="32" y="35.50" text-anchor="end">0%</text><line class="mini-grid" x1="35" x2="157" y1="57.00" y2="57.00"/><text x="32" y="60.00" text-anchor="end">-3.5%</text><line class="mini-grid" x1="35.00" x2="35.00" y1="8" y2="57"/><text x="35.00" y="71" text-anchor="start">22:35</text><line class="mini-grid" x1="95.21" x2="95.21" y1="8" y2="57"/><text x="95.21" y="71" text-anchor="middle">01:45</text><line class="mini-grid" x1="157.00" x2="157.00" y1="8" y2="57"/><text x="157.00" y="71" text-anchor="end">05:00</text><polyline fill="none" stroke="#138263" stroke-width="1.7" points="35.00,40.08 36.58,39.49 38.17,39.67 39.75,41.13 41.34,40.62 42.92,41.13 44.51,44.32 46.09,42.46 47.68,42.62 49.26,44.11 50.84,46.32 52.43,46.27 54.01,47.30 55.60,46.37 57.18,44.45 58.77,44.50 60.35,44.92 61.94,47.48 63.52,46.89 65.10,46.44 66.69,45.58 68.27,45.91 69.86,47.35 71.44,47.50 73.03,47.07 74.61,47.09 76.19,48.22 77.78,48.10 79.36,45.60 80.95,45.35 82.53,45.50 84.12,46.68 85.70,47.23 87.29,47.50 88.87,47.66 90.45,48.03 92.04,47.71 93.62,47.86 95.21,47.93 96.79,48.84 98.38,48.66 99.96,48.96 101.55,49.80 103.13,48.67 104.71,49.74 106.30,49.39 107.88,49.79 109.47,50.95 111.05,51.59 112.64,51.59 114.22,51.36 115.81,51.18 117.39,51.27 118.97,51.20 120.56,51.35 122.14,51.15 123.73,51.71 125.31,52.17 126.90,51.13 128.48,51.28 130.06,50.66 131.65,50.88 133.23,51.41 134.82,51.49 136.40,51.33 137.99,51.62 139.57,52.10 141.16,52.23 142.74,52.62 144.32,52.75 145.91,53.16 147.49,53.03 149.08,52.08 150.66,51.54 152.25,52.00 153.83,52.62 155.42,53.21 157.00,53.88"/></svg></span><p class="sentiment-comment">小盘同跌，不是单一大科技杀估值</p></div><div class="sentiment-card sentiment-supplement"><h4>标普 500</h4><div class="sentiment-quote">7046.57（美东 12-10 收盘）<br><strong class="summary-down">−2.91%</strong></div><p class="sentiment-comment">十一大板块普跌，科技与通信设备最弱</p></div><div class="sentiment-card sentiment-supplement"><h4>美元指数</h4><div class="sentiment-quote">105.70（12-11 07:09 读数）<br>隔夜偏强</div><p class="sentiment-comment">加息落地后美元不弱，压制新兴市场估值</p></div></div><div><h3>亚太市场情绪</h3><div class="sentiment-card" data-sentiment-asset="HSI"><h4>恒生指数</h4><div class="sentiment-quote"><span>22424.43（12-10 收盘）</span><strong class="summary-down">−0.08%</strong></div><span class="mini-chart mini-chart-axes" title="恒生指数 · 最近完整交易时段 · 昨收=0% · 70个真实点 · 2026-12-10T09:35:00+08:00 至 2026-12-10T16:10:00+08:00"><svg viewBox="0 0 164 78" role="img" aria-label="恒生指数 · 最近完整交易时段 · 昨收=0% · 70个真实点 · 2026-12-10T09:35:00+08:00 至 2026-12-10T16:10:00+08:00"><line class="mini-grid" x1="35" x2="157" y1="8.00" y2="8.00"/><text x="32" y="11.00" text-anchor="end">+0.5%</text><line class="mini-grid mini-zero" x1="35" x2="157" y1="32.50" y2="32.50" data-zero-pct="0"/><text x="32" y="35.50" text-anchor="end">0%</text><line class="mini-grid" x1="35" x2="157" y1="57.00" y2="57.00"/><text x="32" y="60.00" text-anchor="end">-0.5%</text><line class="mini-grid" x1="35.00" x2="35.00" y1="8" y2="57"/><text x="35.00" y="71" text-anchor="start">09:35</text><line class="mini-grid" x1="98.32" x2="98.32" y1="8" y2="57"/><text x="98.32" y="71" text-anchor="middle">13:00</text><line class="mini-grid" x1="157.00" x2="157.00" y1="8" y2="57"/><text x="157.00" y="71" text-anchor="end">16:10</text><polyline fill="none" stroke="#138263" stroke-width="1.7" points="35.00,45.45 36.54,52.41 38.09,47.91 39.63,44.11 41.18,35.71 42.72,31.72 44.27,16.77 45.81,25.98 47.35,23.26 48.90,21.00 50.44,22.87 51.99,25.52 53.53,19.31 55.08,25.54 56.62,30.28 58.16,23.41 59.71,18.44 61.25,25.43 62.80,27.33 64.34,25.36 65.89,27.96 67.43,31.45 68.97,31.25 70.52,31.27 72.06,36.71 73.61,35.34 75.15,36.89 76.70,39.39 78.24,39.41 79.78,33.62 81.33,33.31 82.87,33.31 99.86,33.30 101.41,35.57 102.95,31.72 104.49,34.74 106.04,34.45 107.58,34.96 109.13,37.80 110.67,35.10 112.22,37.03 113.76,35.79 115.30,31.62 116.85,30.61 118.39,32.59 119.94,33.64 121.48,33.36 123.03,28.72 124.57,28.40 126.11,28.72 127.66,28.36 129.20,26.98 130.75,25.29 132.29,23.75 133.84,19.11 135.38,16.08 136.92,21.97 138.47,22.21 140.01,22.60 141.56,25.49 143.10,25.49 144.65,27.83 146.19,27.79 147.73,26.68 149.28,25.99 150.82,28.63 152.37,32.04 153.91,33.03 155.46,32.77 157.00,36.62"/></svg></span><p class="sentiment-comment">亚太白天平稳，未反映当晚美股</p></div><div class="sentiment-card" data-sentiment-asset="HSTECH"><h4>恒生科技</h4><div class="sentiment-quote"><span>3549.10（12-10 收盘）</span><strong class="summary-up">+0.74%</strong></div><span class="mini-chart mini-chart-axes" title="恒生科技指数 · 最近完整交易时段 · 昨收=0% · 70个真实点 · 2026-12-10T09:35:00+08:00 至 2026-12-10T16:10:00+08:00"><svg viewBox="0 0 164 78" role="img" aria-label="恒生科技指数 · 最近完整交易时段 · 昨收=0% · 70个真实点 · 2026-12-10T09:35:00+08:00 至 2026-12-10T16:10:00+08:00"><line class="mini-grid" x1="35" x2="157" y1="8.00" y2="8.00"/><text x="32" y="11.00" text-anchor="end">+2.5%</text><line class="mini-grid mini-zero" x1="35" x2="157" y1="32.50" y2="32.50" data-zero-pct="0"/><text x="32" y="35.50" text-anchor="end">0%</text><line class="mini-grid" x1="35" x2="157" y1="57.00" y2="57.00"/><text x="32" y="60.00" text-anchor="end">-2.5%</text><line class="mini-grid" x1="35.00" x2="35.00" y1="8" y2="57"/><text x="35.00" y="71" text-anchor="start">09:35</text><line class="mini-grid" x1="98.32" x2="98.32" y1="8" y2="57"/><text x="98.32" y="71" text-anchor="middle">13:00</text><line class="mini-grid" x1="157.00" x2="157.00" y1="8" y2="57"/><text x="157.00" y="71" text-anchor="end">16:10</text><polyline fill="none" stroke="#d83246" stroke-width="1.7" points="35.00,31.91 36.54,33.34 38.09,34.05 39.63,33.26 41.18,28.84 42.72,25.02 44.27,21.90 45.81,23.54 47.35,22.91 48.90,20.79 50.44,21.26 51.99,20.17 53.53,17.68 55.08,20.52 56.62,20.21 58.16,15.89 59.71,10.30 61.25,14.77 62.80,16.33 64.34,14.43 65.89,17.24 67.43,19.01 68.97,18.53 70.52,18.52 72.06,19.85 73.61,19.73 75.15,20.86 76.70,22.25 78.24,21.67 79.78,19.43 81.33,19.32 82.87,19.32 99.86,20.24 101.41,22.75 102.95,20.27 104.49,21.86 106.04,21.04 107.58,23.49 109.13,25.24 110.67,24.08 112.22,25.29 113.76,25.01 115.30,23.04 116.85,23.31 118.39,25.31 119.94,25.76 121.48,26.17 123.03,23.97 124.57,22.85 126.11,23.10 127.66,23.24 129.20,23.24 130.75,22.68 132.29,22.09 133.84,20.62 135.38,20.07 136.92,21.41 138.47,21.42 140.01,21.54 141.56,22.58 143.10,22.21 144.65,22.39 146.19,23.03 147.73,22.88 149.28,22.49 150.82,23.75 152.37,24.23 153.91,24.38 155.46,24.31 157.00,25.25"/></svg></span><small class="sentiment-data-time">Yahoo Finance Chart · 至12-10 16:10</small><p class="sentiment-comment">港股科技逆势收涨，与当晚纳指方向相反</p></div><div class="sentiment-card" data-sentiment-asset="N225"><h4>日经 225</h4><div class="sentiment-quote"><span>59814.04（12-10 收盘）</span><strong class="summary-up">+0.88%</strong></div><span class="mini-chart mini-chart-axes" title="日经225 · 最近完整交易时段 · 昨收=0% · 68个真实点 · 2026-12-10T08:05:00+08:00 至 2026-12-10T14:30:00+08:00"><svg viewBox="0 0 164 78" role="img" aria-label="日经225 · 最近完整交易时段 · 昨收=0% · 68个真实点 · 2026-12-10T08:05:00+08:00 至 2026-12-10T14:30:00+08:00"><line class="mini-grid" x1="35" x2="157" y1="8.00" y2="8.00"/><text x="32" y="11.00" text-anchor="end">+2.0%</text><line class="mini-grid mini-zero" x1="35" x2="157" y1="32.50" y2="32.50" data-zero-pct="0"/><text x="32" y="35.50" text-anchor="end">0%</text><line class="mini-grid" x1="35" x2="157" y1="57.00" y2="57.00"/><text x="32" y="60.00" text-anchor="end">-2.0%</text><line class="mini-grid" x1="35.00" x2="35.00" y1="8" y2="57"/><text x="35.00" y="71" text-anchor="start">08:05</text><line class="mini-grid" x1="95.21" x2="95.21" y1="8" y2="57"/><text x="95.21" y="71" text-anchor="middle">11:15</text><line class="mini-grid" x1="157.00" x2="157.00" y1="8" y2="57"/><text x="157.00" y="71" text-anchor="end">14:30</text><polyline fill="none" stroke="#d83246" stroke-width="1.7" points="35.00,17.47 36.58,12.53 38.17,10.22 39.75,10.04 41.34,14.99 42.92,12.57 44.51,13.19 46.09,12.16 47.68,14.52 49.26,16.42 50.84,18.64 52.43,20.05 54.01,23.67 55.60,21.15 57.18,25.71 58.77,25.32 60.35,23.11 61.94,23.89 63.52,24.77 65.10,27.17 66.69,29.34 68.27,32.63 69.86,31.64 71.44,28.60 73.03,26.47 74.61,27.13 76.19,25.25 77.78,24.56 79.36,25.72 80.95,25.19 82.53,25.41 84.12,25.41 101.55,20.09 103.13,20.71 104.71,19.84 106.30,20.74 107.88,20.95 109.47,20.78 111.05,20.24 112.64,21.03 114.22,20.35 115.81,20.58 117.39,20.06 118.97,19.25 120.56,17.78 122.14,18.11 123.73,17.86 125.31,17.73 126.90,19.18 128.48,20.25 130.06,22.04 131.65,23.33 133.23,23.30 134.82,22.63 136.40,20.08 137.99,21.14 139.57,22.97 141.16,21.48 142.74,21.88 144.32,21.50 145.91,19.66 147.49,19.21 149.08,20.11 150.66,20.86 152.25,21.73 153.83,20.23 155.42,21.31 157.00,21.75"/></svg></span><p class="sentiment-comment">日股白天走强，同样早于美股下跌</p></div><div class="sentiment-card" data-sentiment-asset="KS11"><h4>韩国 KOSPI</h4><div class="sentiment-quote"><span>5351.09（12-10 收盘）</span><strong class="summary-up">+1.76%</strong></div><span class="mini-chart mini-chart-axes" title="韩国KOSPI · 最近完整交易时段 · 昨收=0% · 72个真实点 · 2026-12-10T08:05:00+08:00 至 2026-12-10T14:00:00+08:00"><svg viewBox="0 0 164 78" role="img" aria-label="韩国KOSPI · 最近完整交易时段 · 昨收=0% · 72个真实点 · 2026-12-10T08:05:00+08:00 至 2026-12-10T14:00:00+08:00"><line class="mini-grid" x1="35" x2="157" y1="8.00" y2="8.00"/><text x="32" y="11.00" text-anchor="end">+3.5%</text><line class="mini-grid mini-zero" x1="35" x2="157" y1="32.50" y2="32.50" data-zero-pct="0"/><text x="32" y="35.50" text-anchor="end">0%</text><line class="mini-grid" x1="35" x2="157" y1="57.00" y2="57.00"/><text x="32" y="60.00" text-anchor="end">-3.5%</text><line class="mini-grid" x1="35.00" x2="35.00" y1="8" y2="57"/><text x="35.00" y="71" text-anchor="start">08:05</text><line class="mini-grid" x1="95.14" x2="95.14" y1="8" y2="57"/><text x="95.14" y="71" text-anchor="middle">11:00</text><line class="mini-grid" x1="157.00" x2="157.00" y1="8" y2="57"/><text x="157.00" y="71" text-anchor="end">14:00</text><polyline fill="none" stroke="#d83246" stroke-width="1.7" points="35.00,10.71 36.72,8.01 38.44,12.19 40.15,14.06 41.87,17.87 43.59,16.01 45.31,16.30 47.03,15.15 48.75,16.33 50.46,15.53 52.18,17.00 53.90,19.24 55.62,20.28 57.34,19.03 59.06,22.76 60.77,21.77 62.49,19.59 64.21,20.24 65.93,20.03 67.65,21.98 69.37,24.32 71.08,26.82 72.80,26.30 74.52,22.71 76.24,21.90 77.96,23.19 79.68,20.48 81.39,18.93 83.11,19.77 84.83,19.56 86.55,18.50 88.27,19.26 89.99,18.37 91.70,18.96 93.42,16.84 95.14,17.90 96.86,17.59 98.58,17.53 100.30,18.38 102.01,18.72 103.73,17.28 105.45,17.13 107.17,16.81 108.89,16.97 110.61,16.25 112.32,16.68 114.04,16.79 115.76,16.59 117.48,16.36 119.20,18.95 120.92,18.18 122.63,18.19 124.35,17.48 126.07,17.02 127.79,16.48 129.51,16.66 131.23,15.81 132.94,15.68 134.66,15.97 136.38,17.06 138.10,18.09 139.82,20.16 141.54,19.52 143.25,18.95 144.97,16.86 146.69,17.40 148.41,18.48 150.13,18.51 151.85,19.20 153.56,18.71 155.28,18.17 157.00,20.15"/></svg></span><p class="sentiment-comment">存储权重市场收涨，晚间才被美股存储股拖累</p></div></div></div><h3>汇率与大宗商品</h3><div class="sentiment-macro-grid"><div class="sentiment-card" data-sentiment-asset="CNH"><h4>离岸人民币 USD/CNH</h4><div class="sentiment-quote"><span>6.6832（12-11 07:35 读数）</span>早间读数</div><span class="mini-chart mini-chart-axes" title="离岸人民币 USD/CNH · 隔夜24小时 · 缺昨收，显示价格轴 · 288个真实点 · 2026-12-10T07:40:00+08:00 至 2026-12-11T07:35:00+08:00"><svg viewBox="0 0 164 78" role="img" aria-label="离岸人民币 USD/CNH · 隔夜24小时 · 缺昨收，显示价格轴 · 288个真实点 · 2026-12-10T07:40:00+08:00 至 2026-12-11T07:35:00+08:00"><line class="mini-grid" x1="35" x2="157" y1="8.00" y2="8.00"/><text x="32" y="11.00" text-anchor="end">6.69</text><line class="mini-grid" x1="35" x2="157" y1="57.00" y2="57.00"/><text x="32" y="60.00" text-anchor="end">6.67</text><line class="mini-grid" x1="35.00" x2="35.00" y1="8" y2="57"/><text x="35.00" y="71" text-anchor="start">07:40</text><line class="mini-grid" x1="95.36" x2="95.36" y1="8" y2="57"/><text x="95.36" y="71" text-anchor="middle">19:30</text><line class="mini-grid" x1="157.00" x2="157.00" y1="8" y2="57"/><text x="157.00" y="71" text-anchor="end">07:35</text><polyline fill="none" stroke="#d83246" stroke-width="1.7" points="35.00,42.64 35.43,42.88 35.85,42.88 36.28,44.70 36.70,42.99 37.13,42.52 37.55,42.14 37.98,41.61 38.40,40.67 38.83,42.93 39.25,41.52 39.68,40.11 40.10,41.52 40.53,40.11 40.95,39.73 41.38,43.05 41.80,43.82 42.23,44.02 42.65,44.55 43.08,45.14 43.50,50.94 43.93,49.82 44.35,47.65 44.78,44.88 45.20,43.20 45.63,45.02 46.05,49.85 46.48,51.12 46.90,51.35 47.33,50.65 47.75,50.29 48.18,45.05 48.60,45.88 49.03,46.32 49.45,47.56 49.88,47.47 50.30,46.35 50.73,46.03 51.15,47.09 51.58,50.44 52.00,50.41 52.43,48.09 52.85,50.44 53.28,50.71 53.70,50.91 54.13,49.09 54.55,50.62 54.98,49.85 55.40,50.38 55.83,49.71 56.25,49.71 56.68,49.47 57.10,49.94 57.53,48.38 57.95,50.77 58.38,48.23 58.80,48.76 59.23,46.91 59.66,48.59 60.08,46.53 60.51,49.12 60.93,47.38 61.36,47.97 61.78,46.44 62.21,46.64 62.63,48.68 63.06,49.06 63.48,47.53 63.91,46.85 64.33,46.85 64.76,46.94 65.18,46.70 65.61,46.94 66.03,48.26 66.46,47.82 66.88,48.97 67.31,46.14 67.73,47.32 68.16,48.85 68.58,49.41 69.01,47.44 69.43,49.76 69.86,49.53 70.28,48.17 70.71,48.29 71.13,48.15 71.56,48.91 71.98,49.47 72.41,49.76 72.83,49.91 73.26,47.88 73.68,48.94 74.11,49.26 74.53,52.50 74.96,53.62 75.38,51.47 75.81,51.50 76.23,49.53 76.66,51.12 77.08,49.85 77.51,51.06 77.93,50.15 78.36,49.32 78.78,48.38 79.21,46.59 79.63,46.32 80.06,48.94 80.48,42.93 80.91,40.46 81.33,39.49 81.76,41.32 82.18,40.08 82.61,40.17 83.03,41.32 83.46,41.85 83.89,41.85 84.31,42.46 84.74,43.73 85.16,43.85 85.59,43.67 86.01,44.82 86.44,41.49 86.86,39.73 87.29,40.40 87.71,43.14 88.14,41.02 88.56,43.88 88.99,42.20 89.41,45.44 89.84,42.82 90.26,43.96 90.69,42.82 91.11,44.17 91.54,43.55 91.96,43.32 92.39,42.99 92.81,44.38 93.24,45.35 93.66,45.17 94.09,46.88 94.51,44.85 94.94,43.99 95.36,43.58 95.79,43.11 96.21,44.11 96.64,46.11 97.06,44.23 97.49,44.50 97.91,43.17 98.34,43.94 98.76,43.67 99.19,43.99 99.61,44.20 100.04,44.91 100.46,46.03 100.89,45.82 101.31,47.29 101.74,47.41 102.16,44.88 102.59,44.14 103.01,42.17 103.44,43.23 103.86,45.32 104.29,43.76 104.71,41.82 105.14,44.94 105.56,45.08 105.99,37.22 106.41,36.72 106.84,36.78 107.26,35.96 107.69,36.49 108.11,33.22 108.54,25.77 108.97,27.39 109.39,26.42 109.82,27.98 110.24,29.98 110.67,30.43 111.09,30.04 111.52,21.18 111.94,25.16 112.37,26.36 112.79,26.80 113.22,21.06 113.64,22.86 114.07,21.39 114.49,23.01 114.92,24.48 115.34,24.39 115.77,25.51 116.19,24.51 116.62,26.83 117.04,27.36 117.47,27.16 117.89,24.27 118.32,23.86 118.74,25.45 119.17,26.27 119.59,27.33 120.02,25.57 120.44,24.74 120.87,24.24 121.29,23.13 121.72,27.42 122.14,27.07 122.57,26.92 122.99,28.86 123.42,28.16 123.84,27.33 124.27,27.36 124.69,25.57 125.12,25.74 125.54,23.86 125.97,22.65 126.39,20.56 126.82,22.45 127.24,22.68 127.67,22.30 128.09,25.27 128.52,24.33 128.94,22.92 129.37,23.10 129.79,23.18 130.22,24.92 130.64,21.45 131.07,22.12 131.49,23.30 131.92,20.92 132.34,21.51 132.77,18.89 133.20,18.27 133.62,17.15 134.05,18.09 134.47,18.15 134.90,15.80 135.32,13.47 135.75,16.53 136.17,14.59 136.60,15.03 137.02,13.88 137.45,11.88 137.87,11.94 138.30,15.09 138.72,14.23 139.15,13.35 139.57,13.47 140.00,14.38 140.42,12.29 140.85,14.38 141.27,13.41 141.70,12.85 142.12,13.38 142.55,13.35 142.97,13.47 143.40,11.38 143.82,11.53 144.25,12.06 144.67,12.35 145.10,15.41 145.52,13.35 145.95,13.38 146.37,15.24 146.80,16.21 147.22,15.32 147.65,15.44 148.07,17.27 148.50,17.18 148.92,17.47 149.35,18.94 149.77,18.94 150.20,18.68 150.62,17.56 151.05,17.80 151.47,17.94 151.90,18.00 152.32,18.18 152.75,18.36 153.17,18.15 153.60,18.03 154.02,17.94 154.45,17.35 154.87,16.32 155.30,15.59 155.72,14.68 156.15,15.62 156.57,14.59 157.00,14.71"/></svg><small>隔夜24小时 · 缺昨收：价格轴</small></span><small class="sentiment-data-time">Yahoo Finance Chart · 至12-11 07:35</small><p class="sentiment-comment">数值上行代表人民币走弱；断点读数不等同收盘</p></div><div class="sentiment-card" data-sentiment-asset="BRENT"><h4>布伦特原油</h4><div class="sentiment-quote"><span>89.53 美元（12-11 07:11 读数）</span>隔夜走平</div><span class="mini-chart mini-chart-axes" title="布伦特原油期货 · 隔夜24小时 · 缺昨收，显示价格轴 · 247个真实点 · 2026-12-10T07:55:00+08:00 至 2026-12-11T07:11:56+08:00"><svg viewBox="0 0 164 78" role="img" aria-label="布伦特原油期货 · 隔夜24小时 · 缺昨收，显示价格轴 · 247个真实点 · 2026-12-10T07:55:00+08:00 至 2026-12-11T07:11:56+08:00"><line class="mini-grid" x1="35" x2="157" y1="8.00" y2="8.00"/><text x="32" y="11.00" text-anchor="end">91.12</text><line class="mini-grid" x1="35" x2="157" y1="57.00" y2="57.00"/><text x="32" y="60.00" text-anchor="end">86.77</text><line class="mini-grid" x1="35.00" x2="35.00" y1="8" y2="57"/><text x="35.00" y="71" text-anchor="start">07:55</text><line class="mini-grid" x1="95.70" x2="95.70" y1="8" y2="57"/><text x="95.70" y="71" text-anchor="middle">19:30</text><line class="mini-grid" x1="157.00" x2="157.00" y1="8" y2="57"/><text x="157.00" y="71" text-anchor="end">07:11</text><polyline fill="none" stroke="#d83246" stroke-width="1.7" points="35.00,40.89 35.87,41.00 36.31,41.00 36.75,40.89 38.06,42.69 38.49,41.46 40.24,42.58 41.11,45.74 41.55,45.06 41.99,46.64 42.42,47.20 42.86,46.97 43.30,50.24 43.73,50.47 44.17,52.61 44.61,53.40 45.04,53.62 45.48,50.92 45.92,49.00 46.35,47.09 46.79,47.54 47.23,46.07 47.66,46.07 48.10,48.21 48.97,47.54 49.41,48.78 49.85,48.89 51.59,47.88 52.03,47.09 52.47,48.55 52.90,48.21 53.34,47.88 53.78,47.65 54.21,47.20 54.65,46.75 55.09,46.07 55.52,45.06 56.83,45.85 57.71,46.52 58.14,45.96 59.45,45.51 60.33,43.14 60.76,43.93 61.64,43.48 62.07,44.72 62.51,44.38 62.95,44.83 63.38,43.26 63.82,44.05 64.26,44.95 64.69,45.62 65.13,44.83 65.57,45.06 66.44,43.48 66.88,43.71 67.31,43.37 67.75,44.05 68.19,43.60 68.62,43.93 69.50,42.92 69.93,43.60 70.37,43.37 70.81,43.93 71.24,43.48 71.68,41.57 72.12,42.58 72.55,42.13 73.86,44.83 74.30,45.51 74.74,46.52 75.17,46.19 75.61,46.07 76.05,45.62 76.48,43.37 76.92,43.82 77.36,42.02 77.79,44.38 78.23,44.72 78.67,49.11 79.10,49.11 79.54,48.10 79.98,49.34 80.41,26.59 80.85,22.87 81.29,22.87 81.72,25.69 82.16,25.01 82.60,26.47 83.03,26.14 83.47,26.92 83.91,27.15 84.34,26.81 84.78,23.43 85.22,21.29 85.65,21.74 86.09,21.07 86.53,21.63 86.96,22.08 87.40,20.95 87.84,18.93 88.27,16.45 88.71,17.57 89.15,17.24 89.58,16.11 90.02,15.77 90.46,16.34 90.89,19.15 91.33,17.80 91.77,19.71 92.20,21.86 92.64,20.84 93.08,22.19 93.51,20.95 93.95,21.86 94.39,21.29 94.82,20.50 95.26,20.50 95.70,20.73 96.13,20.84 96.57,22.31 97.01,21.97 97.44,21.29 97.88,20.28 98.32,19.38 98.75,19.15 99.19,19.04 99.63,17.46 100.06,17.80 100.50,18.59 100.94,19.49 101.37,17.91 101.81,18.03 102.25,18.25 102.68,17.80 103.12,17.46 103.56,18.48 103.99,17.01 104.43,16.90 104.87,14.76 105.30,11.38 105.74,13.18 106.18,13.18 106.61,13.86 107.05,15.21 107.49,16.45 107.92,18.59 108.36,17.01 108.80,17.80 109.23,15.55 109.67,15.55 110.11,16.34 110.54,15.55 110.98,15.10 111.42,15.43 111.85,13.29 112.29,12.51 112.73,15.21 113.16,15.43 113.60,13.52 114.04,15.43 114.47,18.14 114.91,17.69 115.35,17.46 115.78,19.38 116.22,21.07 116.66,20.62 117.09,23.54 117.53,22.98 117.97,23.66 118.40,24.56 118.84,27.04 119.28,27.37 119.71,26.70 120.15,27.37 120.59,24.11 121.02,24.22 121.46,25.80 121.90,26.47 122.33,25.80 122.77,25.57 123.21,26.14 123.64,25.69 124.08,22.64 124.52,22.98 124.95,20.05 125.39,19.60 125.83,19.83 126.26,19.04 126.70,18.03 127.14,18.59 127.57,18.70 128.01,20.05 128.45,21.07 128.88,21.97 129.32,22.31 129.76,23.21 130.19,20.50 130.63,21.18 131.07,22.53 131.50,22.98 131.94,23.77 132.38,23.09 132.81,21.74 133.25,21.74 133.69,21.29 134.12,21.52 134.56,20.95 135.00,21.18 135.43,18.48 135.87,18.93 136.31,19.04 136.74,18.59 137.18,19.49 137.62,18.25 138.05,21.29 138.49,22.31 138.93,22.19 139.36,21.97 139.80,21.29 140.24,21.40 140.67,21.97 141.11,21.86 141.55,21.40 141.98,20.62 142.42,21.29 142.86,21.74 143.29,21.29 143.73,22.08 144.17,22.42 144.60,22.76 145.04,24.11 145.48,24.11 145.91,24.78 146.35,24.00 146.79,23.54 147.22,24.11 147.66,23.88 148.10,23.77 148.53,24.45 148.97,24.67 149.41,25.57 149.84,25.35 150.28,24.56 150.72,25.23 156.39,26.92 156.83,26.81 157.00,25.91"/></svg><small>隔夜24小时 · 缺昨收：价格轴</small></span><small class="sentiment-data-time">Yahoo Finance Chart · 至12-11 07:11</small><p class="sentiment-comment">商品未跟随股市下跌，不是全面 risk-off</p></div><div class="sentiment-card" data-sentiment-asset="GOLD"><h4>COMEX 黄金</h4><div class="sentiment-quote"><span>3704.60 美元（12-11 07:30 读数）</span>隔夜走强</div><span class="mini-chart mini-chart-axes" title="黄金 · 隔夜24小时 · 缺昨收，显示价格轴 · 276个真实点 · 2026-12-10T07:40:00+08:00 至 2026-12-11T07:30:24+08:00"><svg viewBox="0 0 164 78" role="img" aria-label="黄金 · 隔夜24小时 · 缺昨收，显示价格轴 · 276个真实点 · 2026-12-10T07:40:00+08:00 至 2026-12-11T07:30:24+08:00"><line class="mini-grid" x1="35" x2="157" y1="8.00" y2="8.00"/><text x="32" y="11.00" text-anchor="end">3875.28</text><line class="mini-grid" x1="35" x2="157" y1="57.00" y2="57.00"/><text x="32" y="60.00" text-anchor="end">3691.42</text><line class="mini-grid" x1="35.00" x2="35.00" y1="8" y2="57"/><text x="35.00" y="71" text-anchor="start">07:40</text><line class="mini-grid" x1="95.56" x2="95.56" y1="8" y2="57"/><text x="95.56" y="71" text-anchor="middle">19:30</text><line class="mini-grid" x1="157.00" x2="157.00" y1="8" y2="57"/><text x="157.00" y="71" text-anchor="end">07:30</text><polyline fill="none" stroke="#138263" stroke-width="1.7" points="35.00,11.38 35.43,11.81 35.85,12.42 36.28,13.99 36.71,15.46 37.13,15.11 37.56,16.52 37.99,16.98 38.41,17.70 38.84,18.18 39.26,17.03 39.69,15.80 40.12,15.54 40.54,17.32 40.97,17.00 41.40,17.40 41.82,17.35 42.25,19.51 42.68,20.97 43.10,24.46 43.53,26.81 43.96,25.85 44.38,24.17 44.81,26.22 45.23,27.93 45.66,33.21 46.09,32.62 46.51,31.69 46.94,32.19 47.37,32.57 47.79,31.93 48.22,32.70 48.65,32.51 49.07,32.14 49.50,31.10 49.93,30.22 50.35,28.81 50.78,28.65 51.21,29.32 51.63,25.16 52.06,26.86 52.48,26.97 52.91,26.28 53.34,26.81 53.76,26.17 54.19,26.78 54.62,24.84 55.04,26.44 55.47,26.20 55.90,25.80 56.32,26.94 56.75,27.85 57.18,27.77 57.60,27.48 58.03,26.14 58.45,26.06 58.88,25.74 59.31,25.56 59.73,25.96 60.16,25.45 60.59,24.52 61.01,24.73 61.44,22.12 61.87,21.67 62.29,23.05 62.72,22.55 63.15,22.41 63.57,22.65 64.00,22.52 64.43,22.04 64.85,21.80 65.28,24.86 65.70,25.45 66.13,26.36 66.56,27.53 66.98,26.65 67.41,26.97 67.84,27.66 68.26,29.13 68.69,29.02 69.12,28.70 69.54,28.94 69.97,28.20 70.40,28.33 70.82,28.84 71.25,27.93 71.68,26.78 72.10,26.22 72.53,26.17 72.95,27.48 73.38,27.21 73.81,27.26 74.23,28.68 74.66,28.46 75.09,26.92 75.51,27.53 75.94,28.28 76.37,28.84 76.79,29.48 77.22,30.06 77.65,31.13 78.07,31.39 78.50,33.15 78.92,32.51 79.35,31.31 79.78,31.82 80.20,31.58 80.63,29.32 81.06,30.57 81.48,29.05 81.91,30.25 82.34,30.57 82.76,29.90 83.19,30.83 83.62,31.26 84.04,30.97 84.47,31.74 84.90,32.06 85.32,31.26 85.75,31.55 86.17,32.49 86.60,31.55 87.03,31.05 87.45,32.67 87.88,32.49 88.31,31.55 88.73,29.50 89.16,30.51 89.59,30.35 90.01,29.50 90.44,29.53 90.87,29.90 91.29,30.09 91.72,29.79 92.14,29.08 92.57,28.33 93.00,27.72 93.42,28.65 93.85,27.61 94.28,26.73 94.70,26.14 95.13,25.85 95.56,26.60 95.98,25.64 96.41,25.93 96.84,27.08 97.26,27.48 97.69,27.34 98.12,26.89 98.54,27.90 98.97,28.12 99.39,28.54 99.82,25.98 100.25,25.53 100.67,25.48 101.10,27.34 101.53,27.98 101.95,27.13 102.38,27.32 102.81,27.00 103.23,28.12 103.66,25.93 104.09,26.33 104.51,25.58 104.94,23.08 105.36,22.57 105.79,21.61 106.22,26.44 106.64,26.17 107.07,26.09 107.50,28.46 107.92,26.33 108.35,26.44 108.78,26.25 109.20,27.64 109.63,29.58 110.06,29.85 110.48,26.78 110.91,25.82 111.34,28.52 111.76,30.62 112.19,31.45 112.61,28.25 113.04,29.29 113.47,31.05 113.89,36.43 114.32,34.14 114.75,33.82 115.17,34.09 115.60,36.59 116.03,35.50 116.45,38.67 116.88,35.87 117.31,35.87 117.73,35.68 118.16,37.76 118.59,39.20 119.01,36.62 119.44,35.18 119.86,35.07 120.29,34.97 120.72,38.19 121.14,38.54 121.57,39.04 122.00,40.00 122.42,38.83 122.85,39.42 123.28,38.67 123.70,39.07 124.13,39.82 124.56,39.95 124.98,40.91 125.41,41.55 125.83,41.25 126.26,44.27 126.69,43.15 127.11,40.88 127.54,40.06 127.97,42.48 128.39,41.09 128.82,42.77 129.25,43.15 129.67,41.95 130.10,42.43 130.53,41.65 130.95,42.21 131.38,42.61 131.81,43.52 132.23,44.19 132.66,42.83 133.08,42.67 133.51,43.89 133.94,45.09 134.36,47.41 134.79,46.05 135.22,46.21 135.64,46.50 136.07,46.08 136.50,46.85 136.92,46.24 137.35,47.65 137.78,49.12 138.20,48.26 138.63,48.48 139.05,49.04 139.48,49.78 139.91,48.85 140.33,47.92 140.76,48.72 141.19,49.52 141.61,49.57 142.04,49.78 142.47,48.98 142.89,49.14 143.32,49.33 143.75,50.48 144.17,50.74 144.60,50.26 145.03,50.37 145.45,51.17 145.88,51.20 146.30,52.13 146.73,52.74 147.16,52.21 147.58,52.79 148.01,53.46 148.44,53.62 148.86,53.62 149.29,53.27 154.83,51.89 155.26,52.18 155.69,53.14 156.11,53.25 156.54,53.22 156.97,53.17 157.00,53.49"/></svg><small>隔夜24小时 · 缺昨收：价格轴</small></span><small class="sentiment-data-time">Yahoo Finance Chart · 至12-11 07:30</small><p class="sentiment-comment">避险需求上升，与股市下跌同向</p></div></div><div class="sentiment-card"><h4>富时 A50 期货</h4><p class="approved-gap">本轮尚未绑定该时点可靠的A50报价与曲线，不拿其他指数或旧时段冒充。</p></div></section><section class="morning-pane domestic-pane"><h2>国内 A 股 · 15:00 行情与成交</h2><div class="approved-table"><table><thead><tr><th>国内指标</th><th>本轮数值</th><th>时点 / 口径</th></tr></thead><tbody><tr><td>上证指数</td><td>3629.10（−0.65%）</td><td>15:00 前收 3652.71，跌 23.61 点；今开 3616.70（−0.99%），09:40 见 3606.91（−1.25%）后逐段修复</td></tr><tr><td>深成 / 创业板</td><td>10684.36（−1.03%）／2316.96（−0.96%）</td><td>15:00 创业板低开 −2.78%、09:40 一度 −2.84%，尾盘一度翻红后收跌 0.96%</td></tr><tr><td>科创50 / 沪深300</td><td>1347.97（−2.82%）／3989.75（−0.68%）</td><td>15:00 科创50 11:30 曾 −3.63%（1336.83）为日内最差，收盘仍跌 2.82%，未能回到开盘上方；沪深300 靠权重修复收窄</td></tr><tr><td>全A 宽度</td><td>涨 2837 / 跌 2220 / 平 163，上涨占比 54.3%</td><td>15:00 样本 5220/5249；09:40 仅 800 家上涨，全天单调修复；中位落在 0—1% 区间（该区间 1081 只）</td></tr><tr><td>成交额</td><td>17142.1 亿（沪 8518.8＋深 8623.3）</td><td>15:00 对照 12-10 的 16672.8 亿为 1.028 倍；上午 9752.1 亿、下午 7390.0 亿</td></tr><tr><td>涨停 / 跌停</td><td>57（东财池）／61（板价口径）；跌停 12</td><td>15:00 两口径差 4 只来自 ST 处理；2 板以上 15 只，最高 5 板</td></tr><tr><td>高度与炸板</td><td>最高 5 板；炸板 15 只、炸板率 20.8%</td><td>15:00 西安饮食 09:25 一字封、全天未开板；昨日炸板率 33.7%，今日回落 12.9 个百分点</td></tr><tr><td>内需链（价格+宽度）</td><td>粮食 +1.88／中位 +1.91／占比 86.0；预制菜 +2.07／+1.91／85.8；新零售 +1.86／+1.72／78.8</td><td>15:00 gap 全部 ≤0.16，宽度不是单票拉的；白酒反向 −0.26／−0.50／46.9</td></tr><tr><td>半导体资金</td><td>−45.12 亿（日内最深 −133.78 亿 @11:15）</td><td>15:00 存储芯片 −40.72、先进封装 −36.03、光通信模块 −19.49；午后自低点回流约 88 亿但未转正</td></tr></tbody></table></div><p class="approved-gap">本轮指数分钟曲线尚未绑定；不以末值拼接假曲线。</p><section class="approved-environment"><h3>市场环境与网站指标 · 有日期的背景</h3><div class="approved-env-curves"></div><section class="research-features"><h2>网站特色指标 · 只用本期已知背景</h2><h3>网站特色指标 · 只用本期已知背景</h3><div class="summary-table"><table><thead><tr><th>指标</th><th>表现</th><th>含义与适用范围</th></tr></thead><tbody><tr><td>行业离散度 SDR</td><td>46.57 / <strong class="summary-down">-4.90点</strong></td><td>旧数据 2026-12-10；行业收益差距收窄，不直接代表看涨或看跌</td></tr><tr><td>活跃市值 0AMV</td><td><strong class="summary-down">-2.260%</strong></td><td>旧数据 2026-12-07；指南针原值；活跃市值收缩，结合量能与主线验证</td></tr><tr><td>One-AMV 活跃指数</td><td><strong class="summary-down">-1.046%</strong></td><td>旧数据 2026-12-03；参考站公布值；独立来源，非指南针0AMV字段，完整算法仍待独立复验</td></tr><tr><td>国证A指</td><td><strong class="summary-down">-0.66%</strong></td><td>全市场价格与量能辅助，非0AMV；截至15:00；本指数累计成交16727亿</td></tr><tr><td>中证全指</td><td><strong class="summary-down">-0.67%</strong></td><td>全市场价格与量能辅助，非0AMV；截至15:00；本指数累计成交13755亿</td></tr></tbody></table></div><p>本轮尚未冻结指标分解，不能用旧贡献榜解释本期主线。</p></section><p class="approved-gap">SDR / One-AMV分解未核实的字段留空；0AMV、成交额和供应商主力净额分别解释，不互相替代。</p></section><section class="approved-environment"><h3>市场情绪 · 贪婪指数（本地试算 · 0—100）</h3><p>本轮所需输入与口径未核齐，暂不显示合成分数。</p><p class="approved-gap">仅作本地研究背景，不是CNN官方指数；不以单一宽度或成交额替代全部组件。盘中只读有日期的背景，不冒充实时分数。</p></section></section></div></section><section id="session-research" class="approved-research"><h2>第二屏 · 原判断、资金接力与逐项验证</h2><h3>一、发生了什么 · 本轮变化</h3><p>今天是一次「外部杀估值、内部换方向」的分层，不是普跌。隔夜美股三大指数跌约 3%、费半 −4.69%、英伟达 −5.5%，韩股开盘数分钟触发熔断、SK海力士 −5.84%，A 股低开（沪 −0.99%、创业板 −2.78%）后全天单边修复，创业板尾盘一度翻红，但收盘九大指数仍全跌：上证 3629.10（−0.65%）、深成 10684.36（−1.03%）、创业板 2316.96（−0.96%）、科创50 1347.97（−2.82%）、沪深300 3989.75（−0.68%）。与指数相反，全A 涨 2837 家、跌 2220 家、平 163 家，上涨占比 54.3%，涨停 57 家、跌停 12 家，2 板以上 15 只，最高板升到 5 板（西安饮食 09:25 一字封），炸板 15 只、炸板率从昨日 33.7% 降到 20.8%。涨的方向有政策原文对应：中央经济工作会议 12-09 至 12-10 提出「整体优化扩大内需政策，推动消费扩容提质，促进投资止跌回稳」，今日粮食 +1.88%（成分中位 +1.91%、上涨占比 86.0%）、预制菜 +2.07%（+1.91%、85.8%）、虫害防治 +1.87%（+1.81%、87.9%）、新零售 +1.86%（+1.72%、78.8%）居前；跌的是存储芯片 −2.65%（中位 −2.82%、占比 12.0%）、先进封装 −2.25%（−2.30%、13.0%）、CPO −2.25%（−2.23%、11.2%）、华为海思 −2.82%（−2.37%、13.3%）。成交额 17142.1 亿，比 12-10 的 16672.8 亿放大 2.8%，量没有缩。</p><a class="source-ref" href="#source-S1">15:00 指数末值与成交额、涨停首封池</a> <a class="source-ref" href="#source-S2">全A 收盘横截面：涨跌家数、分布、涨跌停名单</a> <a class="source-ref" href="#source-S3">268 个概念板块收盘等权、成分中位与上涨占比</a> <a class="source-ref" href="#source-S5">东财板块当日主力净额 15:00 采样</a> <a class="source-ref" href="#source-S10">隔夜美股与亚太科技股杀跌</a> <a class="source-ref" href="#source-S11">中央经济工作会议扩内需表述与零售板块反应</a><h3>二、为什么发生 · 解释与反证</h3><p>三条同向。一是外部杀估值：12-10 美股道指 −3.13%、纳指 −3.03%、标普 −2.91%、费半 −4.69%，英伟达 −5.5%、美光 −4%、闪迪 −8%，理由是 AI 基建融资担忧叠加美联储加息 25bp；亚太接力，韩股开盘数分钟触发 SIDECAR、SK海力士 −5.84%、三星 −4.33%，A 股科技链的低开由此定价。二是政策给方向：中央经济工作会议（12-09 至 12-10）明确「整体优化扩大内需政策，推动消费扩容提质」，零售板块低开高走、中百集团与南京新百涨停，旅游、粮食、预制菜全天承接。三是昨日强势的兑现：12-10 半导体全线飙升（北方华创涨停、科创50 盘中 +6.50%），今天反向，半导体净额 −45.12 亿、科创50 −2.82%，属两日一轮的兑现而非新利空。</p><p><b>最强反证：</b>最强反证是「方向换了、钱没换够」。半导体概念当日净额 −45.12 亿元、存储芯片 −40.72、先进封装 −36.03、跨境支付 −46.96、量子科技 −25.34，而承接方新零售只有 +18.60 亿、预制菜 +5.96、粮食 +4.97、农业种植 +2.01；白酒反而是 −11.40 亿、成分中位 −0.50%、上涨占比 46.9%（昨日 +3.27%／93.9%）。流出量级是流入三倍以上，今天更像减仓科技之后把一小部分仓位挪到低价内需，不是增量资金选新主线。第二重反证来自半导体自身：昨日判「资金主线、价格兑现」，今天净额直接转负、科创50 收在 1347.97 并跌破盘前 1380 这条界，那么 12-10 的「资金主线」资格本轮就该撤回——不是兑现，是流出。</p><h3>三、对照上一时段 · 支持、反证与待核</h3><p>12-14（下一交易日）三条同口径验：① 内需链中位能否连续第二日为正、新零售当日净额守住 +15 亿（今日 +18.60），跌回负值即把今日定性为政策消息下的低价补涨；② 半导体净额能否收窄到 −20 亿以内并让科创50 站回 1380（今日 −45.12、1347.97），两条都不成立则科技退潮进入第三日、内需的承接失去资金来源；③ 宽度 2500 家（今日 2837）与成交额 1.7 万亿（今日 17142 亿）能否同时维持，量价背离再出现即今日的修复只是超跌反抽。</p><p><b>14:00 判断：</b>14:00 盘中异动稿的判断是「指数与宽度背离，宽度修复由低价内需承担，科技仍在失血，指数上行缺少权重承接」。当时上证 3624.56（−0.77%）、科创50 1346.73（−2.91%）、全A 上涨 2435 家、14:00 炸板率 23.1%；半导体净额从 11:15 的 −133.78 亿收窄到 −88.17 亿，新零售从 11:30 的 +8.18 亿升到 +13.17 亿。该判断把「内需承接」的成立条件写成新零售宽度过 60%，14:00 实测 72.8%，条件达成。 <a class="source-ref" href="#source-S4">14:00 时点指数、宽度与涨停/炸板结构</a> <a class="source-ref" href="#source-S6">东财板块当日主力净额 14:00 采样</a> <a class="source-ref" href="#source-S12">14:00 重点板块成分宽度（新零售 327 只）</a></p><p><b>收盘证据与修正：</b>收盘把这个判断补完整、也修正了两处。补完整：上证收 3629.10（−0.65%）、较 14:00 再收窄 0.12 个百分点；全A 上涨从 2435 家增到 2837 家、占比 54.3%；新零售净额从 +13.17 亿升到 +18.60 亿，内需承接延续到收盘。修正一：科技没有继续失血——半导体净额从 14:00 的 −88.17 亿收窄到 −45.12 亿，午后两小时回流约 43 亿，14:00 说的「仍在失血」在收盘时已变成「减仓放缓」，但价格没跟着回，科创50 收 −2.82%。修正二：14:00 判断的内需「宽度成立」需要加一条资金边界——宽度 72.8% 到 78.8% 是真的，净额 +18.60 亿也真，但只有半导体流出量的 40%，属承接而非接力。 <a class="source-ref" href="#source-S1">15:00 指数末值与成交额、涨停首封池</a> <a class="source-ref" href="#source-S2">全A 收盘横截面：涨跌家数、分布、涨跌停名单</a> <a class="source-ref" href="#source-S3">268 个概念板块收盘等权、成分中位与上涨占比</a> <a class="source-ref" href="#source-S5">东财板块当日主力净额 15:00 采样</a> <a class="source-ref" href="#source-S6">东财板块当日主力净额 14:00 采样</a></p><p><b>留给晚间的问题：</b>三个问题留给晚间深度：一是半导体午后回流 43 亿（−88.17 → −45.12）是抄底还是被动赎回放缓，需要看个股主力净额与龙虎榜，本轮个股资金整轮未取得；二是内需的载体从白酒换成粮食与零售，是政策受益面在扩散，还是低价股补涨的假扩散，需要核对涨停股的市值与换手分布；三是农业种植四块中位 、占比最干净但样本只有 12—34 只、资金只有 2—5 亿，它究竟是独立方向还是内需链的副产品，需要看 12-14 是否同步走强。 <a class="source-ref" href="#source-S5">东财板块当日主力净额 15:00 采样</a> <a class="source-ref" href="#source-S3">268 个概念板块收盘等权、成分中位与上涨占比</a> <a class="source-ref" href="#source-S1">15:00 指数末值与成交额、涨停首封池</a></p><h3>四、主线卡片 · 产业链、板块和对应个股分别验证</h3><div class="approved-mainlines"><article class="approved-mainline"><h4>内需消费（粮食·预制菜·新零售·旅游·免税）</h4><div class="approved-badges"><span>本轮 部分支持</span><span>价格 支持</span><span>资金 部分支持</span><span>产业 待确认</span></div><p><b>原判断：</b>若消费的价格、宽度与高度三项同时成立且持续两日，才可作为新主线登记；单日普涨只算轮动。</p><p><b>当前证据：</b>本轮价格换成低价载体：白酒 −0.26%／中位 −0.50%／占比 46.9%（昨日 +3.27%／93.9%），接力的是粮食 +1.88%／+1.91%／86.0%、预制菜 +2.07%／+1.91%／85.8%、新零售 +1.86%／+1.72%／78.8%、免税 +2.10%／+0.95%／71.4%。资金同步但规模小：新零售 +18.60 亿、预制菜 +5.96、粮食 +4.97、白酒 −11.40（东财 15:00）。高度上西安饮食 5 板一字未开板、会稽山断板，2 板以上 15 只，炸板率 20.8% 较昨日 33.7% 回落。</p><p><b>产业链：</b>白酒/黄酒—预制菜与餐饮供应链—免税与景区；订单与政策原文均未取得。</p><div class="approved-table"><table><thead><tr><th>概念</th><th>供应商 / 代码</th><th>采样时点</th><th>累计净额</th></tr></thead><tbody><tr><td>新零售</td><td>东方财富bkzj / BK0825</td><td>12-11 15:00</td><td>+18.60 亿元</td></tr><tr><td>预制菜概念</td><td>东方财富bkzj / BK1025</td><td>12-11 15:00</td><td>+5.96 亿元</td></tr><tr><td>粮食概念</td><td>东方财富bkzj / BK1086</td><td>12-11 15:00</td><td>+4.97 亿元</td></tr><tr><td>白酒</td><td>东方财富bkzj / BK0896</td><td>12-11 15:00</td><td>-11.40 亿元</td></tr></tbody></table></div><h5>板块与对应个股如何验收</h5><div class="approved-table"><table><thead><tr><th>对象</th><th>支持条件</th><th>失效 / 保留缺口</th><th>下一次看什么</th></tr></thead><tbody><tr><td>内需消费（粮食·预制菜·新零售·旅游·免税）</td><td>12-11 同口径：消费链中位维持正值、炸板率降至 30% 以下，且西安饮食或会稽山晋级 5 板。</td><td>12-11 消费链中位转负且两只 4 板同时断板。</td><td>12-14 15:00 看内需四块中位是否连续为正、新零售净额是否守住 +15 亿；中位转负即降为单日政策脉冲。</td></tr><tr><td>西安饮食 000721 · 4 板（7 天 5 板），酒店餐饮；会稽山 601579 · 4 板，非白酒（黄酒）；珠免集团 600185 · 免税概念最强股 +10.02%</td><td>各自价格与资金独立核验；不能用一只强股代替整个板块</td><td>白酒资金转负、内需净额合计不足科技流出的三分之一；产业端只有会议表述，无订单与报表证据。</td><td>12-14 15:00 看内需四块中位是否连续为正、新零售净额是否守住 +15 亿；中位转负即降为单日政策脉冲。</td></tr></tbody></table></div><details><summary>六项主线验证方法论 · 本产业链与个股观察</summary><div class="approved-table"><table><thead><tr><th>维度</th><th>本轮证据 / 状态</th><th>确认方法</th></tr></thead><tbody><tr><td>波段与跨日资金</td><td>本轮价格换成低价载体：白酒 −0.26%／中位 −0.50%／占比 46.9%（昨日 +3.27%／93.9%），接力的是粮食 +1.88%／+1.91%／86.0%、预制菜 +2.07%／+1.91%／85.8%、新零售 +1.86%／+1.72%／78.8%、免税 +2.10%／+0.95%／71.4%。资金同步但规模小：新零售 +18.60 亿、预制菜 +5.96、粮食 +4.97、白酒 −11.40（东财 15:00）。高度上西安饮食 5 板一字未开板、会稽山断板，2 板以上 15 只，炸板率 20.8% 较昨日 33.7% 回落。</td><td>同代码跨日核对；单日回流不等于持续流入</td></tr><tr><td>盘中资金路径</td><td>本轮价格换成低价载体：白酒 −0.26%／中位 −0.50%／占比 46.9%（昨日 +3.27%／93.9%），接力的是粮食 +1.88%／+1.91%／86.0%、预制菜 +2.07%／+1.91%／85.8%、新零售 +1.86%／+1.72%／78.8%、免税 +2.10%／+0.95%／71.4%。资金同步但规模小：新零售 +18.60 亿、预制菜 +5.96、粮食 +4.97、白酒 −11.40（东财 15:00）。高度上西安饮食 5 板一字未开板、会稽山断板，2 板以上 15 只，炸板率 20.8% 较昨日 33.7% 回落。</td><td>同日当前累计－11:30累计；仍正但回落也要指出</td></tr><tr><td>资金强度</td><td>部分支持</td><td>流入率与净额分列，缺少不补0</td></tr><tr><td>板块成员跟随</td><td>支持</td><td>领涨股与龙二、龙三及成分表现分别核对</td></tr><tr><td>产业与催化</td><td>待确认</td><td>公告 / 订单原文独立确认，不凭涨停认定</td></tr><tr><td>下一时点验收</td><td>12-14 15:00 看内需四块中位是否连续为正、新零售净额是否守住 +15 亿；中位转负即降为单日政策脉冲。</td><td>未到时点记待验证，旧判断不改写</td></tr></tbody></table></div></details><a class="source-ref" href="#source-S3">268 个概念板块收盘等权、成分中位与上涨占比</a> <a class="source-ref" href="#source-S5">东财板块当日主力净额 15:00 采样</a> <a class="source-ref" href="#source-S11">中央经济工作会议扩内需表述与零售板块反应</a> <a class="source-ref" href="#source-S1">15:00 指数末值与成交额、涨停首封池</a></article><article class="approved-mainline"><h4>高带宽内存与半导体设备</h4><div class="approved-badges"><span>本轮 不支持</span><span>价格 不支持</span><span>资金 不支持</span><span>产业 不支持</span></div><p><b>原判断：</b>AI 算力硬件需求推动高带宽内存与半导体设备的订单与资本开支上行，资金会先于业绩在板块层面体现。</p><p><b>当前证据：</b>价格加速下行：存储芯片 189 只 −2.65%／中位 −2.82%／占比 12.0%，先进封装 168 只 −2.25%／−2.30%／13.0%，光通信 138 只 −1.86%／−1.69%／17.2%。资金：半导体 −45.12 亿（日内最深 −133.78 亿 @11:15，午后回流约 88 亿未转正）、存储芯片 −40.72、先进封装 −36.03、光通信模块 −19.49。科创50 −2.82% 收 1347.97，跌破盘前设定的 1380 界。12-08 登记的「HBM 与光刻机波段净额维持为正」已连续未兑现，阶段判断由「退潮」进一步确认，本次只追加待确认修正，不覆盖原记录。</p><p><b>产业链：</b>AI 服务器 → 高带宽内存（HBM）→ 半导体设备（先进封装与测试设备）→ 存储芯片与材料。资金侧应看到 HBM 与设备端先于存储与材料端转正。</p><div class="approved-table"><table><thead><tr><th>概念</th><th>供应商 / 代码</th><th>采样时点</th><th>累计净额</th></tr></thead><tbody><tr><td>半导体概念</td><td>东方财富bkzj / BK0917</td><td>12-11 15:00</td><td>-45.12 亿元</td></tr><tr><td>存储芯片</td><td>东方财富bkzj / BK1137</td><td>12-11 15:00</td><td>-40.72 亿元</td></tr><tr><td>先进封装</td><td>东方财富bkzj / BK1101</td><td>12-11 15:00</td><td>-36.03 亿元</td></tr></tbody></table></div><h5>板块与对应个股如何验收</h5><div class="approved-table"><table><thead><tr><th>对象</th><th>支持条件</th><th>失效 / 保留缺口</th><th>下一次看什么</th></tr></thead><tbody><tr><td>高带宽内存与半导体设备</td><td>高带宽内存与半导体设备的波段净额同时为正，且板块内出现 3 只以上封板、龙头换手后仍维持涨幅。</td><td>半导体概念波段净额继续为负，或高带宽内存当日净额转负，或龙头开板后跟风股同步回落。</td><td>12-14 15:00 看半导体净额与科创50 1380 这条线；两条同时不成立即维持退潮，转正才需提出撤回修正。</td></tr><tr><td>本轮观察股</td><td>各自价格与资金独立核验；不能用一只强股代替整个板块</td><td>波段净额与进攻/撤离天数依赖 16:30 资金雷达档，本轮未产出；个股净额未取得。</td><td>12-14 15:00 看半导体净额与科创50 1380 这条线；两条同时不成立即维持退潮，转正才需提出撤回修正。</td></tr></tbody></table></div><details><summary>六项主线验证方法论 · 本产业链与个股观察</summary><div class="approved-table"><table><thead><tr><th>维度</th><th>本轮证据 / 状态</th><th>确认方法</th></tr></thead><tbody><tr><td>波段与跨日资金</td><td>价格加速下行：存储芯片 189 只 −2.65%／中位 −2.82%／占比 12.0%，先进封装 168 只 −2.25%／−2.30%／13.0%，光通信 138 只 −1.86%／−1.69%／17.2%。资金：半导体 −45.12 亿（日内最深 −133.78 亿 @11:15，午后回流约 88 亿未转正）、存储芯片 −40.72、先进封装 −36.03、光通信模块 −19.49。科创50 −2.82% 收 1347.97，跌破盘前设定的 1380 界。12-08 登记的「HBM 与光刻机波段净额维持为正」已连续未兑现，阶段判断由「退潮」进一步确认，本次只追加待确认修正，不覆盖原记录。</td><td>同代码跨日核对；单日回流不等于持续流入</td></tr><tr><td>盘中资金路径</td><td>价格加速下行：存储芯片 189 只 −2.65%／中位 −2.82%／占比 12.0%，先进封装 168 只 −2.25%／−2.30%／13.0%，光通信 138 只 −1.86%／−1.69%／17.2%。资金：半导体 −45.12 亿（日内最深 −133.78 亿 @11:15，午后回流约 88 亿未转正）、存储芯片 −40.72、先进封装 −36.03、光通信模块 −19.49。科创50 −2.82% 收 1347.97，跌破盘前设定的 1380 界。12-08 登记的「HBM 与光刻机波段净额维持为正」已连续未兑现，阶段判断由「退潮」进一步确认，本次只追加待确认修正，不覆盖原记录。</td><td>同日当前累计－11:30累计；仍正但回落也要指出</td></tr><tr><td>资金强度</td><td>不支持</td><td>流入率与净额分列，缺少不补0</td></tr><tr><td>板块成员跟随</td><td>不支持</td><td>领涨股与龙二、龙三及成分表现分别核对</td></tr><tr><td>产业与催化</td><td>不支持</td><td>公告 / 订单原文独立确认，不凭涨停认定</td></tr><tr><td>下一时点验收</td><td>12-14 15:00 看半导体净额与科创50 1380 这条线；两条同时不成立即维持退潮，转正才需提出撤回修正。</td><td>未到时点记待验证，旧判断不改写</td></tr></tbody></table></div></details><a class="source-ref" href="#source-S3">268 个概念板块收盘等权、成分中位与上涨占比</a> <a class="source-ref" href="#source-S5">东财板块当日主力净额 15:00 采样</a> <a class="source-ref" href="#source-S10">隔夜美股与亚太科技股杀跌</a> <a class="source-ref" href="#source-S1">15:00 指数末值与成交额、涨停首封池</a></article><article class="approved-mainline"><h4>量子科技</h4><div class="approved-badges"><span>本轮 不支持</span><span>价格 不支持</span><span>资金 不支持</span><span>产业 待确认</span></div><p><b>原判断：</b>缩量普跌日里资金单边集中到量子科技，若次日该板块净额仍为正、且剔除最强股后成分中位不回落到负值，则确认为独立主线；若净额转负或中位转负，则判定为单票溢出，不作为主线。</p><p><b>当前证据：</b>量子科技 111 只等权 −1.13%／中位 −1.60%／占比 21.9%，东财量子科技 −25.34 亿元；板内最强股长虹美菱属家电，不构成量子方向的产业承接。12-09 登记的「板内涨停不低于 8 家、中位不跌回零轴」两项今日均不成立，扩散度从过半降到约两成。</p><p><b>产业链：</b>本轮产业链经营映射尚待原文核对</p><div class="approved-table"><table><thead><tr><th>概念</th><th>供应商 / 代码</th><th>采样时点</th><th>累计净额</th></tr></thead><tbody><tr><td>量子科技</td><td>东方财富bkzj / BK0710</td><td>12-11 15:00</td><td>-25.34 亿元</td></tr></tbody></table></div><h5>板块与对应个股如何验收</h5><div class="approved-table"><table><thead><tr><th>对象</th><th>支持条件</th><th>失效 / 保留缺口</th><th>下一次看什么</th></tr></thead><tbody><tr><td>量子科技</td><td>12-14 15:00 看板内中位与上涨占比能否回到 50% 以上；仍低于 30% 则按退潮处理。</td><td>12-14 中位仍负且占比低于 30%，主线候选资格撤回。</td><td>12-14 15:00 看板内中位与上涨占比能否回到 50% 以上；仍低于 30% 则按退潮处理。</td></tr><tr><td>本轮观察股</td><td>各自价格与资金独立核验；不能用一只强股代替整个板块</td><td>板内涨停家数未单独统计（push2ex 池内无量子行业标签），只用中位与占比判定。</td><td>12-14 15:00 看板内中位与上涨占比能否回到 50% 以上；仍低于 30% 则按退潮处理。</td></tr></tbody></table></div><details><summary>六项主线验证方法论 · 本产业链与个股观察</summary><div class="approved-table"><table><thead><tr><th>维度</th><th>本轮证据 / 状态</th><th>确认方法</th></tr></thead><tbody><tr><td>波段与跨日资金</td><td>量子科技 111 只等权 −1.13%／中位 −1.60%／占比 21.9%，东财量子科技 −25.34 亿元；板内最强股长虹美菱属家电，不构成量子方向的产业承接。12-09 登记的「板内涨停不低于 8 家、中位不跌回零轴」两项今日均不成立，扩散度从过半降到约两成。</td><td>同代码跨日核对；单日回流不等于持续流入</td></tr><tr><td>盘中资金路径</td><td>量子科技 111 只等权 −1.13%／中位 −1.60%／占比 21.9%，东财量子科技 −25.34 亿元；板内最强股长虹美菱属家电，不构成量子方向的产业承接。12-09 登记的「板内涨停不低于 8 家、中位不跌回零轴」两项今日均不成立，扩散度从过半降到约两成。</td><td>同日当前累计－11:30累计；仍正但回落也要指出</td></tr><tr><td>资金强度</td><td>不支持</td><td>流入率与净额分列，缺少不补0</td></tr><tr><td>板块成员跟随</td><td>不支持</td><td>领涨股与龙二、龙三及成分表现分别核对</td></tr><tr><td>产业与催化</td><td>待确认</td><td>公告 / 订单原文独立确认，不凭涨停认定</td></tr><tr><td>下一时点验收</td><td>12-14 15:00 看板内中位与上涨占比能否回到 50% 以上；仍低于 30% 则按退潮处理。</td><td>未到时点记待验证，旧判断不改写</td></tr></tbody></table></div></details><a class="source-ref" href="#source-S3">268 个概念板块收盘等权、成分中位与上涨占比</a> <a class="source-ref" href="#source-S5">东财板块当日主力净额 15:00 采样</a></article><article class="approved-mainline"><h4>数字身份与跨境支付</h4><div class="approved-badges"><span>本轮 不支持</span><span>价格 不支持</span><span>资金 不支持</span><span>产业 待确认</span></div><p><b>原判断：</b>先观察早盘能否提前形成合力，并与密码安全的节奏区分；未延续则继续C级。</p><p><b>当前证据：</b>跨境支付 CIPS 75 只等权 −1.19%／中位 −0.76%／占比 27.0%，数字货币 100 只 −1.58%／−1.54%／24.2%，电子身份证 43 只 −0.98%／−1.50%／27.9%；东财跨境支付 −46.96 亿元，是今日单板块流出最大的一项。信创 288 只中位 −1.27%、占比 23.8%，信息安全 216 只 −1.40%、24.9%，数字线整体仍在退潮，池内 IT服务 3 只涨停不足以改判。</p><p><b>产业链：</b>身份认证 / 金融IT服务 → 系统与应用场景；数字人民币政策、密码迁移、数据确权分别找各自原始催化</p><div class="approved-table"><table><thead><tr><th>概念</th><th>供应商 / 代码</th><th>采样时点</th><th>累计净额</th></tr></thead><tbody><tr><td>跨境支付</td><td>东方财富bkzj / BK1071</td><td>12-11 15:00</td><td>-46.96 亿元</td></tr></tbody></table></div><h5>板块与对应个股如何验收</h5><div class="approved-table"><table><thead><tr><th>对象</th><th>支持条件</th><th>失效 / 保留缺口</th><th>下一次看什么</th></tr></thead><tbody><tr><td>数字身份与跨境支付</td><td>早盘板块净额保持正且快照增加，资金排名提升；回踩后恢复，涨势由多个成员共同维持。</td><td>只有高标、板块不跟；或者早盘资金衰减，仍只靠尾盘脉冲修复。</td><td>12-14 看跨境支付净额是否收窄到 −20 亿内、占比是否回到 40%。</td></tr><tr><td>神州信息 000555 · 数字金融观察样本；常山北明 000158 · 独立高标风险锚</td><td>各自价格与资金独立核验；不能用一只强股代替整个板块</td><td>跨境支付与数字人民币在东财、通达信不同名，跨源不互校；个股净额未取得。</td><td>12-14 看跨境支付净额是否收窄到 −20 亿内、占比是否回到 40%。</td></tr></tbody></table></div><details><summary>六项主线验证方法论 · 本产业链与个股观察</summary><div class="approved-table"><table><thead><tr><th>维度</th><th>本轮证据 / 状态</th><th>确认方法</th></tr></thead><tbody><tr><td>波段与跨日资金</td><td>跨境支付 CIPS 75 只等权 −1.19%／中位 −0.76%／占比 27.0%，数字货币 100 只 −1.58%／−1.54%／24.2%，电子身份证 43 只 −0.98%／−1.50%／27.9%；东财跨境支付 −46.96 亿元，是今日单板块流出最大的一项。信创 288 只中位 −1.27%、占比 23.8%，信息安全 216 只 −1.40%、24.9%，数字线整体仍在退潮，池内 IT服务 3 只涨停不足以改判。</td><td>同代码跨日核对；单日回流不等于持续流入</td></tr><tr><td>盘中资金路径</td><td>跨境支付 CIPS 75 只等权 −1.19%／中位 −0.76%／占比 27.0%，数字货币 100 只 −1.58%／−1.54%／24.2%，电子身份证 43 只 −0.98%／−1.50%／27.9%；东财跨境支付 −46.96 亿元，是今日单板块流出最大的一项。信创 288 只中位 −1.27%、占比 23.8%，信息安全 216 只 −1.40%、24.9%，数字线整体仍在退潮，池内 IT服务 3 只涨停不足以改判。</td><td>同日当前累计－11:30累计；仍正但回落也要指出</td></tr><tr><td>资金强度</td><td>不支持</td><td>流入率与净额分列，缺少不补0</td></tr><tr><td>板块成员跟随</td><td>不支持</td><td>领涨股与龙二、龙三及成分表现分别核对</td></tr><tr><td>产业与催化</td><td>待确认</td><td>公告 / 订单原文独立确认，不凭涨停认定</td></tr><tr><td>下一时点验收</td><td>12-14 看跨境支付净额是否收窄到 −20 亿内、占比是否回到 40%。</td><td>未到时点记待验证，旧判断不改写</td></tr></tbody></table></div></details><a class="source-ref" href="#source-S3">268 个概念板块收盘等权、成分中位与上涨占比</a> <a class="source-ref" href="#source-S5">东财板块当日主力净额 15:00 采样</a></article><article class="approved-mainline"><h4>密码安全与后量子密码（PQC）</h4><div class="approved-badges"><span>本轮 不支持</span><span>价格 不支持</span><span>资金 待确认</span><span>产业 待确认</span></div><p><b>原判断：</b>密码安全先看早盘资金是否重新加速；量子硬件单列，必须用自身资金和公司业务证明受益。</p><p><b>当前证据：</b>信息安全 216 只等权 −1.41%／中位 −1.40%／占比 24.9%，信创 288 只 −1.52%／−1.27%／23.8%，财税数字化 67 只 −2.06%／−1.39%／16.7%；板内最强股每日互动属数据要素，不是密码方向。板块资金无独立密码项，未单独取数。</p><p><b>产业链：</b>加密算法 / 标准迁移 → 密码产品、身份认证、安全软件 → 政企与金融等系统改造；量子硬件不是这条链的当然受益端</p><p>本轮未绑定可比累计净额，不以价格推断资金。</p><h5>板块与对应个股如何验收</h5><div class="approved-table"><table><thead><tr><th>对象</th><th>支持条件</th><th>失效 / 保留缺口</th><th>下一次看什么</th></tr></thead><tbody><tr><td>密码安全与后量子密码（PQC）</td><td>10:00前密码线有两个以上观察样本维持相对强势，板块净额较09:40继续改善；硬件方向另有自己的资金承接。</td><td>前排高开后回落、回封失败，板块快照净额继续衰减；或只有量子名称股脉冲，安全产品线不跟。</td><td>12-14 看信息安全中位与上涨占比能否同时回正；两项不成立即维持退潮。</td></tr><tr><td>格尔软件 603232 · 密码线价格观察；吉大正元 003029 / 三未信安 688489 · 同组承接观察；国盾量子 688027 · 量子硬件独立观察</td><td>各自价格与资金独立核验；不能用一只强股代替整个板块</td><td>东财无「密码安全」独立板块项，资金只能以信创/信息安全代替，口径不纯。</td><td>12-14 看信息安全中位与上涨占比能否同时回正；两项不成立即维持退潮。</td></tr></tbody></table></div><details><summary>六项主线验证方法论 · 本产业链与个股观察</summary><div class="approved-table"><table><thead><tr><th>维度</th><th>本轮证据 / 状态</th><th>确认方法</th></tr></thead><tbody><tr><td>波段与跨日资金</td><td>信息安全 216 只等权 −1.41%／中位 −1.40%／占比 24.9%，信创 288 只 −1.52%／−1.27%／23.8%，财税数字化 67 只 −2.06%／−1.39%／16.7%；板内最强股每日互动属数据要素，不是密码方向。板块资金无独立密码项，未单独取数。</td><td>同代码跨日核对；单日回流不等于持续流入</td></tr><tr><td>盘中资金路径</td><td>信息安全 216 只等权 −1.41%／中位 −1.40%／占比 24.9%，信创 288 只 −1.52%／−1.27%／23.8%，财税数字化 67 只 −2.06%／−1.39%／16.7%；板内最强股每日互动属数据要素，不是密码方向。板块资金无独立密码项，未单独取数。</td><td>同日当前累计－11:30累计；仍正但回落也要指出</td></tr><tr><td>资金强度</td><td>待确认</td><td>流入率与净额分列，缺少不补0</td></tr><tr><td>板块成员跟随</td><td>不支持</td><td>领涨股与龙二、龙三及成分表现分别核对</td></tr><tr><td>产业与催化</td><td>待确认</td><td>公告 / 订单原文独立确认，不凭涨停认定</td></tr><tr><td>下一时点验收</td><td>12-14 看信息安全中位与上涨占比能否同时回正；两项不成立即维持退潮。</td><td>未到时点记待验证，旧判断不改写</td></tr></tbody></table></div></details><a class="source-ref" href="#source-S3">268 个概念板块收盘等权、成分中位与上涨占比</a></article><article class="approved-mainline"><h4>工业气体与电子特气</h4><div class="approved-badges"><span>本轮 不支持</span><span>价格 不支持</span><span>资金 不支持</span><span>产业 待确认</span></div><p><b>原判断：</b>优先观察工业气体换手后资金能否继续进入；氟化工只能在第二日延续被验证后再提高级别。</p><p><b>当前证据：</b>工业气体 29 只等权 −0.67%／中位 −0.68%／占比 46.4%／gap +0.01，东财工业气体 −4.70 亿元；弱于大盘但跌幅小于半导体主链，属跟随性走弱而非独立杀跌。</p><p><b>产业链：</b>气源 / 纯化与配制 → 高纯电子气体与材料供应 → 晶圆制造 / 显示等工业客户（具体公司收入占比另核）</p><div class="approved-table"><table><thead><tr><th>概念</th><th>供应商 / 代码</th><th>采样时点</th><th>累计净额</th></tr></thead><tbody><tr><td>工业气体</td><td>东方财富bkzj / BK0981</td><td>12-11 15:00</td><td>-4.70 亿元</td></tr></tbody></table></div><h5>板块与对应个股如何验收</h5><div class="approved-table"><table><thead><tr><th>对象</th><th>支持条件</th><th>失效 / 保留缺口</th><th>下一次看什么</th></tr></thead><tbody><tr><td>工业气体与电子特气</td><td>09:40、10:00同一概念累计净额均为正，后一快照较前一快照继续增加；回踩后观察锚仍有承接，后排并非普遍回落。</td><td>累计净额转负，或虽仍为正但快照持续下降且观察锚回落、板块跟随失败。</td><td>12-14 看工业气体中位与半导体主链是否同步转正。</td></tr><tr><td>中船特气 688146 · 价格观察锚；多氟多 002407 · 氟化工延续观察</td><td>各自价格与资金独立核验；不能用一只强股代替整个板块</td><td>电子特气无独立板块项，只能用工业气体代理，口径不纯。</td><td>12-14 看工业气体中位与半导体主链是否同步转正。</td></tr></tbody></table></div><details><summary>六项主线验证方法论 · 本产业链与个股观察</summary><div class="approved-table"><table><thead><tr><th>维度</th><th>本轮证据 / 状态</th><th>确认方法</th></tr></thead><tbody><tr><td>波段与跨日资金</td><td>工业气体 29 只等权 −0.67%／中位 −0.68%／占比 46.4%／gap +0.01，东财工业气体 −4.70 亿元；弱于大盘但跌幅小于半导体主链，属跟随性走弱而非独立杀跌。</td><td>同代码跨日核对；单日回流不等于持续流入</td></tr><tr><td>盘中资金路径</td><td>工业气体 29 只等权 −0.67%／中位 −0.68%／占比 46.4%／gap +0.01，东财工业气体 −4.70 亿元；弱于大盘但跌幅小于半导体主链，属跟随性走弱而非独立杀跌。</td><td>同日当前累计－11:30累计；仍正但回落也要指出</td></tr><tr><td>资金强度</td><td>不支持</td><td>流入率与净额分列，缺少不补0</td></tr><tr><td>板块成员跟随</td><td>不支持</td><td>领涨股与龙二、龙三及成分表现分别核对</td></tr><tr><td>产业与催化</td><td>待确认</td><td>公告 / 订单原文独立确认，不凭涨停认定</td></tr><tr><td>下一时点验收</td><td>12-14 看工业气体中位与半导体主链是否同步转正。</td><td>未到时点记待验证，旧判断不改写</td></tr></tbody></table></div></details><a class="source-ref" href="#source-S3">268 个概念板块收盘等权、成分中位与上涨占比</a> <a class="source-ref" href="#source-S5">东财板块当日主力净额 15:00 采样</a></article><article class="approved-mainline"><h4>民爆与特种化工央企整合</h4><div class="approved-badges"><span>本轮 待确认</span><span>价格 待确认</span><span>资金 部分支持</span><span>产业 待确认</span></div><p><b>原判断：</b>观察直接事件股能否在可成交换手中保持承接；泛民爆跟随须验证第二日净额，不把一字板当作可执行买点。</p><p><b>当前证据：</b>东财民爆概念 −1.58 亿元；通达信 268 块中无同名民爆板块，价格宽度无法用同一口径核对，因此只记资金项，不用其他板块替代。</p><p><b>产业链：</b>直接托管 / 拟划转公告 → 事件相关公司 → 民爆同类整合预期；向电子特气、氟化工扩散另需经营证据</p><div class="approved-table"><table><thead><tr><th>概念</th><th>供应商 / 代码</th><th>采样时点</th><th>累计净额</th></tr></thead><tbody><tr><td>民爆概念</td><td>东方财富bkzj / BK1066</td><td>12-11 15:00</td><td>-1.58 亿元</td></tr></tbody></table></div><h5>板块与对应个股如何验收</h5><div class="approved-table"><table><thead><tr><th>对象</th><th>支持条件</th><th>失效 / 保留缺口</th><th>下一次看什么</th></tr></thead><tbody><tr><td>民爆与特种化工央企整合</td><td>开板换手后有回封和承接，民爆概念09:40与10:00净额均为正且增加；同组成员同步改善。</td><td>直接事件股开板后无法修复，同行补涨回落，板块第二日资金转负。</td><td>12-14 若出现新的整合或订单公告，再评估是否重新激活；无则维持归档。</td></tr><tr><td>江南化工 002226 / 北化股份 002246 · 直接事件锚；保利联合 002037 · 同概念扩散观察</td><td>各自价格与资金独立核验；不能用一只强股代替整个板块</td><td>通达信无同名民爆板块，价格与宽度缺同口径证据；公告原文未取。</td><td>12-14 若出现新的整合或订单公告，再评估是否重新激活；无则维持归档。</td></tr></tbody></table></div><details><summary>六项主线验证方法论 · 本产业链与个股观察</summary><div class="approved-table"><table><thead><tr><th>维度</th><th>本轮证据 / 状态</th><th>确认方法</th></tr></thead><tbody><tr><td>波段与跨日资金</td><td>东财民爆概念 −1.58 亿元；通达信 268 块中无同名民爆板块，价格宽度无法用同一口径核对，因此只记资金项，不用其他板块替代。</td><td>同代码跨日核对；单日回流不等于持续流入</td></tr><tr><td>盘中资金路径</td><td>东财民爆概念 −1.58 亿元；通达信 268 块中无同名民爆板块，价格宽度无法用同一口径核对，因此只记资金项，不用其他板块替代。</td><td>同日当前累计－11:30累计；仍正但回落也要指出</td></tr><tr><td>资金强度</td><td>部分支持</td><td>流入率与净额分列，缺少不补0</td></tr><tr><td>板块成员跟随</td><td>待确认</td><td>领涨股与龙二、龙三及成分表现分别核对</td></tr><tr><td>产业与催化</td><td>待确认</td><td>公告 / 订单原文独立确认，不凭涨停认定</td></tr><tr><td>下一时点验收</td><td>12-14 若出现新的整合或订单公告，再评估是否重新激活；无则维持归档。</td><td>未到时点记待验证，旧判断不改写</td></tr></tbody></table></div></details><a class="source-ref" href="#source-S5">东财板块当日主力净额 15:00 采样</a></article></div><h4>本轮个股证据 · 价格、业务与资金分别看</h4><div class="approved-table"><table><thead><tr><th>观察股 / 角色</th><th>本轮事实</th><th>风险 / 缺口</th><th>依据</th></tr></thead><tbody><tr><td>西安饮食（000721） · 内需主线 · 最高板</td><td>5 板，09:25 竞价一字封住、全天未开板，封单额 3.72 亿元；所属酒店餐饮，是旅游及景区与预制菜的交集标的。</td><td>一字板意味着成交极小、参与度低，5 板高度靠锁筹维持而非换手确认；个股主力净额未取得，无法判断是接力资金还是存量博弈。</td><td><a class="source-ref" href="#source-S1">15:00 指数末值与成交额、涨停首封池</a> <a class="source-ref" href="#source-S4">14:00 时点指数、宽度与涨停/炸板结构</a></td></tr><tr><td>红太阳（000525） · 农业种植 · 最强股</td><td>收 +10.02% 涨停，同时是虫害防治（中位 +1.81%、占比 87.9%）与草甘膦（+1.19%、87.5%）两块的最强股。</td><td>两块样本分别只有 34 只与 17 只，单票对等权贡献大（草甘膦 gap +0.58）；个股资金未取得，不能排除单票拉动。</td><td><a class="source-ref" href="#source-S3">268 个概念板块收盘等权、成分中位与上涨占比</a></td></tr><tr><td>艾为电子（688798） · 半导体 · 午后局部回暖代表</td><td>收 +20.01% 涨停，是汽车芯片（121 只，中位 −2.10%、占比 9.3%）与芯片（878 只，中位 −1.42%）两块的最强股。</td><td>所属板块中位与上涨占比都在后排，个股涨停与板块方向相反，属逆势个股而非板块回暖；不能据此下调半导体退潮的定性。</td><td><a class="source-ref" href="#source-S3">268 个概念板块收盘等权、成分中位与上涨占比</a> <a class="source-ref" href="#source-S2">全A 收盘横截面：涨跌家数、分布、涨跌停名单</a></td></tr></tbody></table></div><h3>五、噪音与兑现风险 · 哪些信号不能升级为主线</h3><p>三类噪音要剔掉。一是低价补涨冒充主线：涨停池里电力 4 只、包装印刷 4 只（陕西金叶 2 板），但电力与包装印刷板块中位并不在涨幅榜前列，属低价小票的当日弹性。二是政策受益的面被放大：IT服务 3 只涨停（浙大网新 2 板、云鼎科技、信雅达），而信创 288 只中位 −1.27%、上涨占比 23.8%，信息安全 216 只中位 −1.40%、占比 24.9%——数字线整体仍在退潮，不能拿 3 只涨停当作信创回暖。三是把板块净额当机构身份：东财大小单主力只是单笔金额分层，不等于机构持仓，也不等于北向。</p><p>交叉概念的净额不能相加为市场总流入/流出；供应商主力净额不证明机构身份或出货意图。</p><details class="approved-detail"><summary>核心结论</summary><p>12-11 是外部杀估值下的一次结构分层：隔夜费半 −4.69%、英伟达 −5.5%、韩股熔断，A 股低开后全天修复，收盘九大指数仍全跌——上证 3629.10（−0.65%）、创业板 −0.96%、科创50 −2.82%；但全A 涨 2837／跌 2220、上涨占比 54.3%，涨停 57、最高 5 板、炸板率 20.8%。涨的方向有政策原文：中央经济工作会议「扩大内需、消费扩容提质」对应粮食 +1.88%（中位 +1.91）、预制菜 +2.07%（+1.91）、新零售 +1.86%（+1.72）；跌的是存储芯片 −2.65%（中位 −2.82）、CPO −2.25%、先进封装 −2.25%。成交 17142 亿、为昨日 1.028 倍。方向换了，钱没换够：半导体 −45.12 亿，承接方新零售只有 +18.60 亿。 <a class="source-ref" href="#source-S1">15:00 指数末值与成交额、涨停首封池</a> <a class="source-ref" href="#source-S2">全A 收盘横截面：涨跌家数、分布、涨跌停名单</a> <a class="source-ref" href="#source-S3">268 个概念板块收盘等权、成分中位与上涨占比</a> <a class="source-ref" href="#source-S5">东财板块当日主力净额 15:00 采样</a> <a class="source-ref" href="#source-S11">中央经济工作会议扩内需表述与零售板块反应</a></p></details><details class="approved-detail"><summary>一、市场全景</summary><div class="approved-table"><table><thead><tr><th>指标</th><th>收盘表现</th><th>对照与解读</th><th>核对依据</th></tr></thead><tbody><tr><td>上证指数</td><td>3629.10（−0.65%）</td><td>今开 3616.70（−0.99%），09:40 见 3606.91（−1.25%）后逐段修复，收盘较开盘 +0.34%；未收复 3652.71 前收</td><td><a class="source-ref" href="#source-S1">15:00 指数末值与成交额、涨停首封池</a> <a class="source-ref" href="#source-S7">收盘指数静态报价（含代码、收盘与前收）</a></td></tr><tr><td>深成 / 创业板</td><td>10684.36（−1.03%）／2316.96（−0.96%）</td><td>创业板低开 −2.78%、09:40 一度 −2.84%，尾盘一度翻红后收跌 0.96%；成长弹性两端都在，收盘仍是跌</td><td><a class="source-ref" href="#source-S1">15:00 指数末值与成交额、涨停首封池</a> <a class="source-ref" href="#source-S7">收盘指数静态报价（含代码、收盘与前收）</a> <a class="source-ref" href="#source-S9">12-11 收盘资讯：收评与盘面归因</a></td></tr><tr><td>科创50 / 沪深300</td><td>1347.97（−2.82%）／3989.75（−0.68%）</td><td>科创50 11:30 反创日内最差 1336.83（−3.63%），收盘较开盘仅 +0.09%，是唯一没跟上修复的指数；沪深300 靠权重收窄</td><td><a class="source-ref" href="#source-S1">15:00 指数末值与成交额、涨停首封池</a> <a class="source-ref" href="#source-S7">收盘指数静态报价（含代码、收盘与前收）</a> <a class="source-ref" href="#source-S4">14:00 时点指数、宽度与涨停/炸板结构</a></td></tr><tr><td>全A 宽度</td><td>涨 2837 / 跌 2220 / 平 163，54.3%</td><td>09:40 只有 800 家上涨，11:30 1472、14:00 2435、收盘 2837，单边修复；中位落在 0—1% 区间（1081 只）</td><td><a class="source-ref" href="#source-S2">全A 收盘横截面：涨跌家数、分布、涨跌停名单</a> <a class="source-ref" href="#source-S4">14:00 时点指数、宽度与涨停/炸板结构</a></td></tr><tr><td>成交额</td><td>17142.1 亿（沪 8518.8＋深 8623.3）</td><td>12-10 为 16672.8 亿，比值 1.028；上午 9752.1 亿、下午 7390.0 亿，增量在上午的恐慌与修复段</td><td><a class="source-ref" href="#source-S1">15:00 指数末值与成交额、涨停首封池</a></td></tr></tbody></table></div></details><details class="approved-detail"><summary>二、资金结构</summary><div class="approved-table"><table><thead><tr><th>方向</th><th>资金证据</th><th>判断边界</th><th>核对依据</th></tr></thead><tbody><tr><td>流出：科技与数字线</td><td>半导体 −45.12、跨境支付 −46.96、存储芯片 −40.72、先进封装 −36.03、量子科技 −25.34、光通信模块 −19.49 亿元（东财 15:00 采样）</td><td>半导体日内最深 −133.78 亿 @11:15、午后回流约 88 亿但未转正，属减仓放缓不是回补；板块成分重叠，合计无经济含义</td><td><a class="source-ref" href="#source-S5">东财板块当日主力净额 15:00 采样</a></td></tr><tr><td>流入：内需与农业</td><td>新零售 +18.60、预制菜 +5.96、粮食 +4.97、农业种植 +2.01、免税 +0.54 亿元；白酒 −11.40 亿元</td><td>流入规模不足流出的三分之一，且白酒转负说明昨日买盘已退；板块名与通达信不同源，不作跨源差值</td><td><a class="source-ref" href="#source-S5">东财板块当日主力净额 15:00 采样</a> <a class="source-ref" href="#source-S3">268 个概念板块收盘等权、成分中位与上涨占比</a></td></tr><tr><td>量价配合</td><td>成交 17142.1 亿（1.028 倍），宽度从 5.4% 修复到 54.3%，但九大指数全跌</td><td>放量+宽度修复+指数下跌＝资金在低位小票内部换手，不是全市场加仓；单日不足以定趋势</td><td><a class="source-ref" href="#source-S1">15:00 指数末值与成交额、涨停首封池</a> <a class="source-ref" href="#source-S2">全A 收盘横截面：涨跌家数、分布、涨跌停名单</a></td></tr></tbody></table></div></details><details class="approved-detail"><summary>三、主线拆解</summary><div class="approved-table"><table><thead><tr><th>主线</th><th>阶段</th><th>盘面依据</th><th>核对依据</th></tr></thead><tbody><tr><td>内需消费：粮食·预制菜·新零售·旅游·免税</td><td>启动</td><td>粮食 47 只中位 +1.91／占比 86.0；预制菜 110 只 +1.91／85.8；新零售 331 只 +1.72／78.8；免税 +0.95／71.4；白酒反向 −0.50／46.9；西安饮食 5 板一字</td><td><a class="source-ref" href="#source-S3">268 个概念板块收盘等权、成分中位与上涨占比</a> <a class="source-ref" href="#source-S1">15:00 指数末值与成交额、涨停首封池</a></td></tr><tr><td>农业种植：种业·粮食·虫害防治·草甘膦</td><td>启动</td><td>种业 13 只 +1.45／90.0；虫害防治 34 只 +1.81／87.9；草甘膦 17 只 +1.19／87.5；水产品 12 只 +2.06／75.0；资金仅个位数亿元</td><td><a class="source-ref" href="#source-S3">268 个概念板块收盘等权、成分中位与上涨占比</a> <a class="source-ref" href="#source-S5">东财板块当日主力净额 15:00 采样</a></td></tr><tr><td>半导体与 AI 硬件：存储·封装·CPO·华为链</td><td>退潮</td><td>存储芯片 189 只中位 −2.82／占比 12.0；先进封装 −2.30／13.0；CPO −2.23／11.2；华为海思 −2.37／13.3；净额 −45.12／−40.72／−36.03 亿</td><td><a class="source-ref" href="#source-S3">268 个概念板块收盘等权、成分中位与上涨占比</a> <a class="source-ref" href="#source-S5">东财板块当日主力净额 15:00 采样</a></td></tr></tbody></table></div></details><details class="approved-detail"><summary>四、情绪周期</summary><p>情绪是「指数弱、结构强」的组合：涨停 57 家（板价口径 61）、跌停 12 家、2 板以上 15 只、最高 5 板，炸板 15 只、炸板率 20.8%，比昨日 33.7% 回落 12.9 个百分点。指数在跌而高度在升，说明赚钱效应集中在低价小票而非权重。 <a class="source-ref" href="#source-S1">15:00 指数末值与成交额、涨停首封池</a> <a class="source-ref" href="#source-S4">14:00 时点指数、宽度与涨停/炸板结构</a> <a class="source-ref" href="#source-S2">全A 收盘横截面：涨跌家数、分布、涨跌停名单</a></p><p>结构上是低价内需接力高价科技：涨停行业分布最靠前的是电力 4、包装印刷 4、旅游及景区 3、IT服务 3、一般零售 3、农产品加工 2；西安饮食 5 板一字（09:25 封、未开板），会稽山断板，昨日的 4 板只剩一只晋级。 <a class="source-ref" href="#source-S1">15:00 指数末值与成交额、涨停首封池</a> <a class="source-ref" href="#source-S4">14:00 时点指数、宽度与涨停/炸板结构</a></p></details><details class="approved-detail"><summary>本轮已知风险证据</summary><p>反证一：钱没换够。半导体 −45.12 亿，承接方新零售只有 +18.60 亿，流出量级是流入三倍以上；若 12-14 内需净额转负，今日只是减仓后的小仓位挪动，不构成主线轮换。 <a class="source-ref" href="#source-S5">东财板块当日主力净额 15:00 采样</a> <a class="source-ref" href="#source-S3">268 个概念板块收盘等权、成分中位与上涨占比</a></p><p>反证二：消费内部在换载体而非延续。白酒由昨日 +3.27%／93.9% 转为 −0.26%／46.9%、净额 −11.40 亿，今日的强是粮食、预制菜、零售这些低价方向；同一条线的延续性未被证明。 <a class="source-ref" href="#source-S3">268 个概念板块收盘等权、成分中位与上涨占比</a> <a class="source-ref" href="#source-S5">东财板块当日主力净额 15:00 采样</a></p><p>反证三：科技的回流可能是错杀修复。半导体午后从 −133.78 亿回流到 −45.12 亿，若 12-14 继续收窄并让科创50 站回 1380，则今日的跌只是外部冲击下的一次错杀，退潮判断须撤回。 <a class="source-ref" href="#source-S5">东财板块当日主力净额 15:00 采样</a> <a class="source-ref" href="#source-S1">15:00 指数末值与成交额、涨停首封池</a></p></details><details class="approved-detail"><summary>六、下一交易日分级验证清单</summary><div class="approved-table"><table><thead><tr><th>指标</th><th>复查时点</th><th>验证条件</th><th>核对依据</th></tr></thead><tbody><tr><td>内需链中位与新零售净额</td><td>12-14 15:00</td><td>强：四块中位全正且新零售净额≥+15 亿；中：中位正但净额 5—15 亿；弱：中位转负或净额转负（今日 +18.60 亿、中位 +1.72 至 +1.91）</td><td><a class="source-ref" href="#source-S3">268 个概念板块收盘等权、成分中位与上涨占比</a> <a class="source-ref" href="#source-S5">东财板块当日主力净额 15:00 采样</a></td></tr><tr><td>半导体净额与科创50</td><td>12-14 15:00</td><td>强：净额转正或收窄到 −20 亿内且科创50 站上 1380；中：净额 −20 至 −45 亿；弱：扩大到 −60 亿以下且科创50 跌破 1330（今日 −45.12 亿、1347.97）</td><td><a class="source-ref" href="#source-S5">东财板块当日主力净额 15:00 采样</a> <a class="source-ref" href="#source-S1">15:00 指数末值与成交额、涨停首封池</a></td></tr><tr><td>宽度与成交额</td><td>12-14 15:00</td><td>强：≥2500 家且成交额 ≥1.65 万亿；中：2000—2499 家；弱：&lt;2000 家或成交额 &lt;1.5 万亿（今日 2837 家、17142 亿）</td><td><a class="source-ref" href="#source-S2">全A 收盘横截面：涨跌家数、分布、涨跌停名单</a> <a class="source-ref" href="#source-S1">15:00 指数末值与成交额、涨停首封池</a></td></tr></tbody></table></div></details><details class="approved-detail"><summary>七、行动结论</summary><p>今日定性为「外部冲击下的结构分层」，不给「反转」也不给「全面退潮」：宽度与高度在改善，指数与科技在恶化，两者由同一批低价小票与权重股的分化造成。 <a class="source-ref" href="#source-S1">15:00 指数末值与成交额、涨停首封池</a> <a class="source-ref" href="#source-S2">全A 收盘横截面：涨跌家数、分布、涨跌停名单</a> <a class="source-ref" href="#source-S1">15:00 指数末值与成交额、涨停首封池</a></p><p>跟踪优先级：内需（政策原文+宽度最干净，但资金薄）&gt; 农业种植（宽度最干净、样本小）&gt; 半导体（资金外流最大，等回流确认）。量子、跨境支付、密码安全、工业气体、民爆本轮均不支持，只记退潮与待确认。 <a class="source-ref" href="#source-S3">268 个概念板块收盘等权、成分中位与上涨占比</a> <a class="source-ref" href="#source-S5">东财板块当日主力净额 15:00 采样</a></p></details><details class="approved-detail"><summary>重点板块资金雷达</summary><div class="approved-table"><table><thead><tr><th>板块</th><th>口径与采样</th><th>当日净额</th><th>核对依据</th></tr></thead><tbody><tr><td>新零售(BK0825)</td><td>东财大小单主力，observed 15:00:01／exchange_clock 14:59:00</td><td>+18.60</td><td><a class="source-ref" href="#source-S5">东财板块当日主力净额 15:00 采样</a></td></tr><tr><td>预制菜概念(BK1025)</td><td>同上口径；与通达信「预制菜」不同源</td><td>+5.96</td><td><a class="source-ref" href="#source-S5">东财板块当日主力净额 15:00 采样</a></td></tr><tr><td>粮食概念(BK1086)</td><td>同上口径；与通达信「粮食概念」不同源</td><td>+4.97</td><td><a class="source-ref" href="#source-S5">东财板块当日主力净额 15:00 采样</a></td></tr><tr><td>半导体概念(BK0917)</td><td>同上口径；日内最深 −133.78 亿（11:15）</td><td>-45.12</td><td><a class="source-ref" href="#source-S5">东财板块当日主力净额 15:00 采样</a></td></tr></tbody></table></div></details><details class="approved-detail"><summary>重点个股分析</summary><p>西安饮食（000721）：5 板，09:25 竞价一字封，全天未开板，封单额 3.72 亿元，所属酒店餐饮，是旅游及景区与预制菜的交集。风险是一字板成交极小、5 板靠锁筹而非换手确认，个股主力净额未取得。 <a class="source-ref" href="#source-S1">15:00 指数末值与成交额、涨停首封池</a> <a class="source-ref" href="#source-S4">14:00 时点指数、宽度与涨停/炸板结构</a></p><p>红太阳（000525）：+10.02% 涨停，同时是虫害防治（中位 +1.81／87.9）与草甘膦（+1.19／87.5）两块最强股；两块样本仅 34 只与 17 只，单票对等权贡献大，不能排除单票拉动。 <a class="source-ref" href="#source-S3">268 个概念板块收盘等权、成分中位与上涨占比</a></p><p>艾为电子（688798）：+20.01% 涨停，汽车芯片（中位 −2.10／占比 9.3）与芯片（−1.42／24.4）最强股；个股涨停与板块方向相反，属下杀中的逆势票，不能据此下调半导体退潮的定性。 <a class="source-ref" href="#source-S3">268 个概念板块收盘等权、成分中位与上涨占比</a> <a class="source-ref" href="#source-S2">全A 收盘横截面：涨跌家数、分布、涨跌停名单</a></p></details><details class="approved-detail"><summary>本轮缺口与口径核对说明</summary><p>通达信云端通道本轮不可用（tdx-local process failed），指数末值与成交额回落新浪 5 分钟 K 线末根（S1）；涨跌家数、涨跌幅分布、涨跌停名单改由 TQLEX 直连的全市场横截面承担（S2，5220/5249，HQTime 153000—153006），板块等权、成分中位、上涨占比按 268 个概念板块逐板自算（S3）。这不是缺口：同一时点的事实仍唯一可定，但口径与通达信切片不同源，不与 12-10 的切片序列拼接。 <a class="source-ref" href="#source-S1">15:00 指数末值与成交额、涨停首封池</a> <a class="source-ref" href="#source-S2">全A 收盘横截面：涨跌家数、分布、涨跌停名单</a> <a class="source-ref" href="#source-S3">268 个概念板块收盘等权、成分中位与上涨占比</a></p><p>涨停家数有两个口径：东财 push2ex 池 57 只（不含 ST，按首封时间切 15:00）与板价精确口径 61 只（5220 只样本内含 ST），差 4 只全部来自 ST 处理；炸板 15 只，炸板率按东财池算为 20.8%。正文一律以 57 只与 20.8% 为准，61 只只作交叉校验，两者不混算。 <a class="source-ref" href="#source-S1">15:00 指数末值与成交额、涨停首封池</a> <a class="source-ref" href="#source-S2">全A 收盘横截面：涨跌家数、分布、涨跌停名单</a></p><p>板块资金为东财大小单主力口径，采样 observed 15:00:01、exchange_clock 14:59:00（早 60 秒），与 TQLEX 的 15:00 价格差一分钟；567 个板块中净流入与净流出并存，成分高度重叠，净额合计无经济含义，本稿只取单板块净额。白酒、预制菜、免税在东财与通达信之间不同名，跨源差值一律记缺口，不强行对位。 <a class="source-ref" href="#source-S5">东财板块当日主力净额 15:00 采样</a> <a class="source-ref" href="#source-S3">268 个概念板块收盘等权、成分中位与上涨占比</a></p><p>个股主力净额整轮未取得：push2ex 无该字段、东财 bkzj 只到板块级、妙想本轮未挂载原生工具、问财无 API Key。个股层面只写到价格、板数、封单额与板块内相对位置，不以板块净额冒充个股榜。 <a class="source-ref" href="#source-S1">15:00 指数末值与成交额、涨停首封池</a> <a class="source-ref" href="#source-S5">东财板块当日主力净额 15:00 采样</a></p><p>5 分钟曲线归档本轮未生成（通达信切片通道失败），首屏只给收盘点位与宽度数值，不给走势图；路径判断只用 09:40、11:30、14:00、15:00 四个同源时点，因此不做「急拉」「跳水」这类需要连续分钟支撑的速度判断。 <a class="source-ref" href="#source-S1">15:00 指数末值与成交额、涨停首封池</a> <a class="source-ref" href="#source-S4">14:00 时点指数、宽度与涨停/炸板结构</a></p><p>板块资金雷达 16:30 档尚未到点，波段净额、进攻/撤离天数与「波段资金—跨日延续—资金强度—盘中路径」四项持续性验证留待该档出稿后再核，本条不视为本轮缺口；「板块扩散」与「产业验证」已用 S3 与 S11 给出。 <a class="source-ref" href="#source-S3">268 个概念板块收盘等权、成分中位与上涨占比</a> <a class="source-ref" href="#source-S11">中央经济工作会议扩内需表述与零售板块反应</a></p><p>北证50 单列（−1.58%），未纳入 5220 只横截面；两融余额、北向资金收盘值未取得；中证全指 000985.SH 本轮无目标日有效记录。资讯 15:35 取回，隔夜美股与韩股、中央经济工作会议表述均为媒体转述与原文摘要，未取得会议全文。 <a class="source-ref" href="#source-S1">15:00 指数末值与成交额、涨停首封池</a> <a class="source-ref" href="#source-S2">全A 收盘横截面：涨跌家数、分布、涨跌停名单</a> <a class="source-ref" href="#source-S9">12-11 收盘资讯：收评与盘面归因</a> <a class="source-ref" href="#source-S10">隔夜美股与亚太科技股杀跌</a> <a class="source-ref" href="#source-S11">中央经济工作会议扩内需表述与零售板块反应</a></p></details><details class="approved-detail"><summary>竞价与盘中量价补充验证</summary><p>本来源当日返回5581只股票竞价记录，上市股票基准5583只；可计算涨跌5541只，高开238只、低开5195只、平开108只。竞价成交额属于成交统计，不是主力净流入。 <a class="source-ref" href="#source-TushareIntraday1500">Tushare竞价与闭合分钟核验</a></p><p>西安饮食（000721.SZ）分钟来源Tushare，截至15:00，收于9.140，取得241根分钟记录。较竞价成交价+0.00%。09:40闭合分钟收盘9.140。 <a class="source-ref" href="#source-TushareIntraday1500">Tushare竞价与闭合分钟核验</a></p><p>上证指数（000001.SH）分钟来源Tushare，截至15:00，收于3629.098，取得241根分钟记录。09:40闭合分钟收盘3606.775。 <a class="source-ref" href="#source-TushareIntraday1500">Tushare竞价与闭合分钟核验</a></p><p>深证成指（399001.SZ）分钟来源Tushare，截至15:00，收于10684.357，取得241根分钟记录。09:40闭合分钟收盘10582.786。 <a class="source-ref" href="#source-TushareIntraday1500">Tushare竞价与闭合分钟核验</a></p><p>创业板指（399006.SZ）分钟来源Tushare，截至15:00，收于2316.958，取得241根分钟记录。09:40闭合分钟收盘2273.944。 <a class="source-ref" href="#source-TushareIntraday1500">Tushare竞价与闭合分钟核验</a></p><p>国证A指（399317.SZ）分钟来源Tushare，截至15:00，收于5852.999，取得241根分钟记录。09:40闭合分钟收盘5802.627。 <a class="source-ref" href="#source-TushareIntraday1500">Tushare竞价与闭合分钟核验</a></p><p>中证全指（000985.SH）分钟来源Tushare，截至15:00，收于4974.143，取得241根分钟记录。09:40闭合分钟收盘4929.779。 <a class="source-ref" href="#source-TushareIntraday1500">Tushare竞价与闭合分钟核验</a></p></details></section><section class="concept-tracker" id="concept-tracker"><h2>主线持续追踪 · 盘前 / 午盘 / 收盘</h2><p class="ct-note">仅追加记录；价格/资金/产业分别核验；历史后补不作预测命中；阶段及共识由证据支持，不自动按涨停数升级。</p><div class="ct-grid"><article class="ct-card" data-topic="electronic-gases"><h3>工业气体与电子特气</h3><span class="ct-badge">本轮：不支持</span><span class="ct-badge">价格：不支持</span><span class="ct-badge">资金：不支持</span><span class="ct-badge">产业：待确认</span><p><b>更新影响</b> L1</p><p><b>生命周期</b> 退潮　<b>共识</b> 待确认</p><p><b>当前变化</b> 工业气体 29 只等权 −0.67%／中位 −0.68%／占比 46.4%／gap +0.01，东财工业气体 −4.70 亿元；弱于大盘但跌幅小于半导体主链，属跟随性走弱而非独立杀跌。</p><p><b>下一次验证</b> 12-14 看工业气体中位与半导体主链是否同步转正。</p><p class="ct-gap"><b>尚未确认</b> 电子特气无独立板块项，只能用工业气体代理，口径不纯。</p><details><summary>原始逻辑、催化与失效条件</summary><p><b>催化</b> 市场可能从泛化工事件热度转向有实际制造需求的材料分支。电子特气与半导体制造有关，海外半导体走强可增强情绪映射；但本页没有新增订单或价格上涨原文，景气兑现仍待核。 原文/订单等仍需逐项核定。</p><p><b>原判断</b> 优先观察工业气体换手后资金能否继续进入；氟化工只能在第二日延续被验证后再提高级别。</p><p><b>支持条件</b> 09:40、10:00同一概念累计净额均为正，后一快照较前一快照继续增加；回踩后观察锚仍有承接，后排并非普遍回落。</p><p><b>失效条件</b> 累计净额转负，或虽仍为正但快照持续下降且观察锚回落、板块跟随失败。</p><p><b>产业链及观察股</b> 气源—纯化配制—晶圆制造客户；订单与价格证据未取得。<br>待核</p></details><details><summary>同口径资金轨迹 · 各概念分别看</summary><p>每日累计重置；跨日收盘净额只作对照，不相减冒充盘中新增资金。</p><p class="ct-flow"><b>工业气体</b> · 东财大小单主力口径 / BK0981 / 亿元<br>12-04 14:59 -15.71 → 12-07 11:30 -1.67 → 12-07 14:59 -4.55 → 12-08 11:30 +1.73 → 12-09 11:25 -2.17 → 12-09 14:59 -3.73</p><p class="ct-flow"><b>氟化工概念</b> · 东财大小单主力口径 / BK0690 / 亿元<br>12-04 14:59 -23.20 → 12-07 11:30 -2.84 → 12-07 14:59 -7.17 → 12-08 11:30 +3.06 → 12-09 11:25 -3.59 → 12-09 14:59 -6.06</p><p class="ct-flow"><b>工业气体</b> · 东财 / BK0538 / 亿元<br>12-10 15:00 -0.53</p><p class="ct-flow"><b>工业气体</b> · eastmoney_bkzj / BK0981 / 元<br>12-11 11:29 -557000000.00</p><p class="ct-flow"><b>工业气体</b> · 东方财富bkzj / BK0981 / 亿元<br>12-11 15:00 -4.70</p></details><details><summary>盘前—午盘—收盘追踪记录 · 17 条</summary><table><tr><th>时段</th><th>当时证据与变化</th><th>判定</th></tr><tr><td>2026-12-07 午盘</td><td>午盘延续退潮但流出大幅衰减：工业气体 BK0981 净额 −1.67 亿（12-04 同段 −14.36 亿），氟化工 BK0690 −2.84 亿（同段 −19.76 亿），流出收窄约九成。价格端未修复，工业气体 29 只成分等权 −1.82%、中位 −1.34%、上涨占比 27.6%、无涨停；局域网关注池中船特气 11:30 报 145.82（−3.90%）、多氟多 19.97（−6.55%）。价格、资金、产业三项均不支持，维持不支持。</td><td>不支持</td></tr><tr><td>2026-12-07 午盘<br>历史后补</td><td>午盘延续退潮但流出大幅衰减：工业气体 BK0981 净额 −1.67 亿（12-04 同段 −14.36 亿），氟化工 BK0690 −2.84 亿（同段 −19.76 亿），流出收窄约九成。价格端未修复，工业气体 29 只成分等权 −1.82%、中位 −1.34%、上涨占比 27.6%、无涨停；局域网关注池中船特气 11:30 报 145.82（−3.90%）、多氟多 19.97（−6.55%）。价格与资金不支持，产业仍待确认，维持不支持。</td><td>不支持</td></tr><tr><td>2026-12-07 收盘</td><td>收盘两个板块净额同日扩大：工业气体由 11:30 的 −1.67 亿扩大到 −4.55 亿，氟化工由 −2.84 亿扩大到 −7.17 亿。价格端工业气体 28 只均 −2.83%、中位 −2.02%、上涨占比 17.9%，氟概念 62 只均 −2.43%、上涨占比 27.4%。观察锚同步重挫：中船特气 140.00 元跌 7.74%、多氟多 19.52 元跌 8.66%。跨日反而收窄（12 月 4 日为 −15.71 亿与 −23.20 亿），说明今日是二次杀跌，不是趋势加速。</td><td>不支持</td></tr><tr><td>2026-12-08 午盘</td><td>价格与资金同时转正，原「退潮/不支持」判断需要下修。资金：工业气体 BK0981 +1.73 亿、氟化工 BK0690 +3.06 亿，均回到 0 以上（12-07 收盘为 −4.55 亿 / −7.17 亿，12-07 同段 11:30 为 −1.67 / −2.84 亿）。价格：工业气体 29 只成分等权 +2.90%、中位 +3.04%、上涨占比 96.6%，但 0 只涨停；氟概念 62 只等权 +3.30%、中位 +3.27%、上涨占比 100%、涨停 1。个股：中船特气 143.88（+2.77%）站上 140 元，多氟多 20.26（+3.79%）。三项中价格与资金已修复，产业端仍无新增催化，判部分支持。</td><td>部分支持</td></tr><tr><td>2026-12-08 收盘</td><td>收盘价格继续修复、且比午盘更强：工业气体 28 只等权 +3.05%、中位 +3.51%、上涨占比 100%，氟概念 62 只等权 +3.55%、中位 +3.61%、100%（午盘为 +2.90%／+3.04% 与 +3.30%／+3.27%）。但两块 0 只涨停、龙头金宏气体仅 +6.7%，属跟随普涨、无高度。资金：东财端口整轮断连，收盘净额未取得，午盘 +1.73 亿／+3.06 亿无法顺延。</td><td>部分支持</td></tr><tr><td>2026-12-09 盘前</td><td>12-08 工业气体 28 只等权 +3.05%、中位 +3.51%、上涨占比 100%，净额 +3.10 亿元而波段 −2.35 亿元；氟概念 62 只等权 +3.55%、中位 +3.61%、占比 100%，净额 +4.31 亿元而波段 −4.63 亿元。两块涨停数均为 0，龙头金宏气体只涨 6.7%，阶段由加强转分歧。</td><td>部分支持</td></tr><tr><td>2026-12-09 午盘</td><td>盘前留的 11:30 验收是「看是否有封板与龙头涨幅」，两条都落空。价格：工业气体 28/29 只有效，等权 −1.03%、中位 −1.52%、上涨占比 17.9%、涨停 0 只（12-08 为 0 只涨停、中位 +3.51%、占比 100%）；氟概念 62/63 只 −1.34% / −1.57% / 12.9%、涨停 0 只。龙头：板块内最强为华谊集团 +3.18%，涨幅已不足以带动，金宏气体不再是榜首。资金：工业气体 −2.17 亿元、氟化工概念 −3.59 亿元（12-08 收盘分别为 +3.10 与 +4.31 亿元，同时转负）。封板 0 + 资金转负 + 龙头涨幅降到 3 个点，阶段由分歧降为退潮。</td><td>不支持</td></tr><tr><td>2026-12-09 收盘</td><td>午盘留的 15:00 验收只有一件事：工业气体当日净额能否回到 0 以上（11:30 为 -2.27 亿元）。收盘两条同时触发归档。资金端 15:00 为 -3.73 亿元，较 11:30 再流出 1.46 亿元，全天单边下行、午后没有一次回正；价格端工业气体 28/29 只：等权 -0.72%、中位 -1.04%、上涨占比 17.9%，成分中位低于 -1%。观察锚同步走坏，中船特气 -2.82%、多氟多 -2.37%。剔除板块内最强股华谊集团 +3.55% 后，工业气体 27 只等权 -0.88%、中位 -1.07%、上涨占比 14.8%，弱势不是被一两只大市值股拖累，而是成分普遍下跌。按 12-09 午盘预设条件，本线由跟踪转为退潮归档，历史判断保留不改写。</td><td>不支持</td></tr><tr><td>2026-12-10 收盘</td><td>重新登记的两个条件仍未同时达成：工业气体净额 −0.53 亿元（12-09 为 −3.73 亿元，流出收窄但仍为负），成分中位 +1.06%、上涨占比 89.3%——中位转正是全市场普涨的结果，不是本线独立修复。归档判断维持，不因一日普涨复活。</td><td>不支持</td></tr><tr><td>2026-12-11 盘前</td><td>本轮为 12-11 盘前。12-10 收盘：工业气体净额 −0.53 亿（12-09 为 −3.73 亿，流出收窄但仍为负），成分中位 +1.06%、占比 89.3%——中位转正是全市场普涨的结果，不是本线独立修复。归档判断维持，不因一日普涨复活。</td><td>待验证</td></tr><tr><td>2026-12-11 午盘</td><td>BK0981 工业气体 -5.57 亿（12-10 为 -0.53 亿），流出扩大到 10 倍；盘前设的 15:00 条件「净额转正超过 +3 亿」在上午已不可能达成。板块价格未单列（新浪 256 个板块榜中不在正涨幅前列）。按盘前约定，本线维持归档、不再逐日跟踪。</td><td>不支持</td></tr><tr><td>2026-12-11 收盘</td><td>工业气体 29 只等权 −0.67%／中位 −0.68%／占比 46.4%／gap +0.01，东财工业气体 −4.70 亿元；弱于大盘但跌幅小于半导体主链，属跟随性走弱而非独立杀跌。</td><td>不支持</td></tr></table><p>显示最近12条；完整记录保存在共用档案。本库首次登记：2026-12-06T10:41:44；所述事件日期不等于首次登记日期。</p></details><details><summary>本轮核对依据</summary><div class="ct-evidence"><p><b>268 个概念板块收盘等权、成分中位与上涨占比</b><br>boards[].{name,count,avg,median,up_ratio,gap,top_name,top_pct}<br>TQLEX 横截面按 boards_constituents 逐板自算</p><p><b>东财板块当日主力净额 15:00 采样</b><br>boards[BKxxxx]=[name,net]；567 项<br>data.eastmoney.com/dataapi/bkzj/getbkzj，observed 15:00:01、exchange_clock 14:59:00</p></div></details></article><article class="ct-card" data-topic="password-pqc"><h3>密码安全与后量子密码（PQC）</h3><span class="ct-badge">本轮：不支持</span><span class="ct-badge">价格：不支持</span><span class="ct-badge">资金：待确认</span><span class="ct-badge">产业：待确认</span><p><b>更新影响</b> L2</p><p><b>生命周期</b> 分歧　<b>共识</b> 待确认</p><p><b>当前变化</b> 信息安全 216 只等权 −1.41%／中位 −1.40%／占比 24.9%，信创 288 只 −1.52%／−1.27%／23.8%，财税数字化 67 只 −2.06%／−1.39%／16.7%；板内最强股每日互动属数据要素，不是密码方向。板块资金无独立密码项，未单独取数。</p><p><b>下一次验证</b> 12-14 看信息安全中位与上涨占比能否同时回正；两项不成立即维持退潮。</p><p class="ct-gap"><b>尚未确认</b> 东财无「密码安全」独立板块项，资金只能以信创/信息安全代替，口径不纯。</p><details><summary>原始逻辑、催化与失效条件</summary><p><b>催化</b> 密码升级预期可能带来安全产品改造需求，先传导到密码与安全软件，再由交易情绪扩散至量子硬件。PQC可运行于传统计算机，不等于量子通信订单。 原文/订单等仍需逐项核定。</p><p><b>原判断</b> 密码安全先看早盘资金是否重新加速；量子硬件单列，必须用自身资金和公司业务证明受益。</p><p><b>支持条件</b> 10:00前密码线有两个以上观察样本维持相对强势，板块净额较09:40继续改善；硬件方向另有自己的资金承接。</p><p><b>失效条件</b> 前排高开后回落、回封失败，板块快照净额继续衰减；或只有量子名称股脉冲，安全产品线不跟。</p><p><b>产业链及观察股</b> 密码算法—安全芯片—数据安全服务；产业证据未取得。<br>每日互动 · 信息安全最强股 +20.00%（数据要素属性）</p></details><details><summary>同口径资金轨迹 · 各概念分别看</summary><p>每日累计重置；跨日收盘净额只作对照，不相减冒充盘中新增资金。</p><p class="ct-flow"><b>网络安全</b> · 东财大小单主力口径 / BK0655 / 亿元<br>12-04 11:29 +3.10 → 12-04 14:59 -12.34 → 12-07 11:30 -28.83 → 12-07 14:59 -48.43 → 12-08 11:30 -12.27 → 12-09 14:59 +3.46</p><p class="ct-flow"><b>量子科技</b> · 东财大小单主力口径 / BK0710 / 亿元<br>12-04 09:59 +8.99 → 12-04 11:29 -14.32 → 12-04 14:59 -27.65 → 12-07 11:30 -26.88 → 12-07 14:59 -40.60 → 12-08 11:30 -11.49</p><p class="ct-flow"><b>数据安全</b> · 东财大小单主力口径 / BK1047 / 亿元<br>12-07 11:30 -13.85 → 12-07 14:59 -21.37 → 12-08 11:30 -10.66 → 12-09 14:59 +20.20</p><p class="ct-flow"><b>网络安全</b> · 东财大小单主力口径 / BK0739 / 亿元<br>12-09 11:25 -11.22</p><p class="ct-flow"><b>数据安全</b> · 东财大小单主力口径 / BK1041 / 亿元<br>12-09 11:25 +0.18</p><p class="ct-flow"><b>数据安全</b> · 东财 / BK1047 / 亿元<br>12-10 15:00 +0.84</p><p class="ct-flow"><b>网络安全</b> · 东财 / BK0655 / 亿元<br>12-10 15:00 -7.62</p><p class="ct-flow"><b>数据安全</b> · eastmoney_bkzj / BK1047 / 元<br>12-11 11:29 +111000000.00</p></details><details><summary>盘前—午盘—收盘追踪记录 · 17 条</summary><table><tr><th>时段</th><th>当时证据与变化</th><th>判定</th></tr><tr><td>2026-12-07 午盘</td><td>价格与资金背离扩大，是四条线里分歧最明显的一条。价格局部支持：信息安全 214 只成分有 7 只涨停，格尔软件一字 4 板（媒体记 6 天 5 板）、神州信息 3 板、电科网安 3 板、星光股份早盘封板；但板块中位 −1.40%、上涨占比 25.7%，量子科技 111 只中位 −2.97%、占比 23.4%。资金明确不支持：网络安全 −28.83 亿（12-04 同段 +3.10 亿，由正转负）、量子科技 −26.88 亿（同段 −14.32 亿，流出接近翻倍）、数据安全 −13.85 亿。产业端有 OpenAI 与 Anthropic 把迁移提前到 2027 年上半年的媒体转述，非公司公告，且吉大正元已澄清无抗量子密码收入。整体判部分支持：高度在、资金不在。</td><td>部分支持</td></tr><tr><td>2026-12-07 午盘<br>历史后补</td><td>价格与资金背离扩大，是四条线里分歧最明显的一条。价格局部支持：信息安全 214 只成分有 7 只涨停，格尔软件一字 4 板（媒体记 6 天 5 板）、神州信息 3 板、电科网安 3 板、星光股份早盘封板；但板块中位 −1.40%、上涨占比 25.7%，量子科技 111 只中位 −2.97%、占比 23.4%。资金明确不支持：网络安全 −28.83 亿（12-04 同段 +3.10 亿，由正转负）、量子科技 −26.88 亿（同段 −14.32 亿，流出接近翻倍）、数据安全 −13.85 亿。产业端有 OpenAI 与 Anthropic 把迁移提前到 2027 年上半年的媒体转述，非公司公告，且吉大正元已澄清无抗量子密码收入。整体判部分支持：高度在、资金不在。</td><td>部分支持</td></tr><tr><td>2026-12-07 收盘</td><td>密码线只剩单点：格尔软件 21.31 元一字封板至收盘（+10.02%），但信息安全 209 只均 −2.06%、中位 −2.41%、上涨占比 21.5%。资金三个板块同日扩大：网络安全由 −28.83 亿到 −48.43 亿、量子科技由 −26.88 亿到 −40.60 亿、数据安全由 −13.85 亿到 −21.37 亿，其中数据安全跨日由 12 月 4 日的 +5.94 亿转为负值。原判断的失效条件&quot;只有高标、板块不跟&quot;已成立，判定由午盘的部分支持下修为不支持。</td><td>不支持</td></tr><tr><td>2026-12-08 午盘</td><td>宽度与资金两条达成、高度未达成，属部分修复。12-07 收盘的三条 next_check 中，信息安全 214 只中位 +2.16% 转正、上涨占比 79.0%（要求回到 40% 以上，达成）；网络安全净额 −12.27 亿（要求收窄到 −15 亿以内，达成）；格尔软件未能二板（11:30 报 21.29、−0.09%，盘中最高 22.00、最低 19.81、换手 29.89%），高度条件落空。资金仍为净流出：网络安全 −12.27 亿、量子科技 −11.49 亿、数据安全 −10.66 亿，三条全负，不构成资金验证。</td><td>部分支持</td></tr><tr><td>2026-12-08 收盘</td><td>收盘相对强度不成立：信息安全 209 只等权 +2.25%、中位 +2.34%、上涨占比 82.8%，全部低于全A 中位 +3.41% 与上涨占比 93.5%，是「大盘普涨、本线跑输」的组合。午盘判断为「宽度资金达成、高度未达成」，收盘进一步退化为价格也跑输，仅电科网安 4 板（计算机设备）作为最高板停留在本链外延。资金净额未取得。</td><td>不支持</td></tr><tr><td>2026-12-09 盘前</td><td>12-08 信息安全 209 只等权 +2.25%、中位 +2.34%、上涨占比 82.8%，三项全部低于全 A 的 +3.41% 与 93.5%；仅电科网安 4 板属计算机设备外延，不在密码链主线上。海外飞塔 +9.6%、思科 +5.8% 的强势未在 A 股同步体现。</td><td>不支持</td></tr><tr><td>2026-12-09 午盘</td><td>盘前留的 11:30 验收是「复核上涨占比与连板高度」，两条都不成立。占比：信息安全 209/216 只有效，上涨占比 20.1%（12-08 为 82.8%，一日之内崩塌 62.7 个百分点），等权 −1.13%、中位 −1.63%。高度：板块内涨停 6 只，但最高只有首板（中安科 +10.07%、封单 2.08 亿元），无一只 2 板以上，梯队没有形成。资金：网络安全 −11.22 亿元、数据安全 +0.18 亿元（近乎持平）、跨境支付 −11.92 亿元，密码链本身没有资金接续，量子科技的 +12.94 亿元属另一条逻辑，不能并到本条。原判断「退潮／不支持」维持。</td><td>不支持</td></tr><tr><td>2026-12-09 收盘</td><td>午盘设的 15:00 双条件是：信息安全上涨占比回到 40% 以上、且出现 2 板以上纯正密码标的，两条同时达成才从退潮改回分歧。收盘两条都成立。价格端信息安全 209/216 只：等权 +0.61%、中位 -0.29%、上涨占比 44.5%；高度端电科网安 002268 以 5 连板收在 22.51 元（8 日内 6 次涨停、首封 09:34、最后一次封板 13:43、当日开板 5 次），是密码与网络安全业务最纯正的连板标的。资金端午后大幅回补：网络安全 BK0655 由 11:30 的 -12.57 亿元转为收盘 +3.46 亿元，数据安全 BK1047 由 -0.07 亿元转为 +20.20 亿元，两块同时翻正。个股层面吉大正元 +9.99%（属软件开发行业，首板、8 日 4 板）、格尔软件 +5.67%、三未信安 +5.53%、国盾量子 +5.01%，四只同时走强。但板块整体仍是局部走强：信息安全 209 只等权仅 +0.61%、中位 -0.29%，上涨占比 44.5% 刚过半门槛，剔除飞天诚信后为 +0.52% / -0.29% / 44.2%。因此本线由退潮上调为分歧，不升级为支持。</td><td>部分支持</td></tr><tr><td>2026-12-10 收盘</td><td>一成一败：电科网安收 23.40 元（+3.95%），昨日 5 板今日断板但仍在昨收 22.51 上方，价格没走坏；资金端数据安全 +0.84 亿元、网络安全 −7.62 亿元，一正一负，未形成「连续第二日为正」的合力。信息安全价格中位 +1.00%、上涨占比 70.8%，是被全市场普涨托起来的，不是独立走强。</td><td>部分支持</td></tr><tr><td>2026-12-11 盘前</td><td>本轮为 12-11 盘前。12-10 收盘：电科网安 23.40 元（+3.95%），5 板后断板但仍在 12-09 收盘 22.51 元上方；资金端数据安全 +0.84 亿、网络安全 −7.62 亿，一正一负。信息安全中位 +1.00%、占比 70.8%，是被普涨托起。今日无新增证据，验的是能否重回涨停。</td><td>待验证</td></tr><tr><td>2026-12-11 午盘</td><td>资金一正一负、量级差 40 倍：数据安全 +1.11 亿（少数为正的科技细分）、网络安全 -46.36 亿（12-10 为 -7.62，扩大 6 倍）。价格：电科网安 24.42（+4.36%，昨收 23.40，日内低 23.12），未回涨停（25.74）。盘前设的「能否重回涨停」未达成，两块的合力仍未形成。</td><td>部分支持</td></tr><tr><td>2026-12-11 收盘</td><td>信息安全 216 只等权 −1.41%／中位 −1.40%／占比 24.9%，信创 288 只 −1.52%／−1.27%／23.8%，财税数字化 67 只 −2.06%／−1.39%／16.7%；板内最强股每日互动属数据要素，不是密码方向。板块资金无独立密码项，未单独取数。</td><td>不支持</td></tr></table><p>显示最近12条；完整记录保存在共用档案。本库首次登记：2026-12-06T10:41:44；所述事件日期不等于首次登记日期。</p></details><details><summary>本轮核对依据</summary><div class="ct-evidence"><p><b>268 个概念板块收盘等权、成分中位与上涨占比</b><br>boards[].{name,count,avg,median,up_ratio,gap,top_name,top_pct}<br>TQLEX 横截面按 boards_constituents 逐板自算</p></div></details></article><article class="ct-card" data-topic="civil-explosives"><h3>民爆与特种化工央企整合</h3><span class="ct-badge">本轮：待确认</span><span class="ct-badge">价格：待确认</span><span class="ct-badge">资金：部分支持</span><span class="ct-badge">产业：待确认</span><p><b>更新影响</b> L1</p><p><b>生命周期</b> 退潮　<b>共识</b> 待确认</p><p><b>当前变化</b> 东财民爆概念 −1.58 亿元；通达信 268 块中无同名民爆板块，价格宽度无法用同一口径核对，因此只记资金项，不用其他板块替代。</p><p><b>下一次验证</b> 12-14 若出现新的整合或订单公告，再评估是否重新激活；无则维持归档。</p><p class="ct-gap"><b>尚未确认</b> 通达信无同名民爆板块，价格与宽度缺同口径证据；公告原文未取。</p><details><summary>原始逻辑、催化与失效条件</summary><p><b>催化</b> 直接股权安排先提高事件公司的关注度，再向同行整合预期扩散。映射范围越远，越需要独立公告，而非用同一事件覆盖全化工。 原文/订单等仍需逐项核定。</p><p><b>原判断</b> 观察直接事件股能否在可成交换手中保持承接；泛民爆跟随须验证第二日净额，不把一字板当作可执行买点。</p><p><b>支持条件</b> 开板换手后有回封和承接，民爆概念09:40与10:00净额均为正且增加；同组成员同步改善。</p><p><b>失效条件</b> 直接事件股开板后无法修复，同行补涨回落，板块第二日资金转负。</p><p><b>产业链及观察股</b> 民爆器材—工程服务—央企整合；公告原文本轮未取。<br>待核</p></details><details><summary>同口径资金轨迹 · 各概念分别看</summary><p>每日累计重置；跨日收盘净额只作对照，不相减冒充盘中新增资金。</p><p class="ct-flow"><b>民爆概念</b> · 东财大小单主力口径 / BK1066 / 亿元<br>12-04 09:59 -2.38 → 12-04 11:29 -3.68 → 12-04 14:59 -5.79 → 12-07 11:30 -2.56 → 12-07 14:59 -3.03 → 12-08 11:30 +1.57</p><p class="ct-flow"><b>民爆概念</b> · 东方财富bkzj / BK1066 / 亿元<br>12-11 15:00 -1.58</p></details><details><summary>盘前—午盘—收盘追踪记录 · 15 条</summary><table><tr><th>时段</th><th>当时证据与变化</th><th>判定</th></tr><tr><td>2026-12-07 盘前<br>历史后补</td><td>12-04 收盘资金转负，阶段未能延续；前收盘资金：民爆概念 -5.79 亿（14:59 采样，非 15:00 整点最终值）</td><td>待验证</td></tr><tr><td>2026-12-07 盘前<br>历史后补</td><td>12-04 收盘资金转负，阶段未能延续；前收盘资金：民爆概念 -5.79 亿（14:59 采样，非 15:00 整点最终值）</td><td>待验证</td></tr><tr><td>2026-12-07 午盘</td><td>午盘继续走弱，价格端比资金端更差。民爆概念 BK1066 净额 −2.56 亿（12-04 同段 −3.68 亿，小幅收窄但仍为负），09:40 −1.85 亿到午盘 −2.56 亿全程未转正。价格端出现跌停：午间资讯记保利联合、北化股份、江南化工跌停，本地价格口径跌停估算名单亦含保利联合。该板块在通达信 269 块清单中无对应 6 位代码，只有资金口径与个股证据，不做成分中位。三项中价格与资金均不支持，维持不支持。</td><td>不支持</td></tr><tr><td>2026-12-07 午盘<br>历史后补</td><td>午盘继续走弱，价格端比资金端更差。民爆概念 BK1066 净额 −2.56 亿（12-04 同段 −3.68 亿，小幅收窄但仍为负），09:40 −1.85 亿到午盘 −2.56 亿全程未转正。价格端出现跌停：午间资讯记保利联合、北化股份、江南化工跌停，本地价格口径跌停估算名单亦含保利联合。该板块在通达信 269 块清单中无对应 6 位代码，只有资金口径与个股证据，不做成分中位。三项中价格与资金均不支持，维持不支持。</td><td>不支持</td></tr><tr><td>2026-12-07 收盘</td><td>直接事件锚全部跌停：江南化工 −10.05%、保利联合 −10.02%、北化股份 −10.00%，同属特种化工的建设工业、成飞集成同步跌停；民爆概念净额由 11:30 的 −2.56 亿扩大到 −3.03 亿，跨日仍好于 12 月 4 日的 −5.79 亿。价格已证伪&quot;开板换手后回封承接&quot;的前提，资金收窄没有换来价格修复。</td><td>不支持</td></tr><tr><td>2026-12-08 午盘</td><td>资金转正但龙头未修复，属最弱的一种部分支持。12-07 收盘 next_check：民爆净额能否回到 0 以上——达成（+1.57 亿）；江南化工、保利联合能否打开跌停并翻红——一半达成，保利联合 11:30 报 7.34（+0.96%，盘中最低 6.54 曾逼近跌停）已翻红，江南化工 6.33（−5.66%，最低 6.05）仍大跌。民爆只有东财 BK1066 单一资金口径，无通达信同名 6 位成分，无法自算中位，价格端只能以个股表述。</td><td>部分支持</td></tr><tr><td>2026-12-08 收盘</td><td>收盘确认退潮：代表股五只四涨一深跌——江南化工 −7.90%（收 6.18）、易普力 +3.95%、雅化集团 +5.26%、保利联合 +3.85%、雪峰科技 +3.02%。龙头江南化工在 93.5% 普涨日逆势重挫，同链其余个股只是跟随大盘，不符合「整合预期带动龙头」的原假设。无通达信同名民爆板块，集中度无法自算，个股公告原文未取得。</td><td>不支持</td></tr><tr><td>2026-12-09 收盘</td><td>本线 12-09 追踪库无新事件，最新记录仍是 12-08 收盘，本轮只做价格补记，不把旧资金写成新资金。12-08 收盘留的验收是「12-09 只看江南化工能否止跌（当日 -7.90%）；若继续下跌则按退潮归档」。收盘结果：江南化工 002226 收 6.28 元、+1.62%，止跌成立，归档条件未触发；但扩散没有出现，北化股份 002246 +0.15%、保利联合 002037 -3.71%，三只代表股一涨两跌，等权仍为负。资金维度本轮未取得民爆同名板块（东财 567 个板块与通达信 268 个概念板块均无该板块），按缺口处理，不用价格替代资金。结论：本线维持退潮，不归档也不升级，等一次有公告或资金证据的重新触发。</td><td>待确认</td></tr><tr><td>2026-12-10 收盘</td><td>12-09 留下的两个条件全部失败：江南化工收 6.04 元（−3.82%），跌破 6.28 元的止跌位并触发「单日 −3% 以上且无公告」的归档条款；北化股份 −2.52%、保利联合 −2.61%，两只跟涨股同步走弱。三只代表股在 4362 家上涨、83.5% 宽度的普涨日全部下跌，属独立走坏，不是被大盘拖累。民爆在东财 567 个板块与通达信 268 个概念板块中均无同名板块，资金维度仍为空。</td><td>不支持</td></tr><tr><td>2026-12-11 盘前</td><td>本轮为 12-11 盘前。12-10 收盘：江南化工 6.04 元（−3.82%），跌破 6.28 元止跌位；北化股份 −2.52%、保利联合 −2.61%，三只在 4362 家上涨的普涨日全部下跌，属独立走坏。12-09 预设的归档条款已触发，12-10 已提交「待确认修正」提案。本轮只记录提案仍待用户确认，不重复提交、不改写原阶段。</td><td>待验证</td></tr><tr><td>2026-12-11 午盘</td><td>江南化工 6.06 元（+0.33%，昨收 6.04，日内低 5.82），从低点回升但未收复 6.28 元止跌位；无同名板块，当日净额无法自算。12-10 已提交的归档提案仍待用户确认，本轮只记录状态、不重复提交、不改写原阶段结论，也不因一日微反弹复活。</td><td>待确认</td></tr><tr><td>2026-12-11 收盘</td><td>东财民爆概念 −1.58 亿元；通达信 268 块中无同名民爆板块，价格宽度无法用同一口径核对，因此只记资金项，不用其他板块替代。</td><td>待确认</td></tr></table><p>显示最近12条；完整记录保存在共用档案。本库首次登记：2026-12-06T10:41:44；所述事件日期不等于首次登记日期。</p></details><details><summary>本轮核对依据</summary><div class="ct-evidence"><p><b>东财板块当日主力净额 15:00 采样</b><br>boards[BKxxxx]=[name,net]；567 项<br>data.eastmoney.com/dataapi/bkzj/getbkzj，observed 15:00:01、exchange_clock 14:59:00</p></div></details></article><article class="ct-card" data-topic="digital-identity"><h3>数字身份与跨境支付</h3><span class="ct-badge">本轮：不支持</span><span class="ct-badge">价格：不支持</span><span class="ct-badge">资金：不支持</span><span class="ct-badge">产业：待确认</span><p><b>更新影响</b> L2</p><p><b>生命周期</b> 分歧　<b>共识</b> 待确认</p><p><b>当前变化</b> 跨境支付 CIPS 75 只等权 −1.19%／中位 −0.76%／占比 27.0%，数字货币 100 只 −1.58%／−1.54%／24.2%，电子身份证 43 只 −0.98%／−1.50%／27.9%；东财跨境支付 −46.96 亿元，是今日单板块流出最大的一项。信创 288 只中位 −1.27%、占比 23.8%，信息安全 216 只 −1.40%、24.9%，数字线整体仍在退潮，池内 IT服务 3 只涨停不足以改判。</p><p><b>下一次验证</b> 12-14 看跨境支付净额是否收窄到 −20 亿内、占比是否回到 40%。</p><p class="ct-gap"><b>尚未确认</b> 跨境支付与数字人民币在东财、通达信不同名，跨源不互校；个股净额未取得。</p><details><summary>原始逻辑、催化与失效条件</summary><p><b>催化</b> 可能是密码安全行情向认证与数字金融的扩散，也可能是原有高标的独立博弈。概念重叠不代表催化、业务和持续性完全相同。 原文/订单等仍需逐项核定。</p><p><b>原判断</b> 先观察早盘能否提前形成合力，并与密码安全的节奏区分；未延续则继续C级。</p><p><b>支持条件</b> 早盘板块净额保持正且快照增加，资金排名提升；回踩后恢复，涨势由多个成员共同维持。</p><p><b>失效条件</b> 只有高标、板块不跟；或者早盘资金衰减，仍只靠尾盘脉冲修复。</p><p><b>产业链及观察股</b> 跨境结算—支付牌照—数字身份认证；产业证据未取得。<br>信雅达 600571 · 信创/国产软件最强股 +10.05%（非纯支付标的）；东信和平 002017 · 通信设备 3 板</p></details><details><summary>同口径资金轨迹 · 各概念分别看</summary><p>每日累计重置；跨日收盘净额只作对照，不相减冒充盘中新增资金。</p><p class="ct-flow"><b>电子身份证</b> · 东财大小单主力口径 / BK1075 / 亿元<br>12-04 11:29 -5.06 → 12-04 14:59 -5.97 → 12-07 11:30 -0.00 → 12-07 14:59 -0.29 → 12-08 11:30 -7.06 → 12-09 14:59 +6.64</p><p class="ct-flow"><b>数字货币</b> · 东财大小单主力口径 / BK0883 / 亿元<br>12-04 11:29 -0.31 → 12-04 14:59 -2.60 → 12-07 11:30 +4.93 → 12-07 14:59 +0.30 → 12-08 11:30 -10.46 → 12-09 14:59 +18.34</p><p class="ct-flow"><b>跨境支付</b> · 东财大小单主力口径 / BK1073 / 亿元<br>12-09 11:25 -11.92</p><p class="ct-flow"><b>电子身份证</b> · 东财大小单主力口径 / BK0888 / 亿元<br>12-09 11:25 -0.76</p><p class="ct-flow"><b>数字货币</b> · 东财大小单主力口径 / BK0637 / 亿元<br>12-09 11:25 +1.32</p><p class="ct-flow"><b>跨境支付</b> · 东财大小单主力口径 / BK1071 / 亿元<br>12-09 14:59 -9.09</p><p class="ct-flow"><b>跨境支付</b> · 东财 / BK1071 / 亿元<br>12-10 15:00 +15.91</p><p class="ct-flow"><b>数字货币</b> · 东财 / BK0883 / 亿元<br>12-10 15:00 +4.44</p><p class="ct-flow"><b>电子身份证</b> · 东财 / BK1075 / 亿元<br>12-10 15:00 +2.44</p><p class="ct-flow"><b>跨境支付</b> · eastmoney_bkzj / BK1071 / 元<br>12-11 11:29 -2708000000.00</p><p class="ct-flow"><b>跨境支付</b> · 东方财富bkzj / BK1071 / 亿元<br>12-11 15:00 -46.96</p></details><details><summary>盘前—午盘—收盘追踪记录 · 15 条</summary><table><tr><th>时段</th><th>当时证据与变化</th><th>判定</th></tr><tr><td>2026-12-07 午盘</td><td>四条线里唯一资金转正的方向，但宽度未修复，判部分支持。资金端：数字货币 BK0883 +4.93 亿（12-04 同段 −0.31 亿，为四条线唯一转正项），电子身份证 BK1075 −0.00 亿由 12-04 的 −5.06 亿收窄至打平；但 09:40 的 +5.32 亿到午盘 +4.93 亿是减少，不是增加。价格端：数字货币 100 只成分等权 −0.61%、中位 −0.82%、上涨占比 29.0%、涨停 3 只；电子身份证 43 只 −0.74% / 中位 −0.91% / 占比 32.6% / 涨停 1 只；互联金融 210 只 −0.71% / 中位 −1.00% / 占比 31.9% / 涨停 4 只。资金改善但价格宽度仍在三成以下，不足以认定主线启动。</td><td>部分支持</td></tr><tr><td>2026-12-07 午盘<br>历史后补</td><td>四条线里唯一资金转正的方向，但宽度未修复，判部分支持。资金端：数字货币 BK0883 +4.93 亿（12-04 同段 −0.31 亿，为四条线唯一转正项），电子身份证 BK1075 −0.00 亿由 12-04 的 −5.06 亿收窄至打平；但 09:40 的 +5.32 亿到午盘 +4.93 亿是减少，不是增加。价格端：数字货币 100 只成分等权 −0.61%、中位 −0.82%、上涨占比 29.0%、涨停 3 只；电子身份证 43 只 −0.74% / 中位 −0.91% / 占比 32.6% / 涨停 1 只；互联金融 210 只 −0.71% / 中位 −1.00% / 占比 31.9% / 涨停 4 只。资金改善但价格宽度仍在三成以下，不足以认定主线启动。</td><td>部分支持</td></tr><tr><td>2026-12-07 收盘</td><td>资金仍正但强度腰斩：数字货币由 11:30 的 +4.93 亿回落到 +0.30 亿，电子身份证 −0.29 亿；价格端数字货币 99 只均 −1.27%、中位 −1.70%、上涨占比 28.3%，数据确权 65 只上涨占比 18.5%，数据要素 372 只中位 −2.25%。跨日方向没坏：数字货币由 12 月 4 日的 −2.60 亿转正、电子身份证由 −5.97 亿收窄到 −0.29 亿，但午盘设定的上调条件（净额升过 +5.32 亿、中位回 0 以上、上涨占比过 40%）三项全部未达成，涨势也没有由多个成员共同维持，判定由部分支持下修为不支持。</td><td>不支持</td></tr><tr><td>2026-12-08 午盘</td><td>价格宽度为正但资金转负，是本轮最典型的「宽度骗人」。资金：数字货币 −10.46 亿、电子身份证 −7.06 亿（12-07 收盘为 +0.30 亿 / −0.29 亿），双双恶化。价格：数字货币 100 只等权 +1.16%、中位 +1.44%、上涨占比 73.0%、涨停 1；电子身份证 43 只 +0.54% / +1.50% / 60.5% / 1，宽度全部为正但中位远低于全A 的 +3.08%。个股层面已出现反向证据：全A 6 只非 ST 跌停中有 3 只属该方向（大唐电信 −9.95%、东华软件 −10.01%、楚天龙 −9.99%）。</td><td>不支持</td></tr><tr><td>2026-12-08 收盘</td><td>收盘维持退潮且是全市场最弱一档：数字货币 99 只等权 +1.62%、中位 +1.94%、占比 79.8%；电子身份证 43 只等权 +1.08%、中位 +2.08%、占比 65.1%（268 块倒数第 6）；跨境支付CIPS +0.87%／+1.16%／62.2%（倒数第 2）。三块上涨占比全部低于 80%，在 93.5% 普涨日属明显跑输。午盘记录的资金流出（数字货币 −10.46 亿、电子身份证 −7.06 亿）收盘无法复核，净额端口整轮不可用。</td><td>不支持</td></tr><tr><td>2026-12-09 盘前</td><td>12-08 数字货币 99 只等权 +1.62%、中位 +1.94%、占比 79.8%，净额 −2.27 亿元；电子身份证 43 只 +1.08%、中位 +2.08%、占比 65.1%，在 268 个板块中排倒数第 6，净额 −6.24 亿元；跨境支付 CIPS 等权 +0.87%、中位 +1.16%、占比 62.2%，排倒数第 2，净额 −24.70 亿元。三块均为净流出，阶段为退潮。</td><td>不支持</td></tr><tr><td>2026-12-09 午盘</td><td>盘前留的验收是「11:30 与 15:00 各复核一次占比与净额」，前半段已复核完成。价格：数字货币 99/100 只有效，等权 −1.48%、中位 −1.77%、上涨占比 13.1%、涨停 2 只（中科金财首板、其余为跨板块溢出）；电子身份证 43/43 只 −1.73% / −1.88% / 9.3%、涨停 0 只，在 268 个板块中属最弱一档。资金：跨境支付 −11.92 亿元、电子身份证 −0.76 亿元、数字货币 +1.32 亿元，三项里只有数字货币微正。占比继续走低、净额两负一微正，原「退潮／不支持」维持，不做下修也不做上调。</td><td>不支持</td></tr><tr><td>2026-12-09 收盘</td><td>午盘设的归档条件是：电子身份证上涨占比仍低于 15%、且跨境支付净额为负，两条同时成立才归档；三块同时转正才重新纳入跟踪。收盘是一条不达、一条达成。价格端电子身份证 43 只等权 +1.52%、中位 +0.00%、上涨占比 46.5%，远高于 15% 的门槛，归档不成立；数字货币 99 只 +0.88% / +0.00% / 47.5%，跨境支付CIPS 74 只 +0.83% / +0.17% / 54.1%，三块等权全部为正。资金端却是两块正一块负：数字货币 BK0883 +18.34 亿元、电子身份证 BK1075 +6.64 亿元、跨境支付 BK1071 -9.09 亿元，跨境支付全天没有回正，三块同时转正的条件不成立。个股神州信息 +9.98%（收 14.76 元，首板、9 日 5 板）、常山北明 +1.00%，高度集中在少数标的。剔除飞天诚信后三块中位分别落到 -0.05%、-0.02%、+0.16%，正收益主要来自单票溢出，板块中位并未真正转正。因此本线维持退潮，但由「待归档」改列「分歧观察」：价格不弱、资金未确认。</td><td>部分支持</td></tr><tr><td>2026-12-10 收盘</td><td>12-09 留下的两个条件同时成立：跨境支付 BK1071 由 −9.09 亿元转为 +15.91 亿元；三块成分中位全部站上零轴——数字货币 +1.42%（占比 81.8%）、电子身份证 +1.06%（74.4%）、跨境支付CIPS +1.09%（81.1%）。移动支付 +13.19 亿元、数字货币 +4.44 亿元、电子身份证 +2.44 亿元同步为正。按 12-09 约定，本线由退潮条件解除、回到分歧。</td><td>部分支持</td></tr><tr><td>2026-12-11 盘前</td><td>本轮为 12-11 盘前。12-10 收盘三项中位全部站上零轴：数字货币 +1.42%（占比 81.8%）、电子身份证 +1.06%（74.4%）、跨境支付CIPS +1.09%（81.1%）；跨境支付 BK1071 由 −9.09 亿转为 +15.91 亿。按 12-09 约定本线由退潮解除回到分歧。今日尚无新增证据，要看能否连续第二日。</td><td>待验证</td></tr><tr><td>2026-12-11 午盘</td><td>盘前 11:30 条件直接落空。资金：跨境支付 BK1071 -27.08 亿（12-10 为 +15.91）、数字货币 -8.57、电子身份证 -4.32、移动支付 -7.60，四块全部转负，量级远超「守住 10 亿」的门槛。价格只取到个股：东信和平 17.38（+10.00%，3 板，封单 1.79 亿）逆势封板，但所属链整体流出，属个股不属板块。</td><td>不支持</td></tr><tr><td>2026-12-11 收盘</td><td>跨境支付 CIPS 75 只等权 −1.19%／中位 −0.76%／占比 27.0%，数字货币 100 只 −1.58%／−1.54%／24.2%，电子身份证 43 只 −0.98%／−1.50%／27.9%；东财跨境支付 −46.96 亿元，是今日单板块流出最大的一项。信创 288 只中位 −1.27%、占比 23.8%，信息安全 216 只 −1.40%、24.9%，数字线整体仍在退潮，池内 IT服务 3 只涨停不足以改判。</td><td>不支持</td></tr></table><p>显示最近12条；完整记录保存在共用档案。本库首次登记：2026-12-06T10:41:44；所述事件日期不等于首次登记日期。</p></details><details><summary>本轮核对依据</summary><div class="ct-evidence"><p><b>268 个概念板块收盘等权、成分中位与上涨占比</b><br>boards[].{name,count,avg,median,up_ratio,gap,top_name,top_pct}<br>TQLEX 横截面按 boards_constituents 逐板自算</p><p><b>东财板块当日主力净额 15:00 采样</b><br>boards[BKxxxx]=[name,net]；567 项<br>data.eastmoney.com/dataapi/bkzj/getbkzj，observed 15:00:01、exchange_clock 14:59:00</p></div></details></article><article class="ct-card" data-topic="hbm-semi-equipment"><h3>高带宽内存与半导体设备</h3><span class="ct-badge">本轮：不支持</span><span class="ct-badge">价格：不支持</span><span class="ct-badge">资金：不支持</span><span class="ct-badge">产业：不支持</span><p><b>更新影响</b> L3 · 待确认修正，原判断保留</p><p><b>生命周期</b> 退潮　<b>共识</b> 待确认</p><p><b>当前变化</b> 价格加速下行：存储芯片 189 只 −2.65%／中位 −2.82%／占比 12.0%，先进封装 168 只 −2.25%／−2.30%／13.0%，光通信 138 只 −1.86%／−1.69%／17.2%。资金：半导体 −45.12 亿（日内最深 −133.78 亿 @11:15，午后回流约 88 亿未转正）、存储芯片 −40.72、先进封装 −36.03、光通信模块 −19.49。科创50 −2.82% 收 1347.97，跌破盘前设定的 1380 界。12-08 登记的「HBM 与光刻机波段净额维持为正」已连续未兑现，阶段判断由「退潮」进一步确认，本次只追加待确认修正，不覆盖原记录。</p><p><b>下一次验证</b> 12-14 15:00 看半导体净额与科创50 1380 这条线；两条同时不成立即维持退潮，转正才需提出撤回修正。</p><p class="ct-gap"><b>尚未确认</b> 波段净额与进攻/撤离天数依赖 16:30 资金雷达档，本轮未产出；个股净额未取得。</p><details><summary>原始逻辑、催化与失效条件</summary><p><b>催化</b> 原文尚未绑定</p><p><b>原判断</b> AI 算力硬件需求推动高带宽内存与半导体设备的订单与资本开支上行，资金会先于业绩在板块层面体现。</p><p><b>支持条件</b> 高带宽内存与半导体设备的波段净额同时为正，且板块内出现 3 只以上封板、龙头换手后仍维持涨幅。</p><p><b>失效条件</b> 半导体概念波段净额继续为负，或高带宽内存当日净额转负，或龙头开板后跟风股同步回落。</p><p><b>产业链及观察股</b> 存储（DRAM/HBM）—先进封装—半导体设备；本轮无订单与稼动率证据。<br>艾为电子 688798 · 逆势涨停 +20.01%，汽车芯片；航锦科技 · 存储芯片与 CPO 双板块最强股 +10.02%</p></details><details><summary>同口径资金轨迹 · 各概念分别看</summary><p>每日累计重置；跨日收盘净额只作对照，不相减冒充盘中新增资金。</p><p class="ct-flow"><b>高带宽内存</b> · 通达信 / BK1152.DC / 亿元<br>12-08 15:00 +17.84</p><p class="ct-flow"><b>半导体设备</b> · 通达信 / BK1326.DC / 亿元<br>12-08 15:00 +17.86</p><p class="ct-flow"><b>高带宽内存</b> · 东财大小单主力口径 / BK1152 / 亿元<br>12-09 11:25 -6.45 → 12-09 14:59 -3.52</p><p class="ct-flow"><b>存储芯片</b> · 东财大小单主力口径 / BK1036 / 亿元<br>12-09 11:25 -28.78</p><p class="ct-flow"><b>先进封装</b> · 东财大小单主力口径 / BK1036x / 亿元<br>12-09 11:25 -17.48</p><p class="ct-flow"><b>存储芯片</b> · 东财大小单主力口径 / BK1137 / 亿元<br>12-09 14:59 -7.98</p><p class="ct-flow"><b>先进封装</b> · 东财大小单主力口径 / BK1101 / 亿元<br>12-09 14:59 -16.22</p><p class="ct-flow"><b>半导体概念</b> · 东财大小单主力口径 / BK0917 / 亿元<br>12-09 14:59 -20.20</p><p class="ct-flow"><b>半导体概念</b> · 东财 / BK1036 / 亿元<br>12-10 15:00 +128.85</p><p class="ct-flow"><b>先进封装</b> · 东财 / BK1037 / 亿元<br>12-10 15:00 +66.51</p><p class="ct-flow"><b>半导体概念</b> · eastmoney_bkzj / BK0917 / 元<br>12-11 11:29 -12921000000.00</p><p class="ct-flow"><b>存储芯片</b> · eastmoney_bkzj / BK1137 / 元<br>12-11 11:29 -7091000000.00</p><p class="ct-flow"><b>半导体概念</b> · 东方财富bkzj / BK0917 / 亿元<br>12-11 15:00 -45.12</p><p class="ct-flow"><b>存储芯片</b> · 东方财富bkzj / BK1137 / 亿元<br>12-11 15:00 -40.72</p><p class="ct-flow"><b>先进封装</b> · 东方财富bkzj / BK1101 / 亿元<br>12-11 15:00 -36.03</p></details><details><summary>盘前—午盘—收盘追踪记录 · 7 条</summary><table><tr><th>时段</th><th>当时证据与变化</th><th>判定</th></tr><tr><td>2026-12-09 盘前</td><td>12-08 高带宽内存当日净额 +17.84 亿元、波段 +6.22 亿元、3 日 +15.93 亿元、5 日 +35.76 亿元，板块排名 1/406；半导体设备 +17.86 亿元、波段 +5.38 亿元、3 日 +14.83 亿元、5 日 +30.26 亿元，排名 1/337。同链的半导体概念当日 +143.68 亿元但 3 日 −124.14 亿元、5 日 −131.89 亿元，存储芯片当日 +46.37 亿元而波段 −14.28 亿元。</td><td>部分支持</td></tr><tr><td>2026-12-09 午盘</td><td>盘前留的 11:30 验收是「复核波段净额与封板数」，两项都不成立。资金：高带宽内存当日 −6.45 亿元（12-08 收盘 +17.84 亿元，由正转负），同链存储芯片 −28.78 亿元、先进封装 −17.48 亿元、第三代半导体 −23.56 亿元、半导体概念 −43.57 亿元，四块同时为负。价格：存储芯片 184 只有效成分等权 −1.47%、中位 −2.01%、上涨占比 21.2%；先进封装 161 只 −1.65% / −2.06% / 14.3%。封板：板块内封板标的是快克智能（自动化）、诚邦股份（半导体）、奥普光电（军工电子），均为跨板块溢出，本链无纯正梯队。半导体设备的当日净额未取得（该源无同名板块），记缺口，不以价格替代。原判断「分歧／部分支持」下修为不支持。</td><td>不支持</td></tr><tr><td>2026-12-09 收盘</td><td>午盘留的两级验收全部不成立。14:00 那一级要求高带宽内存净额从 -6.45 亿元收窄一半以内，实际是 -6.80 亿元，反而扩大；15:00 那一级要求全天净额维持为正，实际收盘 -3.52 亿元，仍在负值。价格端存储芯片 184/189 只：等权 -0.45%、中位 -1.00%、上涨占比 31.0%；先进封装 161/168 只：等权 -0.79%、中位 -1.17%、上涨占比 22.4%；第三代半导体 164/173 只：等权 -0.99%、中位 -1.41%、上涨占比 17.7%。唯一达标的是存储芯片中位回到 -1.00%，正好压在门槛上，不构成转强。当日最容易被误读的是科创50 收涨 +1.09%：它由海光信息 +5.72%、寒武纪 +3.03%、中芯国际 +1.24% 三只权重撑起，而芯片板块 841 只等权 -0.66%、中位 -1.14%、上涨占比 25.0%，指数与板块方向相反。结论：本线维持退潮，不因指数收红改判。</td><td>不支持</td></tr><tr><td>2026-12-10 收盘</td><td>两条验收一条成立、一条无法判定：存储芯片 184/189 只等权 +1.83%、中位 +1.60%、上涨占比 79.9%，中位远好于 −0.5% 的门槛；但高带宽内存 BK1152 本轮未被东财 bkzj 返回，净额无法判定。可旁证的是半导体概念 +128.85 亿元、存储芯片 +92.31 亿元、先进封装 +66.51 亿元同日大幅流入，路径为 09:40 +4.1 → 11:30 +143.3 → 15:00 +128.8 亿元。价格与资金同日转好，但科创50 由 +6.50% 收窄到 +0.44%，权重端在被兑现。</td><td>部分支持</td></tr><tr><td>2026-12-11 盘前</td><td>本轮为 12-11 盘前。基线是 12-10：半导体概念 +128.85 亿、存储芯片 +92.31 亿、先进封装 +66.51 亿，存储芯片 184/189 只中位 +1.60%、占比 79.9%；但科创50 从 +6.50% 收窄到 +0.44%。新增变量：美东 12-10 英伟达 −5%、英特尔 −7%、AMD −7%、存储芯片股重挫，A 股 15:00 收盘时该信息尚未产生。今日要看资金能否在外部冲击下守住，而不是继续放大。</td><td>待验证</td></tr><tr><td>2026-12-11 午盘</td><td>盘前「分歧／部分支持」今日全线证伪。资金：半导体概念 -129.21 亿（12-10 为 +128.85，全额反转）、存储芯片 -70.91（12-10 +92.31）、先进封装 -58.51（12-10 +66.51）、高带宽内存 BK1152 -22.74。价格：科创50 1336.826（-3.63%），跌破盘前设的 1380 防线，且较开再跌 0.74%，是唯一上午继续走弱的宽基。</td><td>不支持</td></tr><tr><td>2026-12-11 收盘</td><td>价格加速下行：存储芯片 189 只 −2.65%／中位 −2.82%／占比 12.0%，先进封装 168 只 −2.25%／−2.30%／13.0%，光通信 138 只 −1.86%／−1.69%／17.2%。资金：半导体 −45.12 亿（日内最深 −133.78 亿 @11:15，午后回流约 88 亿未转正）、存储芯片 −40.72、先进封装 −36.03、光通信模块 −19.49。科创50 −2.82% 收 1347.97，跌破盘前设定的 1380 界。12-08 登记的「HBM 与光刻机波段净额维持为正」已连续未兑现，阶段判断由「退潮」进一步确认，本次只追加待确认修正，不覆盖原记录。</td><td>不支持</td></tr></table><p>显示最近12条；完整记录保存在共用档案。本库首次登记：2026-12-09T09:04:18；所述事件日期不等于首次登记日期。</p></details><details><summary>本轮核对依据</summary><div class="ct-evidence"><p><b>268 个概念板块收盘等权、成分中位与上涨占比</b><br>boards[].{name,count,avg,median,up_ratio,gap,top_name,top_pct}<br>TQLEX 横截面按 boards_constituents 逐板自算</p><p><b>东财板块当日主力净额 15:00 采样</b><br>boards[BKxxxx]=[name,net]；567 项<br>data.eastmoney.com/dataapi/bkzj/getbkzj，observed 15:00:01、exchange_clock 14:59:00</p><p><b>隔夜美股与亚太科技股杀跌</b><br>期货日报 08:18；财联社韩股熔断；第一财经 09:23<br>亿信 /v2/search source=web，http 200</p><p><b>15:00 指数末值与成交额、涨停首封池</b><br>indices[].last/prev/chg；amount.total（沪 000001＋深综 399106）；zt.zt（57）与 zt.zb（15）<br>新浪 5 分钟 K 线 15:00 末根＋东财 push2ex 涨停池（首封时间切 cutoff）</p></div></details></article><article class="ct-card" data-topic="quantum-tech"><h3>量子科技</h3><span class="ct-badge">本轮：不支持</span><span class="ct-badge">价格：不支持</span><span class="ct-badge">资金：不支持</span><span class="ct-badge">产业：待确认</span><p><b>更新影响</b> L2</p><p><b>生命周期</b> 分歧　<b>共识</b> 待确认</p><p><b>当前变化</b> 量子科技 111 只等权 −1.13%／中位 −1.60%／占比 21.9%，东财量子科技 −25.34 亿元；板内最强股长虹美菱属家电，不构成量子方向的产业承接。12-09 登记的「板内涨停不低于 8 家、中位不跌回零轴」两项今日均不成立，扩散度从过半降到约两成。</p><p><b>下一次验证</b> 12-14 15:00 看板内中位与上涨占比能否回到 50% 以上；仍低于 30% 则按退潮处理。</p><p class="ct-gap"><b>尚未确认</b> 板内涨停家数未单独统计（push2ex 池内无量子行业标签），只用中位与占比判定。</p><details><summary>原始逻辑、催化与失效条件</summary><p><b>催化</b> 原文尚未绑定</p><p><b>原判断</b> 缩量普跌日里资金单边集中到量子科技，若次日该板块净额仍为正、且剔除最强股后成分中位不回落到负值，则确认为独立主线；若净额转负或中位转负，则判定为单票溢出，不作为主线。</p><p><b>支持条件</b> 待核</p><p><b>失效条件</b> 待核</p><p><b>产业链及观察股</b> 量子通信—量子计算—量子测量；产业证据本轮未取得。<br>长虹美菱 · 板内最强 +10.06%（家电属性，非纯量子标的）</p></details><details><summary>同口径资金轨迹 · 各概念分别看</summary><p>每日累计重置；跨日收盘净额只作对照，不相减冒充盘中新增资金。</p><p class="ct-flow"><b>量子科技</b> · 东财大小单主力口径 / BK0710 / 亿元<br>12-09 14:59 +38.45</p><p class="ct-flow"><b>量子科技</b> · 东财 / BK0710 / 亿元<br>12-10 15:00 -3.93</p><p class="ct-flow"><b>量子科技</b> · eastmoney_bkzj / BK0710 / 元<br>12-11 11:29 -2198657024.00</p><p class="ct-flow"><b>量子科技</b> · 东方财富bkzj / BK0710 / 亿元<br>12-11 15:00 -25.34</p></details><details><summary>盘前—午盘—收盘追踪记录 · 5 条</summary><table><tr><th>时段</th><th>当时证据与变化</th><th>判定</th></tr><tr><td>2026-12-09 收盘</td><td>本条为本轮首次知悉并登记，不替换原有 5 条关注池。事实：量子科技 105/111 只：等权 +1.59%、中位 +0.40%、上涨占比 52.4%，是 268 个概念板块中唯一成分中位站上 +0.4% 的板块；资金端 +38.45 亿元，全天单边流入、午后加速，午后增量 +25.63 亿元，是当日净流入最大的概念板块。但集中度必须扣减：板块内最强股飞天诚信 300386 收 14.12 元、+19.97%，同时是 16 个通达信概念板块的第一强股，其中量子科技、电子身份证、数字货币、跨境支付CIPS、信息安全、操作系统、MCU芯片 七块属数字安全与支付方向，属单票跨板块溢出。剔除它后量子科技 104 只等权 +1.42%、中位 +0.32%、上涨占比 51.9%，仍为正但强度明显下降。产业端本轮未取得量子通信/量子计算的订单或政策原文，只有板块价格与供应商主力净额。因此登记为分歧，不认定主线启动。</td><td>部分支持</td></tr><tr><td>2026-12-10 收盘</td><td>三条验收两成一败：① 量子科技 BK0710 全天净额为 −3.93 亿元（09:40 −1.6、10:00 −8.4、11:30 −0.2、15:00 −3.93），未过 +10 亿元的正向门槛且由昨日 +38.45 亿转为流出；② 剔除最强股盛邦安全后中位仍 +0.66%、上涨占比 66.3%，扩散成立；③ 板内涨停由 12-09 的 12 家降到 5 家（东信和平、恒宝股份、电子城、设计总院、盛邦安全），高度收缩。资金与高度同时退，扩散靠价格撑着。</td><td>部分支持</td></tr><tr><td>2026-12-11 盘前</td><td>本轮为 12-11 盘前。12-10 收盘：BK0710 全天净额 −3.93 亿（由 12-09 的 +38.45 亿转为流出），但剔除最强股后中位仍 +0.66%、占比 66.3%；板内涨停由 12-09 的 12 家降到 5 家（东信和平、恒宝股份、电子城、设计总院、盛邦安全），高度在收缩。今日无新增证据，资金与高度同时退的问题仍未解决。</td><td>待验证</td></tr><tr><td>2026-12-11 午盘</td><td>BK0710 净额 -21.99 亿（12-10 为 -3.93 亿），连续第二日为负且负值扩大到 5.6 倍，触发 12-10 预设条款「若今日仍为负则本线降级，不再给主线资格」。板内涨停家数与成分中位本轮未取得，故只提交降级提案、不改正式阶段。</td><td>不支持</td></tr><tr><td>2026-12-11 收盘</td><td>量子科技 111 只等权 −1.13%／中位 −1.60%／占比 21.9%，东财量子科技 −25.34 亿元；板内最强股长虹美菱属家电，不构成量子方向的产业承接。12-09 登记的「板内涨停不低于 8 家、中位不跌回零轴」两项今日均不成立，扩散度从过半降到约两成。</td><td>不支持</td></tr></table><p>显示最近12条；完整记录保存在共用档案。本库首次登记：2026-12-09T17:06:12；所述事件日期不等于首次登记日期。</p></details><details><summary>本轮核对依据</summary><div class="ct-evidence"><p><b>268 个概念板块收盘等权、成分中位与上涨占比</b><br>boards[].{name,count,avg,median,up_ratio,gap,top_name,top_pct}<br>TQLEX 横截面按 boards_constituents 逐板自算</p><p><b>东财板块当日主力净额 15:00 采样</b><br>boards[BKxxxx]=[name,net]；567 项<br>data.eastmoney.com/dataapi/bkzj/getbkzj，observed 15:00:01、exchange_clock 14:59:00</p></div></details></article><article class="ct-card" data-topic="consumer-spending"><h3>内需消费（粮食·预制菜·新零售·旅游·免税）</h3><span class="ct-badge">本轮：部分支持</span><span class="ct-badge">价格：支持</span><span class="ct-badge">资金：部分支持</span><span class="ct-badge">产业：待确认</span><p><b>更新影响</b> L2</p><p><b>生命周期</b> 启动　<b>共识</b> 待确认</p><p><b>当前变化</b> 本轮价格换成低价载体：白酒 −0.26%／中位 −0.50%／占比 46.9%（昨日 +3.27%／93.9%），接力的是粮食 +1.88%／+1.91%／86.0%、预制菜 +2.07%／+1.91%／85.8%、新零售 +1.86%／+1.72%／78.8%、免税 +2.10%／+0.95%／71.4%。资金同步但规模小：新零售 +18.60 亿、预制菜 +5.96、粮食 +4.97、白酒 −11.40（东财 15:00）。高度上西安饮食 5 板一字未开板、会稽山断板，2 板以上 15 只，炸板率 20.8% 较昨日 33.7% 回落。</p><p><b>下一次验证</b> 12-14 15:00 看内需四块中位是否连续为正、新零售净额是否守住 +15 亿；中位转负即降为单日政策脉冲。</p><p class="ct-gap"><b>尚未确认</b> 白酒资金转负、内需净额合计不足科技流出的三分之一；产业端只有会议表述，无订单与报表证据。</p><details><summary>原始逻辑、催化与失效条件</summary><p><b>催化</b> 12-10 大消费集体走强，旅游酒店、食品饮料方向领涨（亿信收评：西安饮食 7 天 5 板、会稽山 4 连板，峨眉山A、西藏旅游 2 连板）；本轮未取得消费刺激政策原文，催化只到媒体层面。</p><p><b>原判断</b> 若消费的价格、宽度与高度三项同时成立且持续两日，才可作为新主线登记；单日普涨只算轮动。</p><p><b>支持条件</b> 12-11 同口径：消费链中位维持正值、炸板率降至 30% 以下，且西安饮食或会稽山晋级 5 板。</p><p><b>失效条件</b> 12-11 消费链中位转负且两只 4 板同时断板。</p><p><b>产业链及观察股</b> 粮食与种植—预制菜与餐饮供应链—零售与免税—旅游景区；订单与报表证据仍缺。<br>西安饮食 000721 · 5 板一字，酒店餐饮；红太阳 000525 · 虫害防治/草甘膦最强 +10.02%；南宁百货 600712 · 一般零售 2 板</p></details><details><summary>同口径资金轨迹 · 各概念分别看</summary><p>每日累计重置；跨日收盘净额只作对照，不相减冒充盘中新增资金。</p><p class="ct-flow"><b>白酒</b> · 东财 / BK0896 / 亿元<br>12-10 15:00 +12.18</p><p class="ct-flow"><b>旅游概念</b> · 东财 / BK0481 / 亿元<br>12-10 15:00 +9.24</p><p class="ct-flow"><b>新零售</b> · 东财 / BK0861 / 亿元<br>12-10 15:00 +10.89</p><p class="ct-flow"><b>新零售</b> · eastmoney_bkzj / BK0825 / 元<br>12-11 11:29 +813521632.00</p><p class="ct-flow"><b>白酒</b> · eastmoney_bkzj / BK0896 / 元<br>12-11 11:29 -1284000000.00</p><p class="ct-flow"><b>新零售</b> · 东方财富bkzj / BK0825 / 亿元<br>12-11 15:00 +18.60</p><p class="ct-flow"><b>预制菜概念</b> · 东方财富bkzj / BK1025 / 亿元<br>12-11 15:00 +5.96</p><p class="ct-flow"><b>粮食概念</b> · 东方财富bkzj / BK1086 / 亿元<br>12-11 15:00 +4.97</p><p class="ct-flow"><b>白酒</b> · 东方财富bkzj / BK0896 / 亿元<br>12-11 15:00 -11.40</p></details><details><summary>盘前—午盘—收盘追踪记录 · 4 条</summary><table><tr><th>时段</th><th>当时证据与变化</th><th>判定</th></tr><tr><td>2026-12-10 收盘</td><td>本条为本轮首次知悉并登记，不替换原有 6 条关注池。价格：白酒概念 49/51 只等权 +3.27%、中位 +2.71%、上涨占比 93.9%、gap +0.56；免税 49/49 +3.13%／+2.79%／95.9%；预制菜 106/110 +2.99%／+2.70%／98.1%；旅游 148/150 +2.85%／+2.26%／93.2%；新零售 322/331 +2.76%／+2.57%／93.5%——五项 gap 全部 ≤0.59，宽度不是单票拉的。资金：白酒 +12.18 亿、新零售 +10.89 亿、旅游 +9.24 亿、免税 +5.17 亿元，全天稳定为正、无午后加速，规模只有半导体的十分之一。高度：西安饮食 4 板（首封 09:31、零开板）、会稽山 4 板（14:47 尾盘封），涨停池行业第一为旅游及景区 6 只。</td><td>部分支持</td></tr><tr><td>2026-12-11 盘前</td><td>本轮为 12-11 盘前，尚无今日价格与资金。基线是 12-10 收盘：白酒等权 +3.27%、免税 +3.13%、预制菜 +2.99%、旅游 +2.85%、新零售 +2.76%，占比 93%—98%、gap ≤0.59；资金白酒 +12.18 亿、新零售 +10.89 亿、旅游 +9.24 亿。今日新增变量是隔夜美股跌约 3%，消费的防御属性与外部杀估值方向相反，开盘后要看它是承接还是被一起卖出。</td><td>待验证</td></tr><tr><td>2026-12-11 午盘</td><td>11:30 只兑现为细分内需，不是全链。资金：新零售 BK0825 +8.14 亿（567 块首位）、乳业 +5.01、粮食 +4.64、农药兽药 +4.19、预制菜 +2.99；而昨日领涨的白酒 -12.84（12-10 为 +12.18）、旅游概念 -3.94（12-10 +9.24）、免税 -1.27 全部转流出。宽度：新零售 327 只中位 +0.36%、上涨占比 56.3%（差 60% 门槛 3.7 点），种业 13 只 +1.54%/100%，水产品 12 只 +1.44%/58.3%，旅游概念 149 只 -0.60%/34.9%。高度：西安饮食 5 板、峨眉山Ａ 3 板，炸板率 26.9%（12-10 为 33.7%）。</td><td>部分支持</td></tr><tr><td>2026-12-11 收盘</td><td>本轮价格换成低价载体：白酒 −0.26%／中位 −0.50%／占比 46.9%（昨日 +3.27%／93.9%），接力的是粮食 +1.88%／+1.91%／86.0%、预制菜 +2.07%／+1.91%／85.8%、新零售 +1.86%／+1.72%／78.8%、免税 +2.10%／+0.95%／71.4%。资金同步但规模小：新零售 +18.60 亿、预制菜 +5.96、粮食 +4.97、白酒 −11.40（东财 15:00）。高度上西安饮食 5 板一字未开板、会稽山断板，2 板以上 15 只，炸板率 20.8% 较昨日 33.7% 回落。</td><td>部分支持</td></tr></table><p>显示最近12条；完整记录保存在共用档案。本库首次登记：2026-12-10T19:06:53；所述事件日期不等于首次登记日期。</p></details><details><summary>本轮核对依据</summary><div class="ct-evidence"><p><b>268 个概念板块收盘等权、成分中位与上涨占比</b><br>boards[].{name,count,avg,median,up_ratio,gap,top_name,top_pct}<br>TQLEX 横截面按 boards_constituents 逐板自算</p><p><b>东财板块当日主力净额 15:00 采样</b><br>boards[BKxxxx]=[name,net]；567 项<br>data.eastmoney.com/dataapi/bkzj/getbkzj，observed 15:00:01、exchange_clock 14:59:00</p><p><b>中央经济工作会议扩内需表述与零售板块反应</b><br>新华社 12-11 01:12；零售板块低开高走；中证报 08:49<br>亿信 /v2/search source=web，http 200</p><p><b>15:00 指数末值与成交额、涨停首封池</b><br>indices[].last/prev/chg；amount.total（沪 000001＋深综 399106）；zt.zt（57）与 zt.zb（15）<br>新浪 5 分钟 K 线 15:00 末根＋东财 push2ex 涨停池（首封时间切 cutoff）</p></div></details></article></div></section></main><script type="application/json" id="approved-evidence">[{"id": "S1", "title": "15:00 指数末值与成交额、涨停首封池", "locator": "indices[].last/prev/chg；amount.total（沪 000001＋深综 399106）；zt.zt（57）与 zt.zb（15）", "verification": "新浪 5 分钟 K 线 15:00 末根＋东财 push2ex 涨停池（首封时间切 cutoff）"}, {"id": "S2", "title": "全A 收盘横截面：涨跌家数、分布、涨跌停名单", "locator": "breadth；distribution；limit_up_names；limit_down_names；rows[5220]", "verification": "通达信 TQLEX TdxShare.PBHQInfo 直连（零 MCP 配额），样本 5220/5249"}, {"id": "S3", "title": "268 个概念板块收盘等权、成分中位与上涨占比", "locator": "boards[].{name,count,avg,median,up_ratio,gap,top_name,top_pct}", "verification": "TQLEX 横截面按 boards_constituents 逐板自算"}, {"id": "S4", "title": "14:00 时点指数、宽度与涨停/炸板结构", "locator": "breadth.total_up=2435；zt.zt(50)/zt.zb(15)；indices 科创50=1346.734", "verification": "新浪 5 分钟末根＋通达信沪深综指切片宽度＋push2ex"}, {"id": "S5", "title": "东财板块当日主力净额 15:00 采样", "locator": "boards[BKxxxx]=[name,net]；567 项", "verification": "data.eastmoney.com/dataapi/bkzj/getbkzj，observed 15:00:01、exchange_clock 14:59:00"}, {"id": "S6", "title": "东财板块当日主力净额 14:00 采样", "locator": "boards[BK0917]/[BK0825] 用于午后收窄与承接判定", "verification": "同上，exchange_clock 14:00:00"}, {"id": "S7", "title": "收盘指数静态报价（含代码、收盘与前收）", "locator": "quotes[指数].{code,price,prev,qtime}", "verification": "新浪 5 分钟末根汇总；actioncode 6 位"}, {"id": "S8", "title": "本轮主线追踪共用上下文（收盘时点过滤）", "locator": "events[73]；7 个 tuple_id 的最新 payload", "verification": "tools/concept_tracker.py context --market-cutoff 15:00 --news-cutoff 15:35"}, {"id": "S9", "title": "12-11 收盘资讯：收评与盘面归因", "locator": "智通财经 15:34、人民财讯 15:05、财联社开盘快照、证券时报 15:15", "verification": "亿信 /v2/search source=web，http 200"}, {"id": "S10", "title": "隔夜美股与亚太科技股杀跌", "locator": "期货日报 08:18；财联社韩股熔断；第一财经 09:23", "verification": "亿信 /v2/search source=web，http 200"}, {"id": "S11", "title": "中央经济工作会议扩内需表述与零售板块反应", "locator": "新华社 12-11 01:12；零售板块低开高走；中证报 08:49", "verification": "亿信 /v2/search source=web，http 200"}, {"id": "S12", "title": "14:00 重点板块成分宽度（新零售 327 只）", "locator": "boards[]：新零售 880572 up_ratio 72.8、median 1.44", "verification": "TQLEX 成分横截面自算"}, {"id": "MarketBoard", "title": "市场看板：全A情绪、股指期货基差与同屏量价", "locator": "plots/full_a/limits/basis/readings；inputs为不可变证据", "verification": "同时间期现配对、同合约昨日基差、全A日线与沪深范围分列；分钟价不冒充最终结算价"}, {"id": "TushareIntraday1500", "title": "Tushare竞价与闭合分钟核验", "locator": "auction为当日竞价定盘；focus为指定股票与基准指数的截至时点闭合分钟。sources保留原始文件及真实采集时间。", "verification": "已核对取数知悉时间、交易日、标的及分钟截止；缺失不填零"}, {"id": "SessionPremarketBackground", "title": "当日盘前背景 · 不代替盘中行情", "locator": "morning_context/visual_trends/research_context；各对象原始时点分别保留", "verification": "沿用已出盘前稿的隔夜及前收数据，不标作当前报价"}, {"id": "ConceptTracker", "title": "跨时段主线追踪 · 本轮冻结版本", "locator": "events按topic_id、slot、market_cutoff逐项定位；pending_ids为本轮待登记记录", "verification": "仅追加记录；价格/资金/产业分别核验；历史后补不作预测命中；阶段及共识由证据支持，不自动按涨停数升级。"}]</script><dialog id="approved-evidence-dialog"><button type="button">关闭</button><h3></h3><p></p></dialog><script>document.addEventListener("click",function(e){const a=e.target.closest("a");if(!a||!(a.getAttribute("href")||"").startsWith("#source-"))return;const row=JSON.parse(document.getElementById("approved-evidence").textContent).find(r=>r.id===a.hash.slice(8));if(!row)return;e.preventDefault();const box=document.getElementById("approved-evidence-dialog");box.querySelector("h3").textContent=row.title;box.querySelector("p").textContent=row.locator+"；"+row.verification;box.showModal();});document.querySelector("#approved-evidence-dialog button").onclick=()=>document.getElementById("approved-evidence-dialog").close();</script></body></html>
