@@ -1,0 +1,123 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<title>宏观择时周报 · 2026-12-07 至 2026-12-11</title><style>
+:root{--ink:#1b1f24;--muted:#5c6672;--line:#e2e6ea;--bg:#fff;--soft:#f6f8fa;--red:#c0392b;--green:#1e8449}
+body{margin:0;padding:32px 20px 64px;background:var(--bg);color:var(--ink);
+font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;line-height:1.75;font-size:15px}
+main{max-width:920px;margin:0 auto}
+h1{font-size:26px;margin:0 0 6px;letter-spacing:.01em}
+h2{font-size:18px;margin:34px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+h3{font-size:15px;margin:20px 0 6px}
+p{margin:10px 0}
+.meta{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:var(--soft)}
+.meta b{color:var(--ink);font-weight:600}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:13.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:600;white-space:nowrap}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.up{color:var(--red)} .dn{color:var(--green)}
+.ev{color:var(--muted);font-size:13px}
+ol,ul{padding-left:22px} li{margin:6px 0}
+.warn{border-left:3px solid #d9a441;background:#fdf8ec;padding:10px 14px;margin:14px 0;font-size:14px}
+footer{margin-top:38px;border-top:1px solid var(--line);padding-top:14px;font-size:12.5px;color:var(--muted)}
+code{background:var(--soft);padding:1px 5px;border-radius:4px;font-size:12.5px}
+.k{font-weight:600}
+</style></head><body><main>
+
+<h1>宏观择时周报 · 2026-12-07 至 2026-12-11</h1>
+
+<div class="meta">
+<p><b>目标周期</b>　2026-12-07 — 2026-12-11（5 个交易日均开市，交易日历取 000300.SH 实际成交日）<br>
+<b>数据 cutoff</b>　2026-12-11T15:56:49.535420+08:00（mti_result.generated_at；本稿未使用此后信息）<br>
+<b>生成时间</b>　2026-12-11 16:16<br>
+<b>是否迟到</b>　否（计划 16:10，实际 16:16 触发；当日 MTI 于 2026-12-11 15:56:49 完成）<br>
+<b>质量</b>　degraded（5 日中完整 0/5、MTI 可计算 1/5；active_mv 连续 4 日缺位、erp 与两融各滞后 1 日）<br>
+<b>算法</b>　research-v4.1，未校准研究，decision_ready=false</p>
+</div>
+
+<h2>核心结论</h2>
+
+<h3>一、本周是三次摆动而非一条趋势：宽度在 19%—93.5% 之间来回，指数只留下 −0.28% 的中位</h3>
+<p><span class="k">事实</span>　8 个主要指数 3 涨 5 跌，中位 -0.28%。上证 +0.29%、国证2000 +1.59%、中证1000 +1.09%；科创50 −0.96%、上证50 −0.82%、沪深300 −0.40%（<span class="ev">E1：data/index_daily.json，20261204 与 20261211 收盘逐项计算</span>）。单日结构比周涨跌更能说明问题：12/08 上涨占比 93.5%、8 个指数 7 个收涨；12/09 上涨占比跌到 19.0%、只剩 2 个收涨；12/10 又回到 83.5%、8 个指数 7 个收涨；12/11 上涨占比 54.3% 而 8 个指数无一收涨（<span class="ev">E2：分析报告汇总/2026-12-0x 与 2026-12-1x/_raw/close_breadth_*.json 的 breadth 段；指数涨跌取 E1</span>）。四个交易日里宽度跨了三个档位，正向两次、反向两次。</p>
+<p><span class="k">反证</span>　周初的「小盘占优」几乎全部来自 12/08 一天。剔除该日后，中证1000 为 -2.10%、国证2000 为 -1.90%，两个本周涨幅冠军立刻转负（<span class="ev">E1</span>）。也就是说本周所谓「小盘强」= 12/08 的 +3.26%/+3.56% 减去其余四天的回吐，与 11/27、11/30 那两次「涨幅集中在一天」是同一结构，只是载体又换了一次。</p>
+
+<h3>二、MTI 本周只剩一个可算读数（12/07 的 −0.202），其余四天被 9/9 硬门槛和缺失的 active_mv 一起拦掉</h3>
+<p><span class="k">事实</span>　12/07 为 9/9、mti −0.202（偏弱观察）；12/08、12/09 为 8/9（有效权重 0.90，仅缺 active_mv 的 0.10）；12/11 为 7/9（0.85，缺 active_mv 0.10 与 turnover_pos 0.05）；12/10 在 mti_history_v4 中<b>没有记录行</b>（<span class="ev">E3：data/mti_history_v4.json；data/mti_result.json valid_factor_count=7</span>）。分项上是「结构极致化缓解 + 情绪层修复」：离散度由 −0.88 退到 −0.27（ma5 1.62→1.46，分位 94%→64%），涨跌停比 +0.42→+0.69，炸板率 +0.37→+0.48，大小盘偏离 −0.62→+0.09（<span class="ev">E4：分析报告汇总/2026-12-07 与 2026-12-11 的 宏观择时日报_MTIv3_*.html 因子表；12/11 data/mti_result.json factors 段</span>）。12/11 partial_mti 为 +0.0225，7 项均值已回到零轴附近。</p>
+<p><span class="k">反证</span>　partial_mti 不是 MTI。9 项里唯一指向「资金端是否跟进」的 active_mv 一周有 4 天缺位，而它恰好是本周唯一能被 −2.26%（12/07）这种读数证伪的项；缺了它就等于把「情绪修复」和「资金修复」的区分抹掉，剩下的 +0.0225 只说明情绪层和结构层的加权抵消，不说明资金在进。同一天 12/11 的宽度是 54.3%、指数 0/8，情绪层给 +0.69 与价格端的普跌并存 —— 这正是「涨停家数多但指数不涨」的典型结构，不能反推为转强。</p>
+
+<h3>三、12/10 那一列因子分是事后重建，不是当日结果</h3>
+<p><span class="k">事实</span>　data/_baseline1210/mti_result.json 的 as_of 为 20261210、但 generated_at 为 2026-12-11T15:57:44；同目录的 mti_history_v4.json 只有 1 行（20261210），且 analysis 目录下 2026-12-10 没有 宏观择时日报_MTIv3_20261210.html（<span class="ev">E5：data/_baseline1210/mti_result.json、data/_baseline1210/mti_history_v4.json；分析报告汇总/2026-12-10/ 文件清单</span>）。即 12/10 当天既未出 MTI 日报、也未写入历史，现有那一列是以 12/10 数据日在 12/11 15:57 重建的对照。</p>
+<p><span class="k">反证</span>　重建本身不错：12/10 数据日算出的分项（离散度 +0.455、涨跌停比 +0.490、炸板率 +0.391）与 12/11 当日值同源同法，作「日间变化」对照合法；错的是把它读成「12/10 当天模型给出的读数」。前者是观测日回算，后者是当时已发布。本稿因子表因此单列该列并标来源，凡涉「模型当天怎么看」一律不引。</p>
+
+<h2>本周交易日覆盖（预期 vs 实际）</h2>
+<p>交易日历按 000300.SH 实际成交日核定，本周 5 天全部开市，非节假日调整周。「未计算」指有记录但 9 因子合成被拦（composite 要求 9/9），不等于「无信号」；「无记录行」指当日结果未写入历史，与「缺失某因子」是两件事。</p>
+<table><tr><th>日期</th><th>星期</th><th>交易日</th><th>mti_history_v4</th><th>quality</th><th>MTI</th><th>有效权重</th><th>因子数</th><th>0AMV 当日</th></tr><tr><td>20261207</td><td>周一</td><td>是</td><td>有记录</td><td>degraded</td><td class=num>-0.202</td><td class=num>1.00</td><td>9/9</td><td>14.451 万亿 -2.26%</td></tr><tr><td>20261208</td><td>周二</td><td>是</td><td>有记录</td><td>degraded</td><td class=num>—（未计算）</td><td class=num>0.90</td><td>8/9</td><td>未取得</td></tr><tr><td>20261209</td><td>周三</td><td>是</td><td>有记录</td><td>degraded</td><td class=num>—（未计算）</td><td class=num>0.90</td><td>8/9</td><td>未取得</td></tr><tr><td>20261210</td><td>周四</td><td>是</td><td><b>无记录行</b></td><td>—</td><td class=num>—</td><td class=num>—</td><td>—</td><td>未取得</td></tr><tr><td>20261211</td><td>周五</td><td>是</td><td>有记录</td><td>degraded</td><td class=num>—（未计算）</td><td class=num>0.85</td><td>7/9</td><td>未取得</td></tr></table>
+<p>覆盖率：记录 4/5（80%），完整记录 0/5（0%），MTI 可计算 1/5（20%）。上周为记录 5/5、完整 0/5、可计算 3/5 —— 本周在「记录」和「可算」两项上同时退步，退步的直接原因是 active_mv 全周只取到 1 天。</p>
+
+<h2>指数与成交额：一周变化</h2>
+<table><tr><th>指数</th><th>12/04 收盘</th><th>12/11 收盘</th><th>全周</th><th>12/11 单日</th></tr><tr><td>上证指数</td><td class=num>3618.69</td><td class=num>3629.10</td><td class='num up'><b>+0.29%</b></td><td class='num dn'>-0.65%</td></tr><tr><td>沪深300</td><td class=num>4005.79</td><td class=num>3989.75</td><td class='num dn'><b>-0.40%</b></td><td class='num dn'>-0.68%</td></tr><tr><td>深证成指</td><td class=num>10701.06</td><td class=num>10684.36</td><td class='num dn'><b>-0.16%</b></td><td class='num dn'>-1.03%</td></tr><tr><td>创业板指</td><td class=num>2354.09</td><td class=num>2316.96</td><td class='num dn'><b>-1.58%</b></td><td class='num dn'>-0.96%</td></tr><tr><td>中证1000</td><td class=num>6070.00</td><td class=num>6135.91</td><td class='num up'><b>+1.09%</b></td><td class='num dn'>-0.84%</td></tr><tr><td>国证2000</td><td class=num>8017.33</td><td class=num>8145.01</td><td class='num up'><b>+1.59%</b></td><td class='num dn'>-0.56%</td></tr><tr><td>上证50</td><td class=num>2822.70</td><td class=num>2799.54</td><td class='num dn'><b>-0.82%</b></td><td class='num dn'>-0.83%</td></tr><tr><td>科创50</td><td class=num>1361.08</td><td class=num>1347.97</td><td class='num dn'><b>-0.96%</b></td><td class='num dn'>-2.82%</td></tr></table>
+<p>沪市本周成交额合计 38179.4 亿元，周五 8518.8 亿元；上周五（12/04）为 9341.6 亿元，环比 -8.8%。两市合计由 12/04 的 20232.6 亿元降到 12/09 的周内低点 14218.2 亿元，再回升至 12/11 的 17142.1 亿元（<span class="ev">E6：data/index_daily.json 000001.SH 与 399001.SZ 的 amount 字段，单位千元折亿元</span>）。成交额是活动代理，不是净流入；本周量能大体随指数同向（12/09 缩量下跌、12/10 放量上涨），12/11 放量回落是唯一的反向日，不足以构成背离证据。</p>
+
+<h2>宽度与涨跌停：四个交易日的摆动幅度</h2>
+<table>
+<tr><th>日期</th><th>星期</th><th>上涨家数</th><th>下跌家数</th><th>上涨占比</th><th>涨停</th><th>跌停</th><th>涨跌停（推送口径）</th><th>8 指数收涨</th></tr>
+<tr><td>20261207</td><td>周一</td><td class=num>1534</td><td class=num>3555</td><td class=num>29.4%</td><td class=num>53</td><td class=num>49</td><td class=num>51 / 42</td><td class=num>0/8</td></tr><tr><td>20261208</td><td>周二</td><td class=num>4882</td><td class=num>306</td><td class=num>93.5%</td><td class=num>111</td><td class=num>9</td><td class=num>108 / 4</td><td class=num>7/8</td></tr><tr><td>20261209</td><td>周三</td><td class=num>993</td><td class=num>4140</td><td class=num>19.0%</td><td class=num>55</td><td class=num>12</td><td class=num>53 / 7</td><td class=num>2/8</td></tr><tr><td>20261210</td><td>周四</td><td class=num>4362</td><td class=num>747</td><td class=num>83.5%</td><td class=num>62</td><td class=num>6</td><td class=num>59 / 1</td><td class=num>7/8</td></tr><tr><td>20261211</td><td>周五</td><td class=num>2837</td><td class=num>2220</td><td class=num>54.3%</td><td class=num>61</td><td class=num>12</td><td class=num>57 / 6</td><td class=num>0/8</td></tr></table>
+<p>宽度口径取当日收盘 TQLEX 全市场横截面，涨跌停两列分别是横截面口径与推送口径：横截面每日比推送口径多 2—4 只，属推送池上限截断，两口径不可互相替代。12/07 是本周唯一「涨跌停双高」的日子（涨停 53 / 跌停 49），也是唯一 8 个指数全跌、0AMV 单日 −2.26% 的日子；12/08 与 12/10 是两次接近饱和的普涨，12/11 则回到涨略多于跌但指数全跌的分歧态（<span class="ev">E2、E3、E7：data/amv_history.json</span>）。</p>
+
+<h2>活跃市值逐日（0AMV，单位：万亿）</h2>
+<table><tr><th>日期</th><th>星期</th><th>收盘</th><th>单日</th><th>来源</th></tr><tr><td>20261207</td><td>周一</td><td class=num>14.451</td><td class='num dn'>-2.26%</td><td>Z_SK0AMV__.cde（cde 快照）</td></tr><tr><td>20261208</td><td>周二</td><td class=num>—</td><td class=num>—</td><td>未取得（见缺口表）</td></tr><tr><td>20261209</td><td>周三</td><td class=num>—</td><td class=num>—</td><td>未取得（见缺口表）</td></tr><tr><td>20261210</td><td>周四</td><td class=num>—</td><td class=num>—</td><td>未取得（见缺口表）</td></tr><tr><td>20261211</td><td>周五</td><td class=num>—</td><td class=num>—</td><td>未取得（见缺口表）</td></tr></table>
+<p>0AMV 本周仅 12/07 一个观测点，收盘 14.451 万亿、单日 -2.26%（相对 12/04 的 14.786 万亿），全周变化无法结算。 缺位原因见缺口表：Compass 客户端写入的 day.vdat 与 Z_SK0AMV__.cde 两个文件的 mtime 同时停在 2026-12-08 00:56，内容止于 20261207，此后四个交易日源端没有新数据，不是取数时点问题。因此本周无法给出「0AMV 与沪深300 同向或背离」的判断，任何据此推断的仓位含义都不成立（<span class="ev">E7：data/amv_history.json 末行 source=Z_SK0AMV__.cde；data/compass_0amv/manifest.json extracted_at=2026-12-07T18:31:39</span>）。</p>
+
+<h2>因子层：上周五、周四与本周五对照</h2>
+<p>12/04 列取上周周报转录的当日 mti_result（9/9）；12/10 列为 12/11 15:57 以 12/10 数据日重建（非当日发布，见第三节）；12/11 列为本次 mti_result（2026-12-11 15:56:49，7/9）。缺失留「—」，不填 0，不用后一日值回填。</p>
+<table>
+<tr><th>因子</th><th>20261204</th><th>20261210（重建）</th><th>20261211</th><th>12/11 状态</th></tr>
+<tr><td>① 行业收益截面离散度（.20）</td><td>raw 2.048，ma5 1.638，91.7% 分位，−0.833</td><td>+0.455（raw 1.09）</td><td>raw 1.414，ma5 1.460，63.7% 分位，−0.273</td><td>observed</td></tr><tr><td>② 大小盘偏离（.10）</td><td>70.2% 分位，−0.404</td><td>−0.375</td><td>46% 分位，+0.087</td><td>observed</td></tr><tr><td>③ 轮动速度（.05）</td><td>0.840，−0.680</td><td>−0.668</td><td>0.831，−0.662</td><td>observed</td></tr><tr><td>④ 两融因子（.15）</td><td>60.5% 分位，−0.10</td><td>−0.100（2.19 万亿）</td><td>−0.100（2.1986 万亿，60% 分位）</td><td>lagged（12/10）</td></tr><tr><td>⑤ 增量资金代理（.15）</td><td>20 日 +21%，+0.700</td><td>0.000</td><td>20 日 +3.5%，0.000</td><td>observed</td></tr><tr><td>⑥ 涨跌停比（.10）</td><td>5 日均值 80.2%，+0.605</td><td>+0.490</td><td>5 日均值 84.5%，+0.690</td><td>observed</td></tr><tr><td>⑦ 炸板率（.10）</td><td>42.2%，+0.442</td><td>+0.391（当日 30 家炸板）</td><td>20.8%，+0.475（当日 15 家炸板）</td><td>observed</td></tr><tr><td>⑧ 活跃市值（.10）</td><td>单日 −2.58%，−1.0</td><td>—（缺位）</td><td>—（缺位，见缺口表）</td><td>missing</td></tr><tr><td>⑨ 换手率位置（.05）</td><td>56% 分位，0.00</td><td>+0.000（停在 12/10）</td><td>—（缺位）</td><td>missing / lagged</td></tr>
+</table>
+<p>两周之间真正稳定的是两项：rotation 连续停在 0.83—0.84（−0.66 至 −0.68，轮动速度高位不变）、margin 连续停在 60% 分位（−0.10，中位横盘，余额由 2.19 万亿微升到 2.1986 万亿）。变化最大的两项都指向「分化收敛」：离散度分位由 91.7% 退到 63.7%，大小盘偏离分位由 70.2% 退到 46% —— 这与第一节「宽度大幅摆动但周涨跌收敛」是同一件事的两种度量。情绪层三项（涨跌停比、炸板率、离散度）本周全部转向修复，但同一周指数中位为负、周五 0/8，说明修复发生在个股层面而非指数层面。</p>
+
+<h2>上周判断回测：一条到期预测</h2>
+<p>上周正文拒绝了 MTI 的周度定性，可结算的只有结论边界里那条机制预测：「收盘后 16:2x—16:4x，day.vdat 或 cde 快照至少一路可用」。本周到期，逐项对照如下。</p>
+<table>
+<tr><th>项目</th><th>内容</th></tr>
+<tr><td>原判断</td><td>2026-12-04 周报「上周判断回测」附带第 ① 条：上周 5/5 全部取到 active_mv（11/30—12/03 走 day.vdat、12/04 走 cde），据此把机制改述为「收盘后 16:2x—16:4x，day.vdat 或 cde 快照至少一路可用」（来源：分析报告汇总/2026-12-04/宏观择时周报.html）</td></tr>
+<tr><td>本周结果</td><td>5 个交易日只有 12/07 取到（且走的是 cde，非 day.vdat），12/08—12/11 四天全部缺位；active_mv 因此连续 4 日退出 9 因子，是本周 MTI 只有 1/5 可算的直接原因</td></tr>
+<tr><td>基准</td><td>上周同口径 5/5；本周 1/5（下降 4 个观测点）</td></tr>
+<tr><td>判定</td><td><b>miss（证伪）</b>。上周的表述把「两路至少一路可用」当成收盘后的常态，本周证明它是 11 月底那几天的特例</td></tr>
+<tr><td>误差来源</td><td>①机制归因错位：本周缺位的直接证据是源文件本身停写 —— day.vdat 与 Z_SK0AMV__.cde 的 mtime 同时为 2026-12-08 00:56、大小分别为 7427118 / 23350 字节且此后未变，内容止于 20261207；这是「客户端没写盘」，不是「写盘晚于 16:10」，上周把偶尔的晚到当成了普遍规律；②样本量不足：上周的 5/5 只覆盖 1 个周（5 个观测），用它外推机制本身超出样本支撑；③客户端是否停止运行/未登录未能确认，属待核，本稿不把「程序没开」写成结论</td></tr>
+</table>
+<p><span class="k">附带两条（非方向结算）</span>　①上周「本周最需要提防的误判」称 12/04 的 8.6% 上涨占比 + 67 家跌停不应读成系统性去杠杆的开始，证据是分化度只排近 1201 个差分第 20 位、两融仅滞后 1 日：本周 12/08 宽度立刻回到 93.5%、8 指数 7 涨，两融 12/10 报 2.1986 万亿仍在 60% 分位横盘，<b>hit</b>，本周同样没有出现去杠杆的价格特征。②「erp／000300 PE 当日结构性不可得」：本周 12/11 的 PE 停在 20261210（13.79），连续第四周滞后 1 日，维持结构性结论。</p>
+
+<h2>缺口与降级原因</h2>
+<table>
+<tr><th>字段</th><th>状态</th><th>时点</th><th>已查来源</th><th>原因</th></tr>
+<tr><td>active_mv（权重 .10）</td><td>12/08—12/11 连续 4 日未取得，仅 12/07 有值</td><td>20261208—20261211</td><td>data/amv_history.json（末行 20261207）；data/compass_0amv/manifest.json；D:/Program Files/Compass/WavMain/ANALYSE/Data/ChinaStk/Z_SK/day.vdat 与 ../Temp/Z_SK0AMV__.cde 的 mtime</td><td>源端自 2026-12-08 00:56 后未再写盘，两路文件同时停更、内容止于 20261207；是否客户端未运行待核。未填充、未推算，直接缺 0.10 权重</td></tr>
+<tr><td>turnover_pos（权重 .05）</td><td>12/11 未取得（12/10 为滞后值）</td><td>20261211</td><td>data/mti_result.json data_status「turnover 停在 20261210」；data/index_daily.json 上证日线末行 20261211</td><td>换手率 T+1 未出，代理口径为上证指数、本机日线未更新到当日，无法推算；12/11 起该项退出有效权重</td></tr>
+<tr><td>erp 风险溢价</td><td>未取得当日值，滞后 1 日</td><td>20261211</td><td>data/mti_result.json data_status；data/index_dailybasic.json（000300.SH 末行为 20261210，pe=13.79，20261211 无行）</td><td>当日 PE 未发布，连续第四周；erp 独立于 9 因子，不阻断 composite，但使 quality 停在 degraded</td></tr>
+<tr><td>margin（权重 .15）</td><td>滞后 1 日，用 20261210 值</td><td>20261211</td><td>data/fetch_status.json（2026-12-11T15:53:15 status=failed，「两融口径或日期不可信」）；data/margin.json（末行 20261210，2198576580365 元）</td><td>两融 T+1 披露；当日采集另报口径校验失败，未取得有效当日行</td></tr>
+<tr><td>12/10 记录行</td><td>mti_history_v4 无 20261210 行，当日无 MTI 日报</td><td>20261210</td><td>data/mti_history_v4.json；data/_baseline1210/mti_history_v4.json（仅 1 行）；分析报告汇总/2026-12-10/ 文件清单</td><td>当日结果未写入历史也未出稿；现有对照列是 12/11 15:57 以 12/10 数据日重建，属观测日回算，非当时已发布</td></tr>
+<tr><td>涨停口径差</td><td>两口径每日差 2—4 只</td><td>20261207—20261211</td><td>data/limit_series.json（推送口径）；_raw/close_breadth_*.json（TQLEX 收盘横截面）</td><td>推送池有上限截断，两口径不可互相替代；因子段用推送口径，宽度段用横截面</td></tr>
+<tr><td>综合 MTI</td><td>1/5 可算，4/5 未成立</td><td>20261207—20261211</td><td>data/mti_history_v4.json；宏观择时/macro_timing.py composite()</td><td>composite 要求 9/9；本周 active_mv 缺 4 日、12/11 另缺 turnover_pos，权重 0.85—0.90 均不足</td></tr>
+<tr><td>整周完整性</td><td>完整 0/5，记录 4/5</td><td>20261207—20261211</td><td>data/mti_history_v4.json</td><td>5 行中 4 行为 degraded、1 日无行；有记录、有数值都不等于 complete</td></tr>
+</table>
+
+<div class="warn"><b>本周最需要提防的误判</b>　把 12/08 的 93.5% 上涨占比与 12/09 的 19.0% 当成一轮「急涨急跌」的趋势片段，并据此判断风格已经切换或已经见顶。可区分它的证据有三条：①两天之外的三个交易日宽度分别是 29.4%、83.5%、54.3%，全部在中间带，摆动是双边的而非单边的；②周涨跌中位只有 -0.28%，8 个指数最大涨幅 1.59%、最大跌幅 1.58%，幅度上不构成趋势；③离散度由 91.7% 分位退到 63.7% 分位，说明分化在收敛而不是扩张 —— 真正的风格切换会伴随离散度抬升。另一条是把 12/11 的「涨停 61 家」当情绪回暖：同日跌停 12 家、指数 0/8、宽度仅 54.3%，且情绪三项都在 active_mv 缺位下算出，资金端无一得到验证。</div>
+
+<h2>结论边界</h2>
+<ul>
+<li>本周不给 MTI 周度定性，不做仓位推断；1/5 的可算率低于上周的 3/5，任何用 partial_mti 排序的判断都不成立。</li>
+<li>所有阈值属工程阈值，未经策略收益校准（strategy_status=uncalibrated_research），不构成交易指令；有效权重 0.85/0.90 是研究口径的补齐程度，不是信号强度。</li>
+<li>0AMV 与成交额是供应商算法口径与活动代理，不等于机构实际持仓或全市场新增资金；本周 0AMV 只有 1 个观测点，跨周比较已失去意义，不跨周引用。</li>
+<li>行业离散度的分位对截面成分敏感：本期 124 个申万二级行业有值，与历史 131 家的口径不完全可比，跨档只作区间描述，不作「升降档」叙述。</li>
+<li>观测日期回算不等于当时已知：12/10 列为 12/11 重建、12/11 的 active_mv 为 12/07 滞后值，凡引用均须带日期与来源；12/08、12/09、12/11 的 null 反映当日合成被拦，不是当日「看空」或「无信号」。</li>
+</ul>
+
+<h2>附录：build_weekly.py 原始产出表</h2>
+<p>未改写，仅把空值 None 显示为「—（未计算）」、长小数截为三位。</p>
+<table><tr><th>日期</th><th>MTI</th><th>观察分级</th><th>质量</th><th>有效权重</th><th>活跃市值日涨跌幅</th></tr><tr><td>20261207</td><td>-0.202</td><td>偏弱观察（工程阈值，尚未完成策略校准）</td><td>degraded</td><td>1.00</td><td>-2.26%</td></tr><tr><td>20261208</td><td>—（未计算）</td><td>数据不完整：仅供观察，暂停自动仓位建议</td><td>degraded</td><td>0.9</td><td>—</td></tr><tr><td>20261209</td><td>—（未计算）</td><td>数据不完整：仅供观察，暂停自动仓位建议</td><td>degraded</td><td>0.9</td><td>—</td></tr><tr><td>20261211</td><td>—（未计算）</td><td>数据不完整：仅供观察，暂停自动仓位建议</td><td>degraded</td><td>0.85</td><td>—</td></tr></table>
+
+<footer>
+<p><b>来源清单</b>：data/mti_result.json（2026-12-11T15:56:49.535420+08:00）· data/mti_history_v4.json · data/_baseline1210/mti_result.json（重建对照）· data/index_daily.json（000001.SH / 000300.SH / 399001.SZ / 399006.SZ / 000852.SH / 399303.SZ / 000016.SH / 000688.SH）· data/industry_matrix.json（末键 20261211，124 个申万二级行业）· data/amv_history.json（Compass Z_SK0AMV，末行 20261207）· data/compass_0amv/manifest.json · data/index_dailybasic.json（000300.SH，末行 20261210）· data/margin.json · data/fetch_status.json · data/limit_series.json · data/broken_series.json · 分析报告汇总/2026-12-07—12-11/_raw/close_breadth_*.json · 分析报告汇总/2026-12-07 与 2026-12-11 的 宏观择时日报_MTIv3_*.html · 分析报告汇总/2026-12-04/宏观择时周报.html（上周判断原文）</p>
+<p><b>生成方式</b>：宏观择时/build_weekly.py --period week 产出基础表，再由 宏观择时/_tmp/weekly_aug_20261211.py 重建正文并保留原始表于附录；所有数值来自上列本地文件，未新增未观测的叙事。</p>
+<p>research-v4.1 · 未校准研究 · 本页为研究记录，非投资建议。</p>
+</footer>
+</main></body></html>
