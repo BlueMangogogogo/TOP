@@ -1,9 +1,31 @@
 {
-  "last_updated": "2026-12-14T00:23:18",
-  "total": 531,
-  "daily_count": 443,
+  "last_updated": "2026-12-14T09:27:41",
+  "total": 533,
+  "daily_count": 445,
   "industry_count": 88,
   "reports": [
+    {
+      "relative_path": "reports/2026-12-14/竞价快报.html",
+      "id": "2026-12-14-竞价快报",
+      "display_date": "12月14日",
+      "title": "竞价快报",
+      "category": "日常复盘",
+      "type": "daily",
+      "quality": "degraded",
+      "size_kb": 160.2,
+      "date": "2026-12-14"
+    },
+    {
+      "relative_path": "reports/2026-12-14/盘前简报.html",
+      "id": "2026-12-14-盘前简报",
+      "display_date": "12月14日",
+      "title": "盘前简报",
+      "category": "日常复盘",
+      "type": "daily",
+      "quality": "degraded",
+      "size_kb": 244.4,
+      "date": "2026-12-14"
+    },
     {
       "relative_path": "reports/2026-12-13/深度复盘.html",
       "id": "2026-12-13-深度复盘",
