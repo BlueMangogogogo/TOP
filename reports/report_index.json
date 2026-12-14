@@ -1,7 +1,7 @@
 {
-  "last_updated": "2026-12-14T19:30:27",
-  "total": 536,
-  "daily_count": 448,
+  "last_updated": "2026-12-14T19:31:31",
+  "total": 537,
+  "daily_count": 449,
   "industry_count": 88,
   "reports": [
     {
@@ -24,6 +24,17 @@
       "type": "daily",
       "quality": "degraded",
       "size_kb": 244.4,
+      "date": "2026-12-14"
+    },
+    {
+      "relative_path": "reports/2026-12-14/收盘总结.html",
+      "id": "2026-12-14-收盘总结",
+      "display_date": "12月14日",
+      "title": "收盘总结",
+      "category": "日常复盘",
+      "type": "daily",
+      "quality": "degraded",
+      "size_kb": 226.4,
       "date": "2026-12-14"
     },
     {
