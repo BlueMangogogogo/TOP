@@ -1,9 +1,20 @@
 {
-  "last_updated": "2026-12-14T19:32:20",
-  "total": 538,
+  "last_updated": "2026-12-14T19:33:02",
+  "total": 539,
   "daily_count": 450,
-  "industry_count": 88,
+  "industry_count": 89,
   "reports": [
+    {
+      "relative_path": "reports/2026-12-14/行业调研_AI应用.html",
+      "id": "2026-12-14-行业调研_AI应用",
+      "display_date": "12月14日",
+      "title": "行业调研_AI应用",
+      "category": "深度研究",
+      "type": "industry",
+      "quality": "degraded",
+      "size_kb": 33.6,
+      "date": "2026-12-14"
+    },
     {
       "relative_path": "reports/2026-12-14/竞价快报.html",
       "id": "2026-12-14-竞价快报",
