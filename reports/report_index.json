@@ -1,9 +1,20 @@
 {
-  "last_updated": "2026-12-14T19:33:02",
-  "total": 539,
-  "daily_count": 450,
+  "last_updated": "2026-12-16T00:52:02",
+  "total": 540,
+  "daily_count": 451,
   "industry_count": 89,
   "reports": [
+    {
+      "relative_path": "reports/2026-12-15/宏观择时日报_MTIv3_20261215.html",
+      "id": "2026-12-15-宏观择时日报_MTIv3_20261215",
+      "display_date": "12月15日",
+      "title": "宏观择时日报_MTIv3_20261215",
+      "category": "宏观择时",
+      "type": "daily",
+      "quality": "degraded",
+      "size_kb": 77.5,
+      "date": "2026-12-15"
+    },
     {
       "relative_path": "reports/2026-12-14/行业调研_AI应用.html",
       "id": "2026-12-14-行业调研_AI应用",
