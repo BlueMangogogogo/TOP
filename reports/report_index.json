@@ -1,7 +1,7 @@
 {
-  "last_updated": "2026-12-16T09:40:44",
-  "total": 544,
-  "daily_count": 455,
+  "last_updated": "2026-12-17T00:28:14",
+  "total": 548,
+  "daily_count": 459,
   "industry_count": 89,
   "reports": [
     {
@@ -16,6 +16,39 @@
       "date": "2026-12-16"
     },
     {
+      "relative_path": "reports/2026-12-16/盘中异动.html",
+      "id": "2026-12-16-盘中异动",
+      "display_date": "12月16日",
+      "title": "盘中异动",
+      "category": "日常复盘",
+      "type": "daily",
+      "quality": "degraded",
+      "size_kb": 164.8,
+      "date": "2026-12-16"
+    },
+    {
+      "relative_path": "reports/2026-12-16/深度复盘.html",
+      "id": "2026-12-16-深度复盘",
+      "display_date": "12月16日",
+      "title": "深度复盘",
+      "category": "日常复盘",
+      "type": "daily",
+      "quality": "degraded",
+      "size_kb": 433.8,
+      "date": "2026-12-16"
+    },
+    {
+      "relative_path": "reports/2026-12-16/收盘总结.html",
+      "id": "2026-12-16-收盘总结",
+      "display_date": "12月16日",
+      "title": "收盘总结",
+      "category": "日常复盘",
+      "type": "daily",
+      "quality": "degraded",
+      "size_kb": 191.7,
+      "date": "2026-12-16"
+    },
+    {
       "relative_path": "reports/2026-12-16/开盘速览.html",
       "id": "2026-12-16-开盘速览",
       "display_date": "12月16日",
@@ -24,6 +57,17 @@
       "type": "daily",
       "quality": "degraded",
       "size_kb": 156.4,
+      "date": "2026-12-16"
+    },
+    {
+      "relative_path": "reports/2026-12-16/午盘扫描.html",
+      "id": "2026-12-16-午盘扫描",
+      "display_date": "12月16日",
+      "title": "午盘扫描",
+      "category": "日常复盘",
+      "type": "daily",
+      "quality": "degraded",
+      "size_kb": 185.6,
       "date": "2026-12-16"
     },
     {

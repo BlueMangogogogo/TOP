@@ -1,0 +1,905 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="review-schema" content="3"><meta name="report-layout" content="desktop-tracker-v1"><title>收盘总结 · 2026-12-16</title><style>
+
+/* ============================================================
+
+   TdxClaw Report Style — 红·黄·灰·黑 简洁风
+
+   品牌黄: #ebb543 (rgb 235,189,67)
+
+   ============================================================ */
+
+
+
+:root {
+
+  --yellow:  #ebb543;
+
+  --yellow-light: #f7e8c5;
+
+  --red:     #c0392b;
+
+  --red-light: #fdf0ef;
+
+  --black:   #1a1a1a;
+
+  --gray-900:#2c2c2c;
+
+  --gray-700:#555;
+
+  --gray-500:#888;
+
+  --gray-300:#bbb;
+
+  --gray-100:#f0f0f0;
+
+  --white:   #fff;
+
+  --font:    "Microsoft YaHei", "微软雅黑", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+
+}
+
+
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+
+
+body {
+
+  font-family: var(--font);
+
+  font-size: 15px;
+
+  line-height: 1.75;
+
+  color: var(--gray-900);
+
+  background: var(--white);
+
+  max-width: 820px;
+
+  margin: 0 auto;
+
+  padding: 40px 28px 60px;
+
+  -webkit-font-smoothing: antialiased;
+
+}
+
+
+
+/* ===== 头部 ===== */
+
+header {
+
+  border-bottom: 3px solid var(--yellow);
+
+  padding-bottom: 20px;
+
+  margin-bottom: 28px;
+
+}
+
+header h1 {
+
+  font-size: 24px;
+
+  font-weight: 700;
+
+  color: var(--black);
+
+  margin-bottom: 6px;
+
+  letter-spacing: 0.5px;
+
+}
+
+header .meta {
+
+  font-size: 13px;
+
+  color: var(--gray-500);
+
+}
+
+header .meta span {
+
+  margin-right: 16px;
+
+}
+
+
+
+/* ===== 小标题 ===== */
+
+h2 {
+
+  font-size: 18px;
+
+  font-weight: 700;
+
+  color: var(--black);
+
+  margin: 32px 0 10px;
+
+  padding-left: 12px;
+
+  border-left: 4px solid var(--yellow);
+
+}
+
+h3 {
+
+  font-size: 16px;
+
+  font-weight: 700;
+
+  color: var(--gray-900);
+
+  margin: 22px 0 8px;
+
+}
+
+h4 {
+
+  font-size: 15px;
+
+  font-weight: 700;
+
+  color: var(--gray-700);
+
+  margin: 16px 0 6px;
+
+}
+
+
+
+/* ===== 段落 ===== */
+
+p {
+
+  margin: 8px 0;
+
+}
+
+
+
+/* ===== 表格 ===== */
+
+.table-wrapper {
+
+  overflow-x: auto;
+
+  -webkit-overflow-scrolling: touch;
+
+  margin: 14px 0 20px;
+
+  border: 1px solid var(--gray-300);
+
+  border-radius: 6px;
+
+}
+
+table {
+
+  width: 100%;
+
+  border-collapse: collapse;
+
+  font-size: 14px;
+
+  min-width: 500px;
+
+}
+
+thead th {
+
+  background: var(--yellow);
+
+  color: var(--black);
+
+  font-weight: 700;
+
+  padding: 10px 12px;
+
+  text-align: left;
+
+  white-space: nowrap;
+
+  border-bottom: 2px solid #d4a734;
+
+}
+
+thead th:first-child { border-radius: 5px 0 0 0; }
+
+thead th:last-child  { border-radius: 0 5px 0 0; }
+
+tbody td {
+
+  padding: 9px 12px;
+
+  border-bottom: 1px solid var(--gray-100);
+
+  vertical-align: top;
+
+}
+
+tbody tr:nth-child(even) { background: #fafafa; }
+
+tbody tr:hover { background: var(--yellow-light); }
+
+
+
+/* 数字列右对齐 */
+
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+
+
+/* ===== 高亮/警告框 ===== */
+
+.highlight {
+
+  background: var(--yellow-light);
+
+  border-left: 4px solid var(--yellow);
+
+  padding: 12px 16px;
+
+  margin: 14px 0;
+
+  border-radius: 0 6px 6px 0;
+
+  font-size: 14px;
+
+}
+
+.warning {
+
+  background: var(--red-light);
+
+  border-left: 4px solid var(--red);
+
+  padding: 12px 16px;
+
+  margin: 14px 0;
+
+  border-radius: 0 6px 6px 0;
+
+  font-size: 14px;
+
+  color: #8b1a1a;
+
+}
+
+
+
+/* ===== 列表 ===== */
+
+ul, ol {
+
+  margin: 8px 0 8px 20px;
+
+}
+
+li {
+
+  margin: 4px 0;
+
+}
+
+
+
+/* ===== 分隔线 ===== */
+
+hr {
+
+  border: none;
+
+  border-top: 1px solid var(--gray-100);
+
+  margin: 24px 0;
+
+}
+
+
+
+/* ===== 标签 ===== */
+
+.tag {
+
+  display: inline-block;
+
+  background: var(--yellow-light);
+
+  color: #8b6914;
+
+  font-size: 12px;
+
+  font-weight: 600;
+
+  padding: 2px 8px;
+
+  border-radius: 3px;
+
+  margin: 0 4px 4px 0;
+
+}
+
+.tag-red {
+
+  background: var(--red-light);
+
+  color: var(--red);
+
+}
+
+
+
+/* ===== 底部 ===== */
+
+footer {
+
+  margin-top: 40px;
+
+  padding-top: 16px;
+
+  border-top: 1px solid var(--gray-100);
+
+  font-size: 12px;
+
+  color: var(--gray-500);
+
+  line-height: 1.6;
+
+}
+
+
+
+/* ===== 加粗/强调 ===== */
+
+strong { color: var(--black); }
+
+em { color: var(--gray-700); }
+
+
+
+/* ===== 响应式 ===== */
+
+@media (max-width: 600px) {
+
+  body { padding: 20px 14px 40px; font-size: 14px; }
+
+  header h1 { font-size: 20px; }
+
+  h2 { font-size: 16px; }
+
+  table { font-size: 12px; }
+
+  thead th, tbody td { padding: 7px 8px; }
+
+}
+
+
+
+
+
+.table-wrap{overflow-x:auto}.source-ref{white-space:nowrap}main section{margin-bottom:1rem}
+
+
+
+.report-summary{color:#162e50;background:#fff;border:1px solid #d3dce9;padding:16px;margin:16px 0}.summary-heading{font-weight:800;font-size:29px;color:#0a285c}.summary-heading small{float:right;font-size:14px}.summary-route{background:#102d60;color:white;border-radius:16px;padding:7px 12px;margin:12px 0}.summary-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}.summary-box{min-width:0}.report-summary .summary-box h2{border:0;background:transparent;color:#fff;margin:0;font-size:16px;line-height:30px;padding:0}.summary-box h2 span{display:inline-block;background:#102d60;padding:0 14px;border-radius:8px 12px 0 0}.summary-body{border:1px solid #bdcce2;padding:7px;border-radius:0 6px 6px 6px;height:calc(100% - 30px)}.summary-grid>.quality,.summary-grid>.prior{grid-column:span 3}.summary-grid>.market,.summary-grid>.verification{grid-column:span 9}.summary-grid>.themes,.summary-grid>.next,.summary-grid>.final{grid-column:1/-1}.summary-grid>.companies,.summary-grid>.rules{grid-column:span 7}.summary-grid>.checks,.summary-grid>.causes{grid-column:span 5}.summary-three{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:7px}.summary-three>div{min-width:0}.summary-three>div+div{border-left:1px solid #d4deec;padding-left:6px}.report-summary table{min-width:0;width:100%;font-size:12px;border-collapse:collapse}.report-summary th,.report-summary td{padding:6px;line-height:1.5;white-space:normal;overflow-wrap:anywhere}.report-summary p{font-size:12px;line-height:1.65;margin:5px}.summary-table{overflow-x:auto}.report-summary h3{font-size:13px;background:#edf2f9;padding:6px}.summary-gap{color:#806337}.summary-three .summary-table th:first-child{min-width:52px}.summary-three table td{font-size:11px}.summary-route{font-size:12px}
+
+
+
+
+
+/* Desktop landscape report canvas, independent of the prose page's 820px column. */
+
+body:has(.report-summary){max-width:1720px;padding:24px 24px 48px}
+
+body:has(.report-summary)>header{max-width:1640px;margin:0 auto 16px}
+
+body:has(.report-summary) main{max-width:none}
+
+body:has(.report-summary) main>section,body:has(.report-summary) main>details{max-width:1480px;margin:18px auto}
+
+.report-summary{max-width:1640px;width:100%;margin:12px auto 24px;padding:16px}
+
+.report-summary .summary-box{margin:0;max-width:none}
+
+.report-summary .summary-body{background:#fff}
+
+.report-summary .summary-three{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr)}
+
+.report-summary table{table-layout:auto;margin:0}
+
+.report-summary th,.report-summary td{padding:7px 8px;border:1px solid #e2e8f1}
+
+.report-summary .market td,.report-summary .market th{white-space:nowrap;overflow-wrap:normal}
+
+.report-summary .summary-grid>.quality{grid-column:span 3}
+
+.report-summary .summary-grid>.market{grid-column:span 9}
+
+.report-summary details{font-size:12px;margin:4px 0}
+
+.report-summary summary{cursor:pointer;color:#406386}
+
+.report-summary h3{margin:0 0 5px}
+
+.report-summary .summary-heading{line-height:1.3}
+
+@media(min-width:1100px){.report-summary .summary-body{font-size:13px}.report-summary .market .summary-body,.report-summary .quality .summary-body{min-height:260px}}
+
+@media(max-width:1099px){body:has(.report-summary){min-width:1200px}.report-summary .summary-grid>.quality{grid-column:span 3}.report-summary .summary-grid>.market{grid-column:span 9}}
+
+@media print{@page{size:A3 landscape;margin:8mm}body:has(.report-summary){padding:0;max-width:none}.report-summary{break-inside:avoid;font-size:11px}.report-header{display:none}}
+
+
+
+/* The overview fills the available desktop browser width. */
+
+@media screen {
+
+ html:has(.report-summary),html:has(#summary){width:100%;max-width:none}
+
+ body:has(.report-summary),body:has(#summary){width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:12px 14px 36px!important;box-sizing:border-box}
+
+ body:has(.report-summary) main{width:100%;max-width:none!important;margin:0}
+
+ body:has(.report-summary)>.report-header{width:100%;max-width:none!important}
+
+ .report-summary,#summary.sheet{width:100%!important;max-width:none!important;margin:8px 0 20px!important;box-sizing:border-box;padding:14px}
+
+ body:has(.report-summary) main>section,body:has(.report-summary) main>details,body:has(#summary)>.detail{width:100%;max-width:none!important}
+
+ .report-summary .summary-grid{grid-template-columns:repeat(12,minmax(0,1fr))}
+
+ .report-summary .summary-grid>.quality,.report-summary .summary-grid>.prior{grid-column:span 3}
+
+ .report-summary .summary-grid>.market,.report-summary .summary-grid>.verification{grid-column:span 9}
+
+ .report-summary table{font-size:13px}
+
+ .report-summary .summary-three td{font-size:12px}
+
+}
+
+
+
+/* Keep width controls in the document head for export tools as well as browsers. */
+
+html{width:100%}
+
+body.report-wide{box-sizing:border-box;width:100%!important;min-width:0!important;max-width:none!important;margin:0!important;padding:14px!important}
+
+body.report-wide>header,body.report-wide main{width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important}
+
+body.report-wide .report-summary{box-sizing:border-box;width:100%!important;max-width:none!important;margin:8px 0 20px!important}
+
+body.report-wide main>section,body.report-wide main>details{max-width:none!important;width:100%!important}
+
+@media print{
+
+ @page{size:A3 landscape;margin:6mm}
+
+ html,body.report-wide{width:100%!important;max-width:none!important;min-width:0!important;padding:0!important;margin:0!important}
+
+ .report-summary{break-inside:auto!important}
+
+ .summary-box{break-inside:avoid}
+
+ .summary-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+
+ .summary-box h2 span{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+
+}
+
+
+
+.report-summary .themes h3{margin-top:12px;padding:8px;border-left:4px solid #254a7a}.report-summary .themes td:first-child{min-width:72px}.report-summary .themes td:last-child{min-width:150px}.report-summary .themes p{padding:6px;background:#f2f5fa}
+
+
+
+/* Fixed, shared desktop board for premarket, auction, open and intraday reports. */
+
+.report-summary .summary-up{color:#d83246!important;font-weight:750;font-variant-numeric:tabular-nums}
+
+.report-summary .summary-down{color:#138263!important;font-weight:750;font-variant-numeric:tabular-nums}
+
+.report-summary .summary-website{margin-top:10px;border-top:1px solid #d4deec;padding-top:7px}
+
+.report-summary .summary-website table{font-size:12px}
+
+.report-summary .summary-mainline{padding:7px;background:#f0f5fc;border:1px solid #d4deec;border-radius:5px}
+
+.report-summary .summary-mainline summary{font-weight:700}
+
+.report-summary .summary-grid{align-items:stretch}
+
+.report-summary .summary-body{box-sizing:border-box;height:calc(100% - 30px)}
+
+.report-summary .summary-table th{background:#eef3fa;color:#18365b}
+
+.report-summary .summary-table tbody tr:nth-child(even){background:#f8faff}
+
+.report-summary .summary-heading{display:flex;align-items:center;justify-content:space-between;gap:16px}
+
+.report-summary .summary-heading small{float:none;white-space:nowrap}
+
+.report-summary .summary-grid>.market .summary-website td{white-space:normal}
+
+.report-summary[data-session="morning"] .summary-grid>.themes{grid-column:1/-1}
+
+@media screen and (min-width:1250px){.report-summary th,.report-summary td{padding:8px 9px}.report-summary .summary-body p{font-size:13px}}
+
+@media screen and (max-width:800px){.report-summary .summary-grid{min-width:1060px}.report-summary{overflow-x:auto}.report-summary .summary-heading{font-size:24px}}
+
+.report-summary{font-family:'Microsoft YaHei',sans-serif}
+
+.report-summary .market td,.report-summary .market th{white-space:normal!important;overflow-wrap:anywhere}
+
+.report-summary .summary-three table{table-layout:fixed}
+
+.report-summary .summary-three th,.report-summary .summary-three td{font-size:12px;line-height:1.6}
+
+.report-summary h2:before,.report-summary h2:after{display:none!important}
+
+.summary-axis-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:8px 0}
+
+.summary-axis-grid>div{border:1px solid #d6e0ee;background:#f5f8fd;padding:8px;border-radius:5px;font-size:12px;line-height:1.7}
+
+.summary-axis-grid b{display:block;color:#18365b}
+
+.compact-signals table{table-layout:fixed!important}
+
+.compact-signals td,.compact-signals th{vertical-align:middle!important;padding:7px 6px!important}
+
+.compact-signals td:first-child,.compact-signals th:first-child{width:27%}
+
+.compact-signals td:last-child,.compact-signals th:last-child{width:30%}
+
+.mini-chart{display:block;min-width:68px;max-width:146px;margin:0 auto;text-align:center}
+
+.mini-chart svg{display:block;width:100%;height:32px;max-width:146px}
+
+.mini-chart small{display:block;font-size:10px;line-height:1.35;color:#75869b;font-weight:400}
+
+.mini-unavailable{display:block;text-align:center;color:#9aabba;font-size:16px}
+
+.signal-summary{border:1px solid #ccd9e9;border-left:3px solid #466d9a;background:#f2f6fb;border-radius:5px;padding:9px 10px;margin-top:9px;color:#253d59;line-height:1.7}
+
+.signal-summary>b{font-size:12px;color:#163859;display:block;margin-bottom:4px}
+
+.signal-summary p{margin:4px 0!important;font-size:12px!important}
+
+.signal-details,.mini-note{font-size:11px!important;color:#728398;line-height:1.6}
+
+.report-summary .compact-signals .summary-up,.report-summary .compact-signals .summary-down{white-space:nowrap;font-size:13px}
+
+.mini-chart-axes{width:100%;min-width:0;max-width:200px}
+
+.mini-chart-axes svg{max-width:none;height:auto;aspect-ratio:164/78}
+
+.mini-chart-axes svg text{font:10px 'Microsoft YaHei',sans-serif;fill:#687d95;stroke:none;font-variant-numeric:tabular-nums}
+
+.mini-grid{stroke:#d7e1ec;stroke-width:.7;stroke-dasharray:2 3}
+
+.mini-zero{stroke:#72849a;stroke-width:1.1;stroke-dasharray:4 3}
+
+.compact-signals .asset-summary-row td{width:auto!important;padding:0 5px 8px!important;border-top:0;background:#fff!important}
+
+.asset-summary{border-left:2px solid #9bb2ce;background:#f3f7fc;padding:7px 9px;border-radius:0 4px 4px 0}
+
+.asset-summary>b{display:block;font-size:11px;color:#587393;margin-bottom:2px}
+
+.asset-summary p{font-size:12px!important;line-height:1.7!important;margin:0!important;color:#253e5c}
+
+.asset-summary details{font-size:11px}
+
+.asset-group+.asset-group>tr:first-child>td{border-top:2px solid #ccd9e9}
+
+.compact-signals td:first-child,.compact-signals th:first-child,.compact-signals td:last-child,.compact-signals th:last-child{width:auto}
+
+.report-summary[data-session="morning"] .summary-grid>.market,.report-summary[data-session="morning"] .summary-grid>.sector-review{grid-column:1/-1}
+
+.morning-quality{display:flex;align-items:baseline;gap:8px 18px;flex-wrap:wrap;background:#f1f5fa;color:#45617d;padding:8px 11px;margin-top:9px;border-left:3px solid #a3b7d0;font-size:12px;line-height:1.7}
+
+.morning-quality details{margin:0}.morning-quality details[open]{flex-basis:100%}
+
+.morning-sector-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+
+.morning-sector-grid>div{min-width:0}.morning-sector-grid th,.morning-sector-grid td{white-space:normal!important;vertical-align:top}
+
+.morning-sector-grid .asset-summary{font-size:12px;line-height:1.8}
+
+.sector-item+ .sector-item>tr:first-child>td{border-top:2px solid #ccd9e9}
+
+.sector-scope{font-size:11px!important;color:#677d94}
+
+.market-svg{display:block;width:100%;height:auto;overflow:visible}
+
+.market-svg text{font:12px 'Microsoft YaHei',sans-serif;fill:#6b7c8d;stroke:none;font-variant-numeric:tabular-nums}
+
+.market-caption{font-size:11px!important;color:#6b7d91!important;line-height:1.7!important;margin:5px 0!important}
+
+.breadth-cards{display:grid;gap:10px;margin-bottom:12px}
+
+.breadth-tile{background:#f6f8fb;border:1px solid #e4eaf2;border-radius:10px;padding:10px 12px}
+
+.breadth-tile h4{font-size:15px;margin:0 0 6px;color:#283d55}.breadth-tile h4 small{font-size:10px;color:#758398;font-weight:400}
+
+.breadth-score{display:flex;gap:12px;align-items:center;justify-content:center;font-size:36px;line-height:1.5;font-variant-numeric:tabular-nums}.breadth-score span{color:#8a929d}
+
+.market-diagnostics{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;margin-top:16px;border-top:1px solid #d5e0ed;padding-top:12px}
+
+.market-diagnostics>div{min-width:0}.market-index-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+
+.market-index-card{padding:9px 11px;border:1px solid #dce4ee;border-radius:5px;background:#fff;min-width:0}
+
+.market-index-card header{display:flex;gap:7px;align-items:baseline;font-size:12px;font-variant-numeric:tabular-nums;border:0;padding:0;margin:0;background:none}.market-index-card header strong{margin-left:auto}
+
+.market-index-note{font-size:11px!important;line-height:1.7!important;margin:4px 0!important;color:#4a6078}
+
+.market-distribution{border:1px solid #dce4ee;border-radius:5px;padding:8px 10px;align-self:start;position:sticky;top:10px}
+
+.distribution-badges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;background:#f4f6fa;font-size:12px;text-align:center;padding:9px 4px}
+
+.distribution-badges span{white-space:nowrap}.chart-missing{padding:20px 5px;font-size:12px;color:#8b7a5d;background:#faf8f2;text-align:center}
+
+.amount-card{margin-top:16px;border:1px solid #dce4ee;padding:12px;border-radius:7px;break-inside:avoid}
+
+.amount-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;background:#f3f5f8;padding:16px;border-radius:8px}
+
+.amount-kpis>div{display:flex;flex-direction:column;gap:6px;text-align:center}.amount-kpis span{font-size:13px;color:#687688}.amount-kpis b{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}.amount-kpis b strong{font-size:24px}
+
+.market-legend{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin:14px 0 5px;font-size:12px;color:#61718a}.market-legend span:before{content:'';display:inline-block;width:16px;height:3px;background:var(--legend);vertical-align:middle;margin-right:6px}.market-legend small{margin-left:auto}
+
+.amount-card>.market-svg{max-height:330px}.amount-card>.delta-bars{max-height:120px}.amount-card h4{font-size:13px;margin:10px 0 2px}.amount-history summary{font-size:12px}.amount-history .market-svg{max-height:140px}
+
+@media print{.market-distribution{position:static}.market-index-card{break-inside:avoid}.market-diagnostics{break-inside:auto}}
+
+
+
+/* Premarket: market dashboard first, mainline research on the following screen. */
+
+.morning-screen-nav{display:flex;gap:12px;margin:9px 0 12px;font-size:12px}
+
+.morning-screen-nav a{padding:6px 12px;background:#eaf0f8;color:#254c7b;border-radius:5px;text-decoration:none}
+
+.report-summary .screen-heading{font-size:17px;color:#173c6c;background:#edf3fa;padding:8px 11px;margin:0 0 9px;line-height:1.5;border-left:4px solid #244e83}
+
+.morning-screen{scroll-margin-top:12px}.morning-screen-research{margin-top:24px;padding-top:16px;border-top:2px solid #cad8e9}
+
+.morning-market-columns{display:grid;grid-template-columns:minmax(380px,1fr) minmax(0,2fr);gap:14px;align-items:start}
+
+.morning-pane{box-sizing:border-box;min-width:0;height:clamp(600px,calc(100svh - 300px),940px);overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;border:1px solid #d3dfed;border-radius:6px;padding:9px;background:#fff}
+
+.report-summary .morning-pane>h2{position:sticky;top:-9px;z-index:2;background:#eaf0f8;color:#183c69;font-size:15px;line-height:1.5;padding:8px;margin:0 0 8px}
+
+.sentiment-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.sentiment-grid>div{min-width:0}
+
+.sentiment-card{border:1px solid #dce5ef;border-radius:5px;padding:7px 8px;margin-bottom:7px;background:#fff}
+
+.sentiment-card h4{font-size:12px;line-height:1.5;margin:0 0 4px;color:#294764}
+
+.sentiment-quote{display:flex;gap:8px;justify-content:space-between;align-items:baseline;font-size:12px;font-variant-numeric:tabular-nums}
+
+.sentiment-card .mini-chart-axes{max-width:164px;margin:4px auto}
+
+.sentiment-comment{font-size:11px!important;line-height:1.6!important;margin:2px 0!important;color:#48617d}
+
+.sentiment-comment summary{color:#48617d}.sentiment-comment p{font-size:11px!important;line-height:1.7!important;margin:4px 0!important}
+
+.sentiment-extra,.domestic-extra{font-size:11px!important;padding:6px 2px;border-top:1px solid #e2e8f1}
+
+.domestic-overview>.domestic-indices>.market-index-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+
+.domestic-overview .market-index-card{padding:6px 7px}
+
+.domestic-overview .market-index-card header{font-size:11px;gap:5px;flex-wrap:wrap}
+
+.domestic-overview .market-index-card header span{margin-left:auto}.domestic-overview .market-index-card header strong{margin-left:0}
+
+.market-index-comment{font-size:10px!important;margin:1px 0!important}.market-index-comment>summary{font-size:10px;color:#71879e}
+
+.domestic-pulse-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:9px;margin-top:9px;align-items:start}
+
+.domestic-pulse-grid .market-distribution{position:static;padding:6px}
+
+.domestic-pulse-grid .breadth-cards{margin:0;gap:6px}
+
+.breadth-cards-compact .breadth-tile{padding:6px 8px;border-radius:6px}
+
+.breadth-cards-compact .breadth-tile h4{font-size:12px;margin:0}
+
+.breadth-cards-compact .breadth-score{font-size:25px;line-height:1.25;gap:8px}
+
+.breadth-cards-compact .market-caption{font-size:10px!important;margin:2px 0!important}
+
+.breadth-cards-compact .limit-counts{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap}
+
+.breadth-cards-compact .limit-counts .breadth-score{font-size:22px}
+
+.breadth-cards-compact .limit-counts .market-caption{flex-basis:100%}
+
+.domestic-pulse-grid .distribution-badges{font-size:10px;padding:4px 1px;gap:2px}
+
+.domestic-pulse-grid .market-caption{font-size:10px!important;line-height:1.45!important}
+
+.domestic-overview h3{font-size:12px;padding:5px 6px;margin:0 0 6px}
+
+.amount-card-compact{margin-top:9px;padding:7px}
+
+.amount-card-compact .amount-kpis{padding:7px;gap:4px}
+
+.amount-card-compact .amount-kpis span{font-size:11px}.amount-card-compact .amount-kpis b,.amount-card-compact .amount-kpis b strong{font-size:19px}
+
+.amount-card-compact .market-legend{font-size:10px;gap:12px;margin:5px 0 2px}.amount-card-compact .market-legend small{font-size:10px}
+
+.amount-card-compact>.market-caption{font-size:10px!important;margin:2px 0!important}
+
+.amount-card-compact>.market-svg{max-height:none}.amount-detail{font-size:11px!important;padding:3px 0}
+
+.morning-screen-research .summary-grid>.morning-mainlines{grid-column:1/-1}
+
+body:has(.morning-screen)>.report-header{padding-bottom:7px;margin-bottom:8px;border-bottom-width:1px}
+
+body:has(.morning-screen)>.report-header h1{font-size:22px;margin:0 0 4px}
+
+body:has(.morning-screen)>.report-header .meta{font-size:11px;line-height:1.5}
+
+body:has(.morning-screen) .report-summary>.summary-heading{font-size:23px}
+
+@media screen and (max-width:1599px){.morning-market-columns{grid-template-columns:minmax(340px,.9fr) minmax(0,1.8fr)}.domestic-overview>.domestic-indices>.market-index-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.sentiment-grid{gap:6px}.sentiment-card{padding:6px}.sentiment-card .mini-chart-axes{max-width:146px}}
+
+@media screen and (max-width:1099px){.morning-market-columns{min-width:1050px}.morning-pane{height:760px}}
+
+@media print{.morning-pane{height:auto;overflow:visible}.morning-pane>h2{position:static}.morning-screen-nav{display:none}.morning-screen-research{break-before:page}}
+
+.sentiment-card{display:grid;grid-template-columns:72px minmax(0,1fr);column-gap:4px;align-items:center}
+
+.sentiment-card h4,.sentiment-card>.sentiment-comment{grid-column:1/-1}
+
+.sentiment-card .sentiment-quote{flex-direction:column;justify-content:center;align-items:flex-start;gap:3px}
+
+.sentiment-card .mini-chart-axes{max-width:146px;margin:0 auto}
+
+.domestic-overview{display:grid;grid-template-columns:1.15fr 1fr;gap:8px;align-items:start}
+
+.domestic-overview>.domestic-indices{grid-column:1/-1}
+
+.domestic-overview>.domestic-pulse-grid{grid-column:2;grid-row:2;grid-template-columns:1fr;margin:0;gap:6px}
+
+.domestic-overview>.amount-card-compact{grid-column:1;grid-row:2;margin:0}
+
+.domestic-overview>.market-caption{grid-column:1/-1}
+
+.domestic-overview .amount-card-compact .amount-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+.domestic-overview .amount-card-compact .amount-kpis b,.domestic-overview .amount-card-compact .amount-kpis b strong{font-size:18px}
+
+.domestic-overview .amount-card-compact .market-legend small{margin-left:0}
+
+@media screen{.report-summary:has(.morning-screen)>.summary-heading,.morning-screen-market>.screen-heading{display:none}}
+
+.report-summary .morning-pane>h2{border:0;border-left:3px solid #406895}
+
+.domestic-pulse-grid .breadth-cards-compact .limit-counts .market-caption{flex-basis:auto;white-space:nowrap}
+
+@media screen{.domestic-pane .domestic-indices>h3{display:none}}
+
+.domestic-pulse-grid .market-distribution h3{padding:3px 5px;line-height:1.3;margin-bottom:3px}
+
+.breadth-cards-compact .limit-inline{font-size:10px!important;line-height:1.5!important;margin:0!important;padding:2px 5px;background:#f4f7fb;color:#61788f}
+
+.domestic-pulse-grid .market-distribution>.market-caption{margin:0!important;line-height:1.2!important}
+
+
+
+.sentiment-card>.sentiment-data-time{grid-column:1/-1;display:block;color:#718096;font-size:10px;line-height:1.4;margin-top:3px}
+.morning-screen-research .summary-grid>.premarket-news{grid-column:1/-1;min-width:0}
+.sentiment-macro-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sentiment-macro-grid .sentiment-card{min-width:0}
+.premarket-news table{width:100%;table-layout:fixed}
+.premarket-news th:nth-child(1){width:23%}.premarket-news th:nth-child(2){width:10%}
+.premarket-news th:nth-child(3){width:5%}.premarket-news th:nth-child(4){width:29%}
+.premarket-news th:nth-child(5){width:12%}.premarket-news th:nth-child(6){width:21%}
+.premarket-news td{vertical-align:top;overflow-wrap:anywhere}
+.news-subtitle{font-weight:600;color:#214972}.news-scope,.news-check{color:#64748b;font-size:12px}
+@media(max-width:700px){.premarket-news table{min-width:950px}.sentiment-macro-grid{grid-template-columns:1fr}}
+
+.morning-pane{height:clamp(600px,calc(100svh - 300px),1200px)}
+.premarket-greed{margin-top:14px;padding:12px;border:1px solid #d6e1ed;background:#f8fafc;border-radius:6px}
+.premarket-greed h3{font-size:15px;margin:0 0 10px;color:#234b76}
+.greed-overview{display:grid;grid-template-columns:230px 1fr;gap:20px;align-items:center}
+.greed-overview strong{font-size:36px;color:#bf7431;margin-right:8px}.greed-overview small{display:block;color:#718096;font-size:11px}
+.greed-track{position:relative;height:13px;border-radius:9px;background:linear-gradient(90deg,#cf6a71,#e4b799,#d5d9c8,#a4c2b1,#448b78)}
+.greed-marker{position:absolute;top:-4px;width:4px;height:22px;transform:translateX(-2px);background:#243d56;border:1px solid white;border-radius:2px}
+.greed-ticks{display:flex;justify-content:space-between;font-size:11px;color:#64748b;margin-top:7px}
+.greed-components{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:12px}
+.greed-components article{padding:8px;background:#fff;border:1px solid #dbe4ed;border-radius:5px;min-width:0}
+.greed-components strong{display:block;font-size:19px;color:#315572}.greed-components small{font-size:10px;display:block;color:#718096}
+.greed-reading{font-size:12px;line-height:1.7}.premarket-greed details{font-size:11px;line-height:1.7}
+.morning-screen-research .summary-grid>.premarket-layers{grid-column:1/-1;min-width:0}
+.tier-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tier-cards article{border:1px solid #d1ddeb;border-top:3px solid #4f779e;border-radius:6px;padding:12px;background:#f9fbfd;min-width:0}
+.tier-cards h4{font-size:16px;margin:6px 0}.tier-cards p{font-size:12px;line-height:1.7}.tier-cards small{font-size:10px}
+.tier-label{background:#e5edf6;color:#315777;border-radius:4px;padding:3px 7px;font-size:12px}
+.layer-cutoff,.lifecycle-track{font-size:12px;color:#64748b}.premarket-layers h3{font-size:16px;margin:16px 0 10px}
+.premarket-layers table{table-layout:fixed;width:100%}.premarket-layers td{vertical-align:top;overflow-wrap:anywhere}
+@media(max-width:700px){.tier-cards{grid-template-columns:1fr}.greed-overview{grid-template-columns:1fr}.greed-components{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.six-step .logic-intro{font-size:13px;line-height:1.8;color:#52677d}
+.logic-nav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 20px}.logic-nav a{padding:5px 10px;background:#e9f0f8;border-radius:4px;font-size:12px;text-decoration:none;color:#315777}
+.six-step .logic-step{margin:22px 0;scroll-margin-top:12px}.six-step .logic-step>h3{font-size:19px;background:#e9f0f8;border-left:3px solid #4c719d;padding:10px;margin:0 0 14px}
+.logic-correction{padding:10px 13px;border-left:3px solid #b3915d;background:#fbf7ef;color:#685737;font-size:12px;line-height:1.8;margin:14px 0}
+.logic-note{font-size:12px;line-height:1.8;color:#60758c}.logic-forecasts,.logic-mainlines{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.logic-forecast,.logic-mainline{min-width:0;border:1px solid #d0deeb;border-top:3px solid #50789f;border-radius:6px;padding:14px;background:#fafcfe}
+.six-step h4{font-size:16px;margin:10px 0}.logic-forecast p,.logic-mainline p{font-size:13px;line-height:1.8}.logic-mainline h4 small{font-size:11px;font-weight:normal;color:#9b6b36}.logic-mainline>small{font-size:10px}
+.logic-mainline .logic-chain{padding:10px;background:#eef3f8;border-radius:4px;line-height:1.9}
+.six-step .logic-step table{table-layout:fixed;width:100%;font-size:12px}.six-step .logic-step th,.six-step .logic-step td{padding:9px;vertical-align:top;overflow-wrap:anywhere}
+.six-step .logic-mother{margin:20px 0;border:1px solid #d1dce8;padding:10px;border-radius:5px}.logic-mother>summary{font-size:13px;font-weight:600;color:#355b80;cursor:pointer}
+@media(max-width:850px){.logic-forecasts,.logic-mainlines{grid-template-columns:1fr}.six-step .logic-step>.table-wrapper>table{min-width:900px}}
+
+.sentiment-supplement .sentiment-quote{grid-column:1/-1;overflow-wrap:anywhere;white-space:normal}
+
+.market-environment,.premarket-greed{scroll-margin-top:58px}
+.market-environment{margin-top:14px;padding:12px;border:1px solid #d6e1ed;border-radius:6px;background:#f8fafc}
+.market-environment>h3{font-size:16px;margin:0 0 7px}.environment-cutoff,.environment-caveat{font-size:11px;color:#60758a;line-height:1.7}
+.environment-panels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.environment-panels>article{padding:10px;min-width:0;border:1px solid #d4dfeb;border-radius:5px;background:white}
+.environment-panels h4{font-size:13px;margin:0 0 6px}.environment-panels>article>strong{font-size:25px;display:block;color:#315c7f}.environment-panels small{display:block;font-size:10px;color:#6b7e92}
+.environment-panels p{font-size:11px;line-height:1.8;margin:8px 0}.environment-curve{width:100%;height:auto;display:block;margin:8px 0}.environment-curve text{font-size:10px;fill:#718096}
+.sdr-interpretation{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;margin:9px 0;color:#5f7590}.sdr-interpretation span{padding:3px 7px;background:#eaf0f6;border-radius:3px}
+.environment-leaders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.environment-leaders h4{font-size:12px;margin:8px 0}.environment-leaders table{font-size:10px;table-layout:fixed;width:100%}.environment-evidence{font-size:11px;line-height:1.8}
+.domestic-jumps{display:flex;gap:10px;margin:6px 0 9px;font-size:11px}.domestic-jumps a{padding:4px 9px;background:#edf2f8;border-radius:4px}
+.card-six-checks{margin-top:15px}.card-six-checks h5{font-size:13px;margin:10px 0;color:#315b80}.six-step .card-six-checks table{font-size:11px}.card-six-checks th:first-child{width:13%}.card-six-checks th:nth-child(2){width:45%}
+#evidence-dialog{max-width:650px;width:80%;border:1px solid #c9d6e5;border-radius:8px;padding:22px;color:#31506c;box-shadow:0 15px 60px #182b3d44}#evidence-dialog::backdrop{background:#14253655}#evidence-note{font-size:13px;line-height:1.9;white-space:pre-wrap}#evidence-close{float:right;cursor:pointer;padding:5px 12px}
+@media(max-width:700px){.environment-panels,.environment-leaders{grid-template-columns:1fr}}
+
+.funds-proxy{display:block;font-size:10px;color:#6b7d90;margin-top:4px}.execution-note{font-size:12px;line-height:1.8;color:#5c7188;margin:10px 0}
+.board-validation,.stock-validation{margin:14px 0}.board-validation h5,.stock-validation h5{font-size:14px;color:#315b80;margin:12px 0 8px}
+.six-step .board-validation table,.six-step .stock-validation table{font-size:11px}.stock-validation th:first-child{width:27%}.board-validation th:first-child{width:15%}
+.card-methodology{border:1px solid #d9e2ed;background:#fff;padding:9px;border-radius:4px;margin-top:12px}.card-methodology>summary{font-size:12px;color:#365e83;cursor:pointer;font-weight:600}
+.risk-path-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.risk-path-cards>article{padding:13px;border:1px solid #dccfc4;border-top:3px solid #ae8b62;border-radius:5px;background:#fffaf4;min-width:0}
+.risk-path-cards h5{font-size:14px;margin:0 0 8px}.risk-path-cards p{font-size:12px;line-height:1.8}.risk-flow-bars{width:100%;height:90px;display:block}.risk-flow-bars text{font-size:10px;fill:#718096}
+.concrete-noise>h4{font-size:16px;margin:18px 0 10px}.concrete-noise> .table-wrapper th:last-child{width:30%}
+@media(max-width:850px){.risk-path-cards{grid-template-columns:1fr}}
+
+.review-additions{margin:24px 0;padding:22px;border:1px solid #cbd7e3;border-radius:9px;background:#f8fafc;color:#18354b}.review-additions h2{font-size:23px;margin:0 0 12px}.review-additions h3{font-size:19px;margin:24px 0 10px}.review-additions h4{font-size:15px;margin:10px 0}.review-additions .addition-note{font-size:13px;line-height:1.8;color:#536b7d;margin:10px 0}.addition-components{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.addition-components article{padding:13px;border:1px solid #d8e1e9;border-radius:7px;background:#fff}.addition-components strong{display:block;font-size:16px;margin:8px 0}.addition-components small{display:block;font-size:12px;color:#617486}.addition-dual{display:grid;grid-template-columns:1fr 1fr;gap:18px}.addition-scroll{overflow:auto}.review-additions table{width:100%;border-collapse:collapse;font-size:13px}.review-additions th,.review-additions td{padding:9px;border:1px solid #d6e0e8;text-align:left;vertical-align:top}.review-additions th{background:#eaf0f6}.review-additions td{background:white}.review-additions td p{margin:0}.review-additions a{color:#356691}@media(max-width:850px){.addition-components,.addition-dual{grid-template-columns:1fr 1fr}}@media(max-width:560px){.addition-components,.addition-dual{grid-template-columns:1fr}}</style><style>
+html{width:100%;max-width:none}body.approved-session{box-sizing:border-box;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:12px 14px 32px!important}
+body.approved-session>header,body.approved-session>main{width:100%!important;max-width:none!important;margin:0!important;box-sizing:border-box}body.approved-session main>section{width:100%!important;max-width:none!important;box-sizing:border-box}
+body.approved-session h1{color:#244d78;font-size:26px}.approved-session .summary-up{color:#ef334f!important}.approved-session .summary-down{color:#149d80!important}.approved-session .morning-pane>h2{border-left:3px solid #527da2;background:#eaf0f7;padding:10px;font-size:17px;margin:0 0 12px}
+.approved-quality,.approved-preview{padding:12px;margin:12px 0;background:#edf3f9;font-size:13px;line-height:1.8}.approved-preview{background:#fff7df;border-left:3px solid #b48a3d}
+.approved-first,.approved-research{border:1px solid #cddbe9;padding:14px;margin:16px 0}.approved-first>h2,.approved-research>h2{font-size:22px;color:#315371}.approved-research>h3{font-size:20px;padding:10px;background:#eaf0f7;border-left:3px solid #527da2;margin:24px 0 12px}
+.approved-session .morning-market-columns{display:grid;grid-template-columns:minmax(310px,1fr) minmax(0,2fr);gap:14px}.approved-session .morning-pane{min-width:0;max-height:none!important;overflow:visible!important}.approved-session .market-index-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.approved-session .domestic-pulse-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.approved-session .market-distribution{min-width:0}.approved-session .amount-card{min-width:0}
+.approved-table{overflow-x:auto;min-width:0;margin:12px 0}.approved-table table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:13px}.approved-table th,.approved-table td{padding:10px 12px;white-space:normal;overflow-wrap:anywhere;vertical-align:top;border:1px solid #d7e1eb;line-height:1.8}.approved-table th{background:#eaf0f7;color:#315371}
+.approved-section th:first-child{width:21%}.approved-section th:nth-child(2),.approved-section th:nth-child(3),.approved-section th:nth-child(4){width:12%}.approved-section th:last-child{width:43%}
+.approved-mainlines{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}.approved-mainline{padding:18px;border:1px solid #cddbe9;border-top:3px solid #527da2;background:#fafcfe;min-width:0}.approved-mainline h4{margin:0 0 10px;font-size:19px;color:#315371}.approved-mainline p,.approved-research>p{font-size:14px;line-height:1.9;overflow-wrap:anywhere}.approved-badges span{display:inline-block;background:#eaf0f7;color:#315371;margin:0 7px 7px 0;padding:5px 9px;font-size:12px}
+.approved-mainline details,.approved-detail{margin:14px 0;padding:10px;background:#f0f5fa}.approved-mainline summary,.approved-detail summary{cursor:pointer;color:#416d95}.approved-gap{font-size:12px;line-height:1.8;color:#946c36;background:#fcf7e9;padding:8px}
+.approved-environment{margin-top:14px;border-top:1px solid #cddbe9;padding-top:10px}.approved-env-curves .research-spark{width:100%;height:120px}.approved-session .research-features>h2{font-size:15px}.approved-session .research-features{margin:8px 0;padding:8px}.approved-env-curves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#approved-evidence-dialog{max-width:720px;width:80vw;border:1px solid #b9ccdf;padding:20px;color:#294c70}#approved-evidence-dialog::backdrop{background:#0005}
+@media(min-width:1800px){.approved-session .market-index-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:1100px){.approved-session .morning-market-columns{grid-template-columns:minmax(0,1fr)}.approved-session .market-index-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:700px){.approved-table table{min-width:680px}.approved-env-curves,.approved-session .domestic-pulse-grid{grid-template-columns:minmax(0,1fr)}}
+</style><style id="concept-tracker-style">
+.concept-tracker{margin:24px 0;padding:20px;border:1px solid #ccd9e6;background:#f7f9fc;color:#23364d;clear:both;min-width:0;grid-column:1/-1}
+.concept-tracker h2{margin:0 0 8px;font-size:20px;color:#244d78}.concept-tracker .ct-note{font-size:12px;line-height:1.75;color:#617287}
+.ct-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.ct-card{padding:16px;background:#fff;border:1px solid #d8e1ed;min-width:0;border-radius:6px}
+.ct-card h3{margin:0 0 8px;font-size:16px;color:#315371}.ct-badge{display:inline-block;padding:3px 8px;margin:0 5px 5px 0;background:#eaf0f7;font-size:12px;border-radius:4px}
+.ct-card p{font-size:13px;line-height:1.8;margin:8px 0;overflow-wrap:anywhere}.ct-card summary{cursor:pointer;color:#41698e;font-size:12px;padding:8px 0}.ct-card details{margin-top:8px}
+.ct-card table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:12px}.ct-card th,.ct-card td{padding:8px;border-bottom:1px solid #e1e8ef;vertical-align:top;overflow-wrap:anywhere;white-space:normal}.ct-card th{background:#eaf0f7;color:#315371;text-align:left}
+.ct-card .ct-flow{font-variant-numeric:tabular-nums}.ct-gap{color:#92652e}.ct-card a{color:#396b99}.ct-evidence{font-size:12px;background:#f5f7fa;padding:10px;overflow-wrap:anywhere}
+@media(max-width:1000px){.ct-grid{grid-template-columns:1fr}}
+</style></head><body class="profile-finance report-wide approved-session"><header class="report-header"><h1>收盘总结 · 2026-12-16</h1><p class="meta">行情截至 2026-12-16T15:00:01+08:00 · 资讯截至 2026-12-16T15:00:00+08:00 · 收盘复盘</p></header><aside class="approved-quality">收盘总结 · 行情锁定 2026-12-16 15:00 收盘（Tushare rt_idx_k 与 rt_mins 15:00:00；个股分钟止于 15:00）· 资讯截至 15:00，本轮未做事后资讯检索 · 以 09:40 开盘基线、11:30 午盘判断和 14:00 盘中资金采样做对照验收 资金采样截至15:00:01，原收盘时刻15:00:00与采样时间相差一秒。 · 资金集中光通信 · 指数午后回吐 · 7项口径或缺口，分别列在对应研究卡片与核对说明中。</aside><main><section id="session-market" class="approved-first"><h2>第一屏 · 海外情绪与国内行情</h2><div class="morning-market-columns"><section class="morning-pane overseas-pane"><h2>海外与亚太 · 市场情绪</h2><p class="approved-gap">外盘沿用盘前背景，保留原时段；不标为当前报价。</p><div class="sentiment-grid"><div><h3>美股市场情绪</h3><p class="summary-gap">本轮未取得可核对的美股行情。</p></div><div><h3>亚太市场情绪</h3><p class="summary-gap">本轮未取得可核对的亚太行情。</p></div></div><div class="sentiment-card"><h4>富时 A50 期货</h4><p class="approved-gap">本轮尚未绑定该时点可靠的A50报价与曲线，不拿其他指数或旧时段冒充。</p></div></section><section class="morning-pane domestic-pane"><h2>国内 A 股 · 15:00 行情与成交</h2><div class="approved-table"><table><thead><tr><th>国内指标</th><th>本轮数值</th><th>时点 / 口径</th></tr></thead><tbody><tr><td>上证指数 000001.SH</td><td>3622.14（−5.43 点，−0.15%）</td><td>2026-12-16 15:00 Tushare rt_idx_k close 3622.139，pre_close 3627.5643；日内高 3638.814、低 3606.472；高于 12-15 MA20 3602.09</td></tr><tr><td>深证成指 399001.SZ</td><td>10806.19（+34.32 点，+0.32%）</td><td>2026-12-16 15:00 pre_close 10771.8685；日内高 10909.474、低 10680.823；高于 12-15 MA20 10667.52</td></tr><tr><td>创业板指 399006.SZ</td><td>2359.21（+30.05 点，+1.29%）</td><td>2026-12-16 15:00 pre_close 2329.1586；日内高 2391.049、低 2302.884；高于 12-15 MA20 2337.85</td></tr><tr><td>国证A指 399317.SZ</td><td>5871.35（−4.08 点，−0.07%）</td><td>2026-12-16 15:00 pre_close 5875.424；日内高 5917.836、低 5826.068</td></tr><tr><td>中证全指 000985.SH</td><td>4988.84（−4.23 点，−0.08%）</td><td>2026-12-16 15:00 rt_idx_k trade_time 15:00:04，pre_close 4993.069；成分成交额 13579.0 亿元（中证全指成分口径）</td></tr><tr><td>上证全天成交额</td><td>6620.3</td><td>2026-12-16 15:00 rt_idx_k 000001.SH amount 662028252000；午盘半日 4225.6 亿，故午后约 2394.7 亿，低于上午</td></tr><tr><td>深市（深证成指口径）成交额</td><td>7397.1</td><td>2026-12-16 15:00 rt_idx_k 399001.SZ amount 739711415500；成指为成分口径，不与沪市成交相加成全市场</td></tr><tr><td>东财板块净额为正数量</td><td>197 / 576</td><td>2026-12-16 15:00:01 东财 bkzj 15:00 采样；11:30 为 214、13:00 216、14:00 203，全天收缩</td></tr><tr><td>收盘涨跌家数 / 涨停 / 炸板</td><td>未取得</td><td>2026-12-16 15:00 market_board 15:00 快照 breadth.points、distribution、limits 为空；不填 0，不用 09:40 的 1033/4090 冒充收盘值</td></tr><tr><td>板块资金雷达收盘日榜</td><td>未生成</td><td>2026-12-16 15:00 板块资金雷达 data_em/aligned/daily_reports 最新为 2026-12-15；12-16 日榜缺失，波段净额、金额名次、近30日进攻/撤离天数无法给出</td></tr></tbody></table></div><p class="approved-gap">本轮指数分钟曲线尚未绑定；不以末值拼接假曲线。</p><section class="approved-environment"><h3>市场环境与网站指标 · 有日期的背景</h3><div class="approved-env-curves"></div><section class="research-features"><h2>网站特色指标 · 只用本期已知背景</h2><h3>网站特色指标 · 只用本期已知背景</h3><div class="summary-table"><table><thead><tr><th>指标</th><th>表现</th><th>含义与适用范围</th></tr></thead><tbody><tr><td>行业离散度 SDR</td><td>42.29 / <strong class="summary-down">-0.50点</strong></td><td>旧数据 2026-12-15；行业收益差距收窄，不直接代表看涨或看跌</td></tr><tr><td>活跃市值 0AMV</td><td><strong class="summary-down">-1.347%</strong></td><td>旧数据 2026-12-15；指南针原值；活跃市值收缩，结合量能与主线验证</td></tr><tr><td>One-AMV 活跃指数</td><td><strong class="summary-down">-1.046%</strong></td><td>旧数据 2026-12-03；参考站公布值；独立来源，非指南针0AMV字段，完整算法仍待独立复验</td></tr><tr><td>国证A指</td><td><strong class="summary-down">-0.07%</strong></td><td>全市场价格与量能辅助，非0AMV；截至15:00；本指数累计成交13756亿</td></tr><tr><td>中证全指</td><td><strong class="summary-down">-0.08%</strong></td><td>全市场价格与量能辅助，非0AMV；截至15:00；本指数累计成交12651亿</td></tr></tbody></table></div><p>本轮尚未冻结指标分解，不能用旧贡献榜解释本期主线。</p></section><p class="approved-gap">SDR / One-AMV分解未核实的字段留空；0AMV、成交额和供应商主力净额分别解释，不互相替代。</p></section><section class="approved-environment"><h3>市场情绪 · 贪婪指数（本地试算 · 0—100）</h3><p>本轮所需输入与口径未核齐，暂不显示合成分数。</p><p class="approved-gap">仅作本地研究背景，不是CNN官方指数；不以单一宽度或成交额替代全部组件。盘中只读有日期的背景，不冒充实时分数。</p></section></section></div></section><section id="session-research" class="approved-research"><h2>第二屏 · 原判断、资金接力与逐项验证</h2><h3>一、发生了什么 · 本轮变化</h3><p>收盘的主线是「光通信与 CPO 全天资金持续增强，指数午后回吐」。早盘 09:40 通信技术、CPO、5G、光通信模块都还是净流出（分别 −12.98、−7.70、−12.67、−11.09 亿），到 11:30 转为单块 +70 亿以上，午后三步继续扩大：13:00 通信技术 +82.28 亿 → 14:00 +96.18 亿 → 15:00 +103.34 亿；收盘 5G +95.13 亿、光通信模块 +92.98 亿、CPO +92.34 亿、光纤 +62.49 亿，全链同向。机器人执行件同样全天扩张（机器人概念 +44.16 亿、人形机器人 +37.81 亿、执行器 +26.16 亿、减速器 +11.71 亿）。但价格没有跟上：上证收 3622.14（−5.43 点，−0.15%），从盘中高点 3638.81 回落 16.7 点，较午盘 3631.87 回落 9.73 点；深成指 +0.32%、创业板指 +1.29% 均低于盘中高点；半导体链午后由正转负（半导体概念 14:00 +8.38 → 15:00 −2.39 亿），午盘列为修复观察的假设落空。</p><a class="source-ref" href="#source-S1">指数收盘快照（rt_idx_k broad_index_quote）</a> <a class="source-ref" href="#source-S2">上证指数 12-16 1 分钟序列（241 根）</a> <a class="source-ref" href="#source-S3">深证成指 12-16 1 分钟序列（241 根）</a> <a class="source-ref" href="#source-S4">创业板指 12-16 1 分钟序列（241 根）</a> <a class="source-ref" href="#source-S6">东财板块资金 15:00 收盘采样（576 个板块）</a> <a class="source-ref" href="#source-S7">东财板块资金 14:00 采样</a> <a class="source-ref" href="#source-S8">东财板块资金 13:00 采样</a> <a class="source-ref" href="#source-S13">午盘扫描 12-16 输入稿（11:30 基准判断）</a> <a class="source-ref" href="#source-S15">market_board 15:00 收盘快照（breadth/distribution/amount/limits 为空）</a><h3>二、为什么发生 · 解释与反证</h3><p>可验证的解释有三个层次。A 资金层面：同一笔钱在硬件链上集中，光通信五块全天单边扩张（午后没有任何一步回撤），机器人执行件同步扩张，而 12-14 的主线电网（−10.82 亿）、智能电网（−10.25 亿）、绿色电力（−14.85 亿）与新零售（−13.65 亿）全天为负并扩大。B 指数层面：午后的回吐来自权重和外资方向，央国企改革 −105.29 亿、沪股通 −70.21 亿、小盘股 −49.09 亿、机构重仓 −32.50 亿在 14:00 到 15:00 之间进一步扩大，上证因此转绿。C 催化剂未知：本轮没有资讯检索，没有找到驱动光通信资金集中的公告、订单或外盘原文，无法在政策、业绩和外盘映射之间区分。</p><p><b>最强反证：</b>最强反证有三。一，宽度全天缺失：market_board 15:00 快照的 breadth、distribution、limits、amount 全为空，涨跌家数与涨停结构没有数据，无法证明资金集中伴随的是个股扩散而不是少数龙头拉动。二，权重与外资方向在流出并扩大：央国企改革 −105.29 亿（11:30 为 −77.96）、沪股通 −70.21 亿（−42.39）、小盘股 −49.09 亿（−32.13）、机构重仓 −32.50 亿，上证以绿盘收盘。三，资金在收缩而不是铺开：净额为正的板块数量 11:30 为 214/576、13:00 216、14:00 203、15:00 197，集中度上升。</p><h3>三、对照上一时段 · 支持、反证与待核</h3><p>下一交易日（2026-12-17）分三档看：① 通信技术净额维持为正且 ≥+50 亿、CPO ≥+45 亿，则资金落地成立，光通信从「加强·待验证」进入延续验证；若通信技术或 CPO 净额转负，今日集中直接降级为单日脉冲。② 上证收复 3627.56（今日昨收）并站上 3638.81（今日盘中高点），才改写午后回吐的判断；跌破今日低点 3606.47 则确认反弹被否定。③ 创业板指守在 2337.85（12-15 MA20）之上且能取得上涨占比 ≥50% 的扩散证据，才把阶段上调。</p><p><b>14:00 判断：</b>午盘稿登记的 14:00 条件在东财 14:00:01 采样中前半条成立：通信技术 +96.18 亿（≥+40 亿）、CPO +85.66 亿（≥+38 亿），5G +85.49 亿、光通信模块 +85.48 亿同向；机器人概念 +39.23 亿继续扩张。当时不能升级的唯一原因是扩散证据缺失（板块中位与上涨占比未取得）。同刻半导体概念已从 11:30 的 +28.70 亿降到 +8.38 亿，存储芯片 +1.97 亿、芯片概念 −13.99 亿，修复假设出现裂缝；正净额板块数 214 → 203。 <a class="source-ref" href="#source-S7">东财板块资金 14:00 采样</a> <a class="source-ref" href="#source-S8">东财板块资金 13:00 采样</a> <a class="source-ref" href="#source-S13">午盘扫描 12-16 输入稿（11:30 基准判断）</a> <a class="source-ref" href="#source-S15">market_board 15:00 收盘快照（breadth/distribution/amount/limits 为空）</a></p><p><b>收盘证据与修正：</b>收盘确认了资金侧：通信技术 +103.34 亿、5G +95.13 亿、光通信模块 +92.98 亿、CPO +92.34 亿、光纤 +62.49 亿，午后没有回撤；机器人四块同向扩大至 +44.16 / +37.81 / +26.16 / +11.71 亿。修正有两点：一是半导体从「修复观察」改为「退潮」（半导体概念 −2.39 亿、先进封装 −4.23 亿，触发午盘预设的失效条件）；二是上证由午盘 +0.12% 转为收盘 −0.15%，三大指数都低于午盘，资金集中没有换来指数延续，光通信只能记为「加强·待验证」而非主线确认。 <a class="source-ref" href="#source-S6">东财板块资金 15:00 收盘采样（576 个板块）</a> <a class="source-ref" href="#source-S7">东财板块资金 14:00 采样</a> <a class="source-ref" href="#source-S1">指数收盘快照（rt_idx_k broad_index_quote）</a> <a class="source-ref" href="#source-S13">午盘扫描 12-16 输入稿（11:30 基准判断）</a></p><p><b>留给晚间的问题：</b>光通信全天百亿级净额集中的触发因素是什么？请晚间深研核对当日公告、订单与招标、外盘映射，以及板块内成分股的涨幅分布与资金前五，判断这是「资金换方向」还是「单日集中回补」；同时用可取得的收盘宽度数据（涨跌家数、涨停结构）核对今日缺失的扩散证据。 <a class="source-ref" href="#source-S6">东财板块资金 15:00 收盘采样（576 个板块）</a> <a class="source-ref" href="#source-S15">market_board 15:00 收盘快照（breadth/distribution/amount/limits 为空）</a></p><h3>四、主线卡片 · 产业链、板块和对应个股分别验证</h3><div class="approved-mainlines"><article class="approved-mainline"><h4>光通信与 CPO（通信技术·5G·光模块·光纤）</h4><div class="approved-badges"><span>本轮 部分支持</span><span>价格 部分支持</span><span>资金 支持</span><span>产业 待确认</span></div><p><b>原判断：</b>资金在硬件链上集中回补，可能成为新的主线方向。</p><p><b>当前证据：</b>东财 11:30 → 13:00 → 14:00 → 15:00：通信技术 +82.37 → +82.28 → +96.18 → +103.34 亿、CPO +76.74 → +76.73 → +85.66 → +92.34 亿、5G +72.15 → +72.06 → +85.49 → +95.13 亿、光通信模块 +72.11 → +72.12 → +85.48 → +92.98 亿、光纤 +48.69 → +62.49 亿；09:40 五块均为净流出（−12.98 / −7.70 / −12.67 / −11.09 亿）。价格侧创业板指收 2359.21（+1.29%）但低于午盘 2373.74 与日内高点 2391.05，上证收 −0.15%。资金全天单边加强，价格未同步确认。</p><p><b>产业链：</b>光模块、光芯片、光纤光缆、通信设备为直接环节；订单与产能数据未取得。</p><div class="approved-table"><table><thead><tr><th>概念</th><th>供应商 / 代码</th><th>采样时点</th><th>累计净额</th></tr></thead><tbody><tr><td>通信技术</td><td>东方财富bkzj / BK1650</td><td>12-16 15:00</td><td>+103.34 亿元</td></tr><tr><td>CPO概念</td><td>东方财富bkzj / BK1128</td><td>12-16 15:00</td><td>+92.34 亿元</td></tr><tr><td>光通信模块</td><td>东方财富bkzj / BK1136</td><td>12-16 15:00</td><td>+92.98 亿元</td></tr></tbody></table></div><h5>板块与对应个股如何验收</h5><div class="approved-table"><table><thead><tr><th>对象</th><th>支持条件</th><th>失效 / 保留缺口</th><th>下一次看什么</th></tr></thead><tbody><tr><td>光通信与 CPO（通信技术·5G·光模块·光纤）</td><td>通信技术、CPO概念、光通信模块净额维持为正且不衰减，并出现板块中位为正、上涨占比 ≥50% 的扩散证据。</td><td>两块以上净额转负，或上证跌破 3606.47（今日低点）。</td><td>2026-12-17 09:40—10:00 看通信技术 ≥+50 亿、CPO ≥+45 亿是否维持为正并出现扩散；11:30 复核。</td></tr><tr><td>通信技术 BK1650 · 板块；CPO概念 BK1128 · 板块；创业板指 399006 · 价格锚</td><td>各自价格与资金独立核验；不能用一只强股代替整个板块</td><td>板块中位与上涨占比、涨停结构未取得（market_board 15:00 为空）；雷达收盘日榜未生成，波段净额/名次/进攻撤离天数缺失；无资讯原文。</td><td>2026-12-17 09:40—10:00 看通信技术 ≥+50 亿、CPO ≥+45 亿是否维持为正并出现扩散；11:30 复核。</td></tr></tbody></table></div><details><summary>六项主线验证方法论 · 本产业链与个股观察</summary><div class="approved-table"><table><thead><tr><th>维度</th><th>本轮证据 / 状态</th><th>确认方法</th></tr></thead><tbody><tr><td>波段与跨日资金</td><td>东财 11:30 → 13:00 → 14:00 → 15:00：通信技术 +82.37 → +82.28 → +96.18 → +103.34 亿、CPO +76.74 → +76.73 → +85.66 → +92.34 亿、5G +72.15 → +72.06 → +85.49 → +95.13 亿、光通信模块 +72.11 → +72.12 → +85.48 → +92.98 亿、光纤 +48.69 → +62.49 亿；09:40 五块均为净流出（−12.98 / −7.70 / −12.67 / −11.09 亿）。价格侧创业板指收 2359.21（+1.29%）但低于午盘 2373.74 与日内高点 2391.05，上证收 −0.15%。资金全天单边加强，价格未同步确认。</td><td>同代码跨日核对；单日回流不等于持续流入</td></tr><tr><td>盘中资金路径</td><td>东财 11:30 → 13:00 → 14:00 → 15:00：通信技术 +82.37 → +82.28 → +96.18 → +103.34 亿、CPO +76.74 → +76.73 → +85.66 → +92.34 亿、5G +72.15 → +72.06 → +85.49 → +95.13 亿、光通信模块 +72.11 → +72.12 → +85.48 → +92.98 亿、光纤 +48.69 → +62.49 亿；09:40 五块均为净流出（−12.98 / −7.70 / −12.67 / −11.09 亿）。价格侧创业板指收 2359.21（+1.29%）但低于午盘 2373.74 与日内高点 2391.05，上证收 −0.15%。资金全天单边加强，价格未同步确认。</td><td>同日当前累计－11:30累计；仍正但回落也要指出</td></tr><tr><td>资金强度</td><td>支持</td><td>流入率与净额分列，缺少不补0</td></tr><tr><td>板块成员跟随</td><td>部分支持</td><td>领涨股与龙二、龙三及成分表现分别核对</td></tr><tr><td>产业与催化</td><td>待确认</td><td>公告 / 订单原文独立确认，不凭涨停认定</td></tr><tr><td>下一时点验收</td><td>2026-12-17 09:40—10:00 看通信技术 ≥+50 亿、CPO ≥+45 亿是否维持为正并出现扩散；11:30 复核。</td><td>未到时点记待验证，旧判断不改写</td></tr></tbody></table></div></details><a class="source-ref" href="#source-S6">东财板块资金 15:00 收盘采样（576 个板块）</a> <a class="source-ref" href="#source-S7">东财板块资金 14:00 采样</a> <a class="source-ref" href="#source-S8">东财板块资金 13:00 采样</a> <a class="source-ref" href="#source-S1">指数收盘快照（rt_idx_k broad_index_quote）</a> <a class="source-ref" href="#source-S13">午盘扫描 12-16 输入稿（11:30 基准判断）</a> <a class="source-ref" href="#source-S15">market_board 15:00 收盘快照（breadth/distribution/amount/limits 为空）</a></article><article class="approved-mainline"><h4>机器人执行件（人形机器人·减速器·执行器）</h4><div class="approved-badges"><span>本轮 部分支持</span><span>价格 待确认</span><span>资金 支持</span><span>产业 待确认</span></div><p><b>原判断：</b>12-15 人形机器人 +41.76 亿居首，视为启动·待验证。</p><p><b>当前证据：</b>东财 11:30 → 14:00 → 15:00：机器人概念 +25.63 → +39.23 → +44.16 亿、人形机器人 +20.80 → +31.07 → +37.81 亿、机器人执行器 +12.14 → +23.01 → +26.16 亿、减速器 +8.90 → +11.41 → +11.71 亿；09:40 机器人概念 +7.58 亿。四块全天同向扩大，是收盘时第二个明确的正向集中区。板块价格与上涨占比未取得。</p><p><b>产业链：</b>执行器、减速器、丝杠为直接环节；无订单原文。</p><div class="approved-table"><table><thead><tr><th>概念</th><th>供应商 / 代码</th><th>采样时点</th><th>累计净额</th></tr></thead><tbody><tr><td>机器人概念</td><td>东方财富bkzj / BK1090</td><td>12-16 15:00</td><td>+44.16 亿元</td></tr><tr><td>人形机器人</td><td>东方财富bkzj / BK1184</td><td>12-16 15:00</td><td>+37.81 亿元</td></tr><tr><td>机器人执行器</td><td>东方财富bkzj / BK1145</td><td>12-16 15:00</td><td>+26.16 亿元</td></tr></tbody></table></div><h5>板块与对应个股如何验收</h5><div class="approved-table"><table><thead><tr><th>对象</th><th>支持条件</th><th>失效 / 保留缺口</th><th>下一次看什么</th></tr></thead><tbody><tr><td>机器人执行件（人形机器人·减速器·执行器）</td><td>机器人概念、人形机器人、机器人执行器净额同向为正，并出现板块中位与上涨占比为正的扩散证据。</td><td>人形机器人或机器人执行器净额转负。</td><td>2026-12-17 09:40—10:00 看四块是否仍全为正并出现板块中位为正。</td></tr><tr><td>人形机器人 BK1184 · 板块；机器人执行器 BK1145 · 板块</td><td>各自价格与资金独立核验；不能用一只强股代替整个板块</td><td>无板块中位与上涨占比，无个股主力净额；无订单原文；雷达收盘日榜缺失。</td><td>2026-12-17 09:40—10:00 看四块是否仍全为正并出现板块中位为正。</td></tr></tbody></table></div><details><summary>六项主线验证方法论 · 本产业链与个股观察</summary><div class="approved-table"><table><thead><tr><th>维度</th><th>本轮证据 / 状态</th><th>确认方法</th></tr></thead><tbody><tr><td>波段与跨日资金</td><td>东财 11:30 → 14:00 → 15:00：机器人概念 +25.63 → +39.23 → +44.16 亿、人形机器人 +20.80 → +31.07 → +37.81 亿、机器人执行器 +12.14 → +23.01 → +26.16 亿、减速器 +8.90 → +11.41 → +11.71 亿；09:40 机器人概念 +7.58 亿。四块全天同向扩大，是收盘时第二个明确的正向集中区。板块价格与上涨占比未取得。</td><td>同代码跨日核对；单日回流不等于持续流入</td></tr><tr><td>盘中资金路径</td><td>东财 11:30 → 14:00 → 15:00：机器人概念 +25.63 → +39.23 → +44.16 亿、人形机器人 +20.80 → +31.07 → +37.81 亿、机器人执行器 +12.14 → +23.01 → +26.16 亿、减速器 +8.90 → +11.41 → +11.71 亿；09:40 机器人概念 +7.58 亿。四块全天同向扩大，是收盘时第二个明确的正向集中区。板块价格与上涨占比未取得。</td><td>同日当前累计－11:30累计；仍正但回落也要指出</td></tr><tr><td>资金强度</td><td>支持</td><td>流入率与净额分列，缺少不补0</td></tr><tr><td>板块成员跟随</td><td>待确认</td><td>领涨股与龙二、龙三及成分表现分别核对</td></tr><tr><td>产业与催化</td><td>待确认</td><td>公告 / 订单原文独立确认，不凭涨停认定</td></tr><tr><td>下一时点验收</td><td>2026-12-17 09:40—10:00 看四块是否仍全为正并出现板块中位为正。</td><td>未到时点记待验证，旧判断不改写</td></tr></tbody></table></div></details><a class="source-ref" href="#source-S6">东财板块资金 15:00 收盘采样（576 个板块）</a> <a class="source-ref" href="#source-S7">东财板块资金 14:00 采样</a> <a class="source-ref" href="#source-S13">午盘扫描 12-16 输入稿（11:30 基准判断）</a> <a class="source-ref" href="#source-S15">market_board 15:00 收盘快照（breadth/distribution/amount/limits 为空）</a></article><article class="approved-mainline"><h4>高带宽内存与半导体设备</h4><div class="approved-badges"><span>本轮 不支持</span><span>价格 待确认</span><span>资金 不支持</span><span>产业 待确认</span></div><p><b>原判断：</b>AI 算力硬件需求推动高带宽内存与半导体设备的订单与资本开支上行，资金会先于业绩在板块层面体现。</p><p><b>当前证据：</b>东财 11:30 → 14:00 → 15:00：半导体概念 +28.70 → +8.38 → −2.39 亿、存储芯片 +12.24 → +1.97 → −1.60 亿、先进封装 +8.70 → −0.36 → −4.23 亿、芯片概念 +3.83 → −13.99 → −21.47 亿、AI芯片 −9.51 → −14.90 → −13.41 亿、第三代半导体 +2.88 → +0.18 → −2.92 亿。午盘的修复观察在午后被否定，触发预设的失效条件。</p><p><b>产业链：</b>AI 服务器 → 高带宽内存（HBM）→ 半导体设备（先进封装与测试设备）→ 存储芯片与材料。资金侧应看到 HBM 与设备端先于存储与材料端转正。</p><div class="approved-table"><table><thead><tr><th>概念</th><th>供应商 / 代码</th><th>采样时点</th><th>累计净额</th></tr></thead><tbody><tr><td>半导体概念</td><td>东方财富bkzj / BK0917</td><td>12-16 15:00</td><td>-2.39 亿元</td></tr><tr><td>存储芯片</td><td>东方财富bkzj / BK1137</td><td>12-16 15:00</td><td>-1.60 亿元</td></tr><tr><td>先进封装</td><td>东方财富bkzj / BK1101</td><td>12-16 15:00</td><td>-4.23 亿元</td></tr></tbody></table></div><h5>板块与对应个股如何验收</h5><div class="approved-table"><table><thead><tr><th>对象</th><th>支持条件</th><th>失效 / 保留缺口</th><th>下一次看什么</th></tr></thead><tbody><tr><td>高带宽内存与半导体设备</td><td>高带宽内存与半导体设备的波段净额同时为正，且板块内出现 3 只以上封板、龙头换手后仍维持涨幅。</td><td>半导体概念波段净额继续为负，或高带宽内存当日净额转负，或龙头开板后跟风股同步回落。</td><td>2026-12-17 09:40—10:00 看半导体概念净额能否重新转正并超过 +10 亿。</td></tr><tr><td>本轮观察股</td><td>各自价格与资金独立核验；不能用一只强股代替整个板块</td><td>板块中位与上涨占比未取得；无订单、招标或公告原文；雷达收盘日榜缺失。</td><td>2026-12-17 09:40—10:00 看半导体概念净额能否重新转正并超过 +10 亿。</td></tr></tbody></table></div><details><summary>六项主线验证方法论 · 本产业链与个股观察</summary><div class="approved-table"><table><thead><tr><th>维度</th><th>本轮证据 / 状态</th><th>确认方法</th></tr></thead><tbody><tr><td>波段与跨日资金</td><td>东财 11:30 → 14:00 → 15:00：半导体概念 +28.70 → +8.38 → −2.39 亿、存储芯片 +12.24 → +1.97 → −1.60 亿、先进封装 +8.70 → −0.36 → −4.23 亿、芯片概念 +3.83 → −13.99 → −21.47 亿、AI芯片 −9.51 → −14.90 → −13.41 亿、第三代半导体 +2.88 → +0.18 → −2.92 亿。午盘的修复观察在午后被否定，触发预设的失效条件。</td><td>同代码跨日核对；单日回流不等于持续流入</td></tr><tr><td>盘中资金路径</td><td>东财 11:30 → 14:00 → 15:00：半导体概念 +28.70 → +8.38 → −2.39 亿、存储芯片 +12.24 → +1.97 → −1.60 亿、先进封装 +8.70 → −0.36 → −4.23 亿、芯片概念 +3.83 → −13.99 → −21.47 亿、AI芯片 −9.51 → −14.90 → −13.41 亿、第三代半导体 +2.88 → +0.18 → −2.92 亿。午盘的修复观察在午后被否定，触发预设的失效条件。</td><td>同日当前累计－11:30累计；仍正但回落也要指出</td></tr><tr><td>资金强度</td><td>不支持</td><td>流入率与净额分列，缺少不补0</td></tr><tr><td>板块成员跟随</td><td>待确认</td><td>领涨股与龙二、龙三及成分表现分别核对</td></tr><tr><td>产业与催化</td><td>待确认</td><td>公告 / 订单原文独立确认，不凭涨停认定</td></tr><tr><td>下一时点验收</td><td>2026-12-17 09:40—10:00 看半导体概念净额能否重新转正并超过 +10 亿。</td><td>未到时点记待验证，旧判断不改写</td></tr></tbody></table></div></details><a class="source-ref" href="#source-S6">东财板块资金 15:00 收盘采样（576 个板块）</a> <a class="source-ref" href="#source-S7">东财板块资金 14:00 采样</a> <a class="source-ref" href="#source-S13">午盘扫描 12-16 输入稿（11:30 基准判断）</a></article><article class="approved-mainline"><h4>内需消费（新零售·预制菜·白酒·旅游·免税）</h4><div class="approved-badges"><span>本轮 不支持</span><span>价格 不支持</span><span>资金 不支持</span><span>产业 待确认</span></div><p><b>原判断：</b>若消费的价格、宽度与高度三项同时成立且持续两日，才可作为新主线登记；单日普涨只算轮动。</p><p><b>当前证据：</b>东财 11:30 → 15:00：新零售 −10.55 → −13.65 亿、白酒 −13.49 → −13.92 亿、预制菜概念 −6.09 → −7.12 亿、零售概念 −6.43 → −6.45 亿、旅游酒店 −4.97 → −5.97 亿、免税 −3.30 → −2.82 亿，全链为负且多数扩大。关注池西安饮食收盘 8.97（−10.03%）全天封跌停、成交 4.40 亿；会稽山收盘 23.96（−5.37%），从跌停价 22.80 修复但未收复昨收。</p><p><b>产业链：</b>白酒/黄酒—预制菜与餐饮供应链—免税与景区；订单与政策原文均未取得。</p><div class="approved-table"><table><thead><tr><th>概念</th><th>供应商 / 代码</th><th>采样时点</th><th>累计净额</th></tr></thead><tbody><tr><td>新零售</td><td>东方财富bkzj / BK0825</td><td>12-16 15:00</td><td>-13.65 亿元</td></tr><tr><td>白酒</td><td>东方财富bkzj / BK0896</td><td>12-16 15:00</td><td>-13.92 亿元</td></tr><tr><td>预制菜概念</td><td>东方财富bkzj / BK1025</td><td>12-16 15:00</td><td>-7.12 亿元</td></tr></tbody></table></div><h5>板块与对应个股如何验收</h5><div class="approved-table"><table><thead><tr><th>对象</th><th>支持条件</th><th>失效 / 保留缺口</th><th>下一次看什么</th></tr></thead><tbody><tr><td>内需消费（新零售·预制菜·白酒·旅游·免税）</td><td>12-11 同口径：消费链中位维持正值、炸板率降至 30% 以下，且西安饮食或会稽山晋级 5 板。</td><td>12-11 消费链中位转负且两只 4 板同时断板。</td><td>2026-12-17 09:40 看新零售净额能否回到 0 以上、西安饮食是否打开跌停。</td></tr><tr><td>西安饮食 000721 · 4 板（7 天 5 板），酒店餐饮；会稽山 601579 · 4 板，非白酒（黄酒）；珠免集团 600185 · 免税概念最强股 +10.02%</td><td>各自价格与资金独立核验；不能用一只强股代替整个板块</td><td>板块中位与上涨占比、跌停家数未取得；无政策与销量原文；只有 3 只看样股。</td><td>2026-12-17 09:40 看新零售净额能否回到 0 以上、西安饮食是否打开跌停。</td></tr></tbody></table></div><details><summary>六项主线验证方法论 · 本产业链与个股观察</summary><div class="approved-table"><table><thead><tr><th>维度</th><th>本轮证据 / 状态</th><th>确认方法</th></tr></thead><tbody><tr><td>波段与跨日资金</td><td>东财 11:30 → 15:00：新零售 −10.55 → −13.65 亿、白酒 −13.49 → −13.92 亿、预制菜概念 −6.09 → −7.12 亿、零售概念 −6.43 → −6.45 亿、旅游酒店 −4.97 → −5.97 亿、免税 −3.30 → −2.82 亿，全链为负且多数扩大。关注池西安饮食收盘 8.97（−10.03%）全天封跌停、成交 4.40 亿；会稽山收盘 23.96（−5.37%），从跌停价 22.80 修复但未收复昨收。</td><td>同代码跨日核对；单日回流不等于持续流入</td></tr><tr><td>盘中资金路径</td><td>东财 11:30 → 15:00：新零售 −10.55 → −13.65 亿、白酒 −13.49 → −13.92 亿、预制菜概念 −6.09 → −7.12 亿、零售概念 −6.43 → −6.45 亿、旅游酒店 −4.97 → −5.97 亿、免税 −3.30 → −2.82 亿，全链为负且多数扩大。关注池西安饮食收盘 8.97（−10.03%）全天封跌停、成交 4.40 亿；会稽山收盘 23.96（−5.37%），从跌停价 22.80 修复但未收复昨收。</td><td>同日当前累计－11:30累计；仍正但回落也要指出</td></tr><tr><td>资金强度</td><td>不支持</td><td>流入率与净额分列，缺少不补0</td></tr><tr><td>板块成员跟随</td><td>不支持</td><td>领涨股与龙二、龙三及成分表现分别核对</td></tr><tr><td>产业与催化</td><td>待确认</td><td>公告 / 订单原文独立确认，不凭涨停认定</td></tr><tr><td>下一时点验收</td><td>2026-12-17 09:40 看新零售净额能否回到 0 以上、西安饮食是否打开跌停。</td><td>未到时点记待验证，旧判断不改写</td></tr></tbody></table></div></details><a class="source-ref" href="#source-S6">东财板块资金 15:00 收盘采样（576 个板块）</a> <a class="source-ref" href="#source-S10">000721 西安饮食 12-16 分钟序列（241 根）</a> <a class="source-ref" href="#source-S11">601579 会稽山 12-16 分钟序列（241 根）</a></article><article class="approved-mainline"><h4>密码安全与后量子密码（PQC）</h4><div class="approved-badges"><span>本轮 待确认</span><span>价格 部分支持</span><span>资金 不支持</span><span>产业 待确认</span></div><p><b>原判断：</b>密码安全先看早盘资金是否重新加速；量子硬件单列，必须用自身资金和公司业务证明受益。</p><p><b>当前证据：</b>东财 11:30 → 15:00：网络安全 −17.13 → −19.79 亿、信创 −15.59 → −20.28 亿、国产软件 −14.18 → −16.02 亿、数据安全 +0.60 → +2.05 亿。电科网安昨收 23.30，全天开 22.06、低 21.36、13:51 高 23.93，收盘 23.47（+0.73%），成交 39.29 亿，价格收复昨收但资金两块仍为负并扩大，价格与资金不同向。</p><p><b>产业链：</b>加密算法 / 标准迁移 → 密码产品、身份认证、安全软件 → 政企与金融等系统改造；量子硬件不是这条链的当然受益端</p><div class="approved-table"><table><thead><tr><th>概念</th><th>供应商 / 代码</th><th>采样时点</th><th>累计净额</th></tr></thead><tbody><tr><td>网络安全</td><td>东方财富bkzj / BK0655</td><td>12-16 15:00</td><td>-19.79 亿元</td></tr><tr><td>信创</td><td>东方财富bkzj / BK1104</td><td>12-16 15:00</td><td>-20.28 亿元</td></tr><tr><td>国产软件</td><td>东方财富bkzj / BK0696</td><td>12-16 15:00</td><td>-16.02 亿元</td></tr></tbody></table></div><h5>板块与对应个股如何验收</h5><div class="approved-table"><table><thead><tr><th>对象</th><th>支持条件</th><th>失效 / 保留缺口</th><th>下一次看什么</th></tr></thead><tbody><tr><td>密码安全与后量子密码（PQC）</td><td>10:00前密码线有两个以上观察样本维持相对强势，板块净额较09:40继续改善；硬件方向另有自己的资金承接。</td><td>前排高开后回落、回封失败，板块快照净额继续衰减；或只有量子名称股脉冲，安全产品线不跟。</td><td>2026-12-17 09:40 看网络安全、信创净额能否转正，电科网安能否守住 23.30 上方。</td></tr><tr><td>格尔软件 603232 · 密码线价格观察；吉大正元 003029 / 三未信安 688489 · 同组承接观察；国盾量子 688027 · 量子硬件独立观察</td><td>各自价格与资金独立核验；不能用一只强股代替整个板块</td><td>板块中位与上涨占比未取得；无个股主力净额；无订单原文；雷达收盘日榜缺失。</td><td>2026-12-17 09:40 看网络安全、信创净额能否转正，电科网安能否守住 23.30 上方。</td></tr></tbody></table></div><details><summary>六项主线验证方法论 · 本产业链与个股观察</summary><div class="approved-table"><table><thead><tr><th>维度</th><th>本轮证据 / 状态</th><th>确认方法</th></tr></thead><tbody><tr><td>波段与跨日资金</td><td>东财 11:30 → 15:00：网络安全 −17.13 → −19.79 亿、信创 −15.59 → −20.28 亿、国产软件 −14.18 → −16.02 亿、数据安全 +0.60 → +2.05 亿。电科网安昨收 23.30，全天开 22.06、低 21.36、13:51 高 23.93，收盘 23.47（+0.73%），成交 39.29 亿，价格收复昨收但资金两块仍为负并扩大，价格与资金不同向。</td><td>同代码跨日核对；单日回流不等于持续流入</td></tr><tr><td>盘中资金路径</td><td>东财 11:30 → 15:00：网络安全 −17.13 → −19.79 亿、信创 −15.59 → −20.28 亿、国产软件 −14.18 → −16.02 亿、数据安全 +0.60 → +2.05 亿。电科网安昨收 23.30，全天开 22.06、低 21.36、13:51 高 23.93，收盘 23.47（+0.73%），成交 39.29 亿，价格收复昨收但资金两块仍为负并扩大，价格与资金不同向。</td><td>同日当前累计－11:30累计；仍正但回落也要指出</td></tr><tr><td>资金强度</td><td>不支持</td><td>流入率与净额分列，缺少不补0</td></tr><tr><td>板块成员跟随</td><td>部分支持</td><td>领涨股与龙二、龙三及成分表现分别核对</td></tr><tr><td>产业与催化</td><td>待确认</td><td>公告 / 订单原文独立确认，不凭涨停认定</td></tr><tr><td>下一时点验收</td><td>2026-12-17 09:40 看网络安全、信创净额能否转正，电科网安能否守住 23.30 上方。</td><td>未到时点记待验证，旧判断不改写</td></tr></tbody></table></div></details><a class="source-ref" href="#source-S6">东财板块资金 15:00 收盘采样（576 个板块）</a> <a class="source-ref" href="#source-S12">002268 电科网安 12-16 分钟序列（241 根）</a></article><article class="approved-mainline"><h4>数字身份与数字货币</h4><div class="approved-badges"><span>本轮 待确认</span><span>价格 待确认</span><span>资金 待确认</span><span>产业 待确认</span></div><p><b>原判断：</b>先观察早盘能否提前形成合力，并与密码安全的节奏区分；未延续则继续C级。</p><p><b>当前证据：</b>东财 15:00：数字货币 +4.18 亿、电子身份证 +3.50 亿、数据安全 +2.05 亿，移动支付 −0.86 亿仍为负；量级都在 5 亿以下，属噪声级别，没有公告或价格扩散证据。</p><p><b>产业链：</b>身份认证 / 金融IT服务 → 系统与应用场景；数字人民币政策、密码迁移、数据确权分别找各自原始催化</p><div class="approved-table"><table><thead><tr><th>概念</th><th>供应商 / 代码</th><th>采样时点</th><th>累计净额</th></tr></thead><tbody><tr><td>数字货币</td><td>东方财富bkzj / BK0883</td><td>12-16 15:00</td><td>+4.18 亿元</td></tr><tr><td>移动支付</td><td>东方财富bkzj / BK0556</td><td>12-16 15:00</td><td>-0.86 亿元</td></tr></tbody></table></div><h5>板块与对应个股如何验收</h5><div class="approved-table"><table><thead><tr><th>对象</th><th>支持条件</th><th>失效 / 保留缺口</th><th>下一次看什么</th></tr></thead><tbody><tr><td>数字身份与数字货币</td><td>早盘板块净额保持正且快照增加，资金排名提升；回踩后恢复，涨势由多个成员共同维持。</td><td>只有高标、板块不跟；或者早盘资金衰减，仍只靠尾盘脉冲修复。</td><td>2026-12-17 09:40 看三块能否同为正且量级扩大；否则维持归档。</td></tr><tr><td>神州信息 000555 · 数字金融观察样本；常山北明 000158 · 独立高标风险锚</td><td>各自价格与资金独立核验；不能用一只强股代替整个板块</td><td>净额量级小；无板块价格中位与上涨占比；无公告。</td><td>2026-12-17 09:40 看三块能否同为正且量级扩大；否则维持归档。</td></tr></tbody></table></div><details><summary>六项主线验证方法论 · 本产业链与个股观察</summary><div class="approved-table"><table><thead><tr><th>维度</th><th>本轮证据 / 状态</th><th>确认方法</th></tr></thead><tbody><tr><td>波段与跨日资金</td><td>东财 15:00：数字货币 +4.18 亿、电子身份证 +3.50 亿、数据安全 +2.05 亿，移动支付 −0.86 亿仍为负；量级都在 5 亿以下，属噪声级别，没有公告或价格扩散证据。</td><td>同代码跨日核对；单日回流不等于持续流入</td></tr><tr><td>盘中资金路径</td><td>东财 15:00：数字货币 +4.18 亿、电子身份证 +3.50 亿、数据安全 +2.05 亿，移动支付 −0.86 亿仍为负；量级都在 5 亿以下，属噪声级别，没有公告或价格扩散证据。</td><td>同日当前累计－11:30累计；仍正但回落也要指出</td></tr><tr><td>资金强度</td><td>待确认</td><td>流入率与净额分列，缺少不补0</td></tr><tr><td>板块成员跟随</td><td>待确认</td><td>领涨股与龙二、龙三及成分表现分别核对</td></tr><tr><td>产业与催化</td><td>待确认</td><td>公告 / 订单原文独立确认，不凭涨停认定</td></tr><tr><td>下一时点验收</td><td>2026-12-17 09:40 看三块能否同为正且量级扩大；否则维持归档。</td><td>未到时点记待验证，旧判断不改写</td></tr></tbody></table></div></details><a class="source-ref" href="#source-S6">东财板块资金 15:00 收盘采样（576 个板块）</a></article><article class="approved-mainline"><h4>电子特气</h4><div class="approved-badges"><span>本轮 待确认</span><span>价格 待确认</span><span>资金 待确认</span><span>产业 待确认</span></div><p><b>原判断：</b>优先观察工业气体换手后资金能否继续进入；氟化工只能在第二日延续被验证后再提高级别。</p><p><b>当前证据：</b>东财 15:00：工业气体 BK0981 −1.57 亿，由 11:30 的 +0.15 亿转为小幅净流出；无价格与产业证据。</p><p><b>产业链：</b>气源 / 纯化与配制 → 高纯电子气体与材料供应 → 晶圆制造 / 显示等工业客户（具体公司收入占比另核）</p><div class="approved-table"><table><thead><tr><th>概念</th><th>供应商 / 代码</th><th>采样时点</th><th>累计净额</th></tr></thead><tbody><tr><td>工业气体</td><td>东方财富bkzj / BK0981</td><td>12-16 15:00</td><td>-1.57 亿元</td></tr></tbody></table></div><h5>板块与对应个股如何验收</h5><div class="approved-table"><table><thead><tr><th>对象</th><th>支持条件</th><th>失效 / 保留缺口</th><th>下一次看什么</th></tr></thead><tbody><tr><td>电子特气</td><td>09:40、10:00同一概念累计净额均为正，后一快照较前一快照继续增加；回踩后观察锚仍有承接，后排并非普遍回落。</td><td>累计净额转负，或虽仍为正但快照持续下降且观察锚回落、板块跟随失败。</td><td>2026-12-17 09:40 看工业气体净额能否随半导体链转正。</td></tr><tr><td>中船特气 688146 · 价格观察锚；多氟多 002407 · 氟化工延续观察</td><td>各自价格与资金独立核验；不能用一只强股代替整个板块</td><td>缺板块价格中位与上涨占比；无公告。</td><td>2026-12-17 09:40 看工业气体净额能否随半导体链转正。</td></tr></tbody></table></div><details><summary>六项主线验证方法论 · 本产业链与个股观察</summary><div class="approved-table"><table><thead><tr><th>维度</th><th>本轮证据 / 状态</th><th>确认方法</th></tr></thead><tbody><tr><td>波段与跨日资金</td><td>东财 15:00：工业气体 BK0981 −1.57 亿，由 11:30 的 +0.15 亿转为小幅净流出；无价格与产业证据。</td><td>同代码跨日核对；单日回流不等于持续流入</td></tr><tr><td>盘中资金路径</td><td>东财 15:00：工业气体 BK0981 −1.57 亿，由 11:30 的 +0.15 亿转为小幅净流出；无价格与产业证据。</td><td>同日当前累计－11:30累计；仍正但回落也要指出</td></tr><tr><td>资金强度</td><td>待确认</td><td>流入率与净额分列，缺少不补0</td></tr><tr><td>板块成员跟随</td><td>待确认</td><td>领涨股与龙二、龙三及成分表现分别核对</td></tr><tr><td>产业与催化</td><td>待确认</td><td>公告 / 订单原文独立确认，不凭涨停认定</td></tr><tr><td>下一时点验收</td><td>2026-12-17 09:40 看工业气体净额能否随半导体链转正。</td><td>未到时点记待验证，旧判断不改写</td></tr></tbody></table></div></details><a class="source-ref" href="#source-S6">东财板块资金 15:00 收盘采样（576 个板块）</a></article><article class="approved-mainline"><h4>量子科技</h4><div class="approved-badges"><span>本轮 待确认</span><span>价格 待确认</span><span>资金 待确认</span><span>产业 待确认</span></div><p><b>原判断：</b>缩量普跌日里资金单边集中到量子科技，若次日该板块净额仍为正、且剔除最强股后成分中位不回落到负值，则确认为独立主线；若净额转负或中位转负，则判定为单票溢出，不作为主线。</p><p><b>当前证据：</b>东财 15:00：量子科技 BK0710 −2.28 亿，由 11:30 的 +0.19 亿转为净流出，无价格广度证据。</p><p><b>产业链：</b>本轮产业链经营映射尚待原文核对</p><div class="approved-table"><table><thead><tr><th>概念</th><th>供应商 / 代码</th><th>采样时点</th><th>累计净额</th></tr></thead><tbody><tr><td>量子科技</td><td>东方财富bkzj / BK0710</td><td>12-16 15:00</td><td>-2.28 亿元</td></tr></tbody></table></div><h5>板块与对应个股如何验收</h5><div class="approved-table"><table><thead><tr><th>对象</th><th>支持条件</th><th>失效 / 保留缺口</th><th>下一次看什么</th></tr></thead><tbody><tr><td>量子科技</td><td>2026-12-17 09:40 同口径复核，仍近零则维持归档。</td><td>净额继续为负。</td><td>2026-12-17 09:40 同口径复核，仍近零则维持归档。</td></tr><tr><td>本轮观察股</td><td>各自价格与资金独立核验；不能用一只强股代替整个板块</td><td>金额为噪声量级；缺中位与上涨占比。</td><td>2026-12-17 09:40 同口径复核，仍近零则维持归档。</td></tr></tbody></table></div><details><summary>六项主线验证方法论 · 本产业链与个股观察</summary><div class="approved-table"><table><thead><tr><th>维度</th><th>本轮证据 / 状态</th><th>确认方法</th></tr></thead><tbody><tr><td>波段与跨日资金</td><td>东财 15:00：量子科技 BK0710 −2.28 亿，由 11:30 的 +0.19 亿转为净流出，无价格广度证据。</td><td>同代码跨日核对；单日回流不等于持续流入</td></tr><tr><td>盘中资金路径</td><td>东财 15:00：量子科技 BK0710 −2.28 亿，由 11:30 的 +0.19 亿转为净流出，无价格广度证据。</td><td>同日当前累计－11:30累计；仍正但回落也要指出</td></tr><tr><td>资金强度</td><td>待确认</td><td>流入率与净额分列，缺少不补0</td></tr><tr><td>板块成员跟随</td><td>待确认</td><td>领涨股与龙二、龙三及成分表现分别核对</td></tr><tr><td>产业与催化</td><td>待确认</td><td>公告 / 订单原文独立确认，不凭涨停认定</td></tr><tr><td>下一时点验收</td><td>2026-12-17 09:40 同口径复核，仍近零则维持归档。</td><td>未到时点记待验证，旧判断不改写</td></tr></tbody></table></div></details><a class="source-ref" href="#source-S6">东财板块资金 15:00 收盘采样（576 个板块）</a></article><article class="approved-mainline"><h4>民爆概念</h4><div class="approved-badges"><span>本轮 待确认</span><span>价格 待确认</span><span>资金 待确认</span><span>产业 待确认</span></div><p><b>原判断：</b>观察直接事件股能否在可成交换手中保持承接；泛民爆跟随须验证第二日净额，不把一字板当作可执行买点。</p><p><b>当前证据：</b>东财 15:00：民爆概念 BK1066 −1.24 亿，较 11:30 的 −0.55 亿略有扩大；无公告、无价格证据。</p><p><b>产业链：</b>直接托管 / 拟划转公告 → 事件相关公司 → 民爆同类整合预期；向电子特气、氟化工扩散另需经营证据</p><div class="approved-table"><table><thead><tr><th>概念</th><th>供应商 / 代码</th><th>采样时点</th><th>累计净额</th></tr></thead><tbody><tr><td>民爆概念</td><td>东方财富bkzj / BK1066</td><td>12-16 15:00</td><td>-1.24 亿元</td></tr></tbody></table></div><h5>板块与对应个股如何验收</h5><div class="approved-table"><table><thead><tr><th>对象</th><th>支持条件</th><th>失效 / 保留缺口</th><th>下一次看什么</th></tr></thead><tbody><tr><td>民爆概念</td><td>开板换手后有回封和承接，民爆概念09:40与10:00净额均为正且增加；同组成员同步改善。</td><td>直接事件股开板后无法修复，同行补涨回落，板块第二日资金转负。</td><td>2026-12-17 09:40 看净额能否转正并伴随公告。</td></tr><tr><td>江南化工 002226 / 北化股份 002246 · 直接事件锚；保利联合 002037 · 同概念扩散观察</td><td>各自价格与资金独立核验；不能用一只强股代替整个板块</td><td>金额量级小，缺价格与产业证据。</td><td>2026-12-17 09:40 看净额能否转正并伴随公告。</td></tr></tbody></table></div><details><summary>六项主线验证方法论 · 本产业链与个股观察</summary><div class="approved-table"><table><thead><tr><th>维度</th><th>本轮证据 / 状态</th><th>确认方法</th></tr></thead><tbody><tr><td>波段与跨日资金</td><td>东财 15:00：民爆概念 BK1066 −1.24 亿，较 11:30 的 −0.55 亿略有扩大；无公告、无价格证据。</td><td>同代码跨日核对；单日回流不等于持续流入</td></tr><tr><td>盘中资金路径</td><td>东财 15:00：民爆概念 BK1066 −1.24 亿，较 11:30 的 −0.55 亿略有扩大；无公告、无价格证据。</td><td>同日当前累计－11:30累计；仍正但回落也要指出</td></tr><tr><td>资金强度</td><td>待确认</td><td>流入率与净额分列，缺少不补0</td></tr><tr><td>板块成员跟随</td><td>待确认</td><td>领涨股与龙二、龙三及成分表现分别核对</td></tr><tr><td>产业与催化</td><td>待确认</td><td>公告 / 订单原文独立确认，不凭涨停认定</td></tr><tr><td>下一时点验收</td><td>2026-12-17 09:40 看净额能否转正并伴随公告。</td><td>未到时点记待验证，旧判断不改写</td></tr></tbody></table></div></details><a class="source-ref" href="#source-S6">东财板块资金 15:00 收盘采样（576 个板块）</a></article></div><h4>本轮个股证据 · 价格、业务与资金分别看</h4><div class="approved-table"><table><thead><tr><th>观察股 / 角色</th><th>本轮事实</th><th>风险 / 缺口</th><th>依据</th></tr></thead><tbody><tr><td>西安饮食 000721 · 关注池 · 高位股跌停</td><td>昨收 9.97，09:30 开 9.90，09:31 高 9.93，09:34 触及跌停 8.97 后全天未离开，收盘 8.97（−10.03%），全天成交 4.40 亿元。</td><td>无公司公告原文可核实原因；全天成交额小，跌停板上的成交量由小单构成无法由分钟数据拆分。</td><td><a class="source-ref" href="#source-S10">000721 西安饮食 12-16 分钟序列（241 根）</a></td></tr><tr><td>会稽山 601579 · 关注池 · 跌停开盘后修复</td><td>昨收 25.32，09:30 以跌停价 22.80 开盘，09:55 高 24.29，午后收 23.96（−5.37%），全天成交 15.44 亿元；较午盘 23.90 小幅走高。</td><td>全天未收复昨收，弱于市场同时段的修复；无公告原文。</td><td><a class="source-ref" href="#source-S11">601579 会稽山 12-16 分钟序列（241 根）</a></td></tr><tr><td>电科网安 002268 · 关注池 · 密码安全主线载体</td><td>昨收 23.30，09:30 开 22.06，09:38 低 21.36（−8.33%），13:51 高 23.93（+2.70%），收盘 23.47（+0.73%），全天成交 39.29 亿元。</td><td>价格收复昨收但资金仍负（网络安全 −19.79 亿、信创 −20.28 亿）；单票波动大，无个股主力净额。</td><td><a class="source-ref" href="#source-S12">002268 电科网安 12-16 分钟序列（241 根）</a> <a class="source-ref" href="#source-S6">东财板块资金 15:00 收盘采样（576 个板块）</a></td></tr></tbody></table></div><h3>五、噪音与兑现风险 · 哪些信号不能升级为主线</h3><p>三处容易误读。① 把通信技术、5G、光通信模块、CPO、光纤的净额相加当成「数百亿增量」：五块成分高度重叠，是同一批钱被重复计数，只能逐块看方向。② 把「资金全天加强」当成「指数该涨」：收盘上证 −0.15%、三大指数都低于午盘，资金集中与指数涨跌是两回事。③ 把午盘 11:30 的半导体转正当成修复：到 15:00 半导体概念 −2.39 亿、存储芯片 −1.60 亿、先进封装 −4.23 亿，半天的正数在午后被抹掉，午后数据不能回填成上午的判断。</p><p>交叉概念的净额不能相加为市场总流入/流出；供应商主力净额不证明机构身份或出货意图。</p><details class="approved-detail"><summary>核心结论</summary><p>资金全天集中在光通信与机器人执行件：通信技术 +103.34 亿、5G +95.13 亿、光通信模块 +92.98 亿、CPO +92.34 亿、光纤 +62.49 亿，五块从 09:40 的净流出走到收盘百亿区间且午后无回撤；机器人概念 +44.16 亿、人形机器人 +37.81 亿、执行器 +26.16 亿、减速器 +11.71 亿同向扩大。 <a class="source-ref" href="#source-S6">东财板块资金 15:00 收盘采样（576 个板块）</a> <a class="source-ref" href="#source-S7">东财板块资金 14:00 采样</a> <a class="source-ref" href="#source-S8">东财板块资金 13:00 采样</a></p><p>指数没有跟上涨：上证收 3622.14（−5.43 点，−0.15%），从盘中高点 3638.81 回落 16.68 点、较午盘 3631.87 回落 9.73 点转绿；深成指 +0.32%、创业板指 +1.29%，均低于午盘与盘中高点。 <a class="source-ref" href="#source-S1">指数收盘快照（rt_idx_k broad_index_quote）</a> <a class="source-ref" href="#source-S4">创业板指 12-16 1 分钟序列（241 根）</a> <a class="source-ref" href="#source-S13">午盘扫描 12-16 输入稿（11:30 基准判断）</a></p><p>午盘的半导体修复观察被否定：半导体概念 11:30 +28.70 亿 → 14:00 +8.38 亿 → 15:00 −2.39 亿，存储芯片与先进封装一同转负。 <a class="source-ref" href="#source-S6">东财板块资金 15:00 收盘采样（576 个板块）</a> <a class="source-ref" href="#source-S7">东财板块资金 14:00 采样</a> <a class="source-ref" href="#source-S13">午盘扫描 12-16 输入稿（11:30 基准判断）</a></p><p>缺口：收盘涨跌家数、涨停结构、板块中位与上涨占比、板块资金雷达收盘日榜均未取得，判断只能到资金单侧与指数层面。 <a class="source-ref" href="#source-S15">market_board 15:00 收盘快照（breadth/distribution/amount/limits 为空）</a></p></details><details class="approved-detail"><summary>一、市场全景</summary><div class="approved-table"><table><thead><tr><th>指标</th><th>收盘表现</th><th>对照与解读</th><th>核对依据</th></tr></thead><tbody><tr><td>上证指数 000001.SH</td><td>3622.14（−5.43 点，−0.15%）</td><td>午盘 3631.87（+0.12%），午后回吐转绿；高 3638.81、低 3606.47；高于 12-15 MA20 3602.09</td><td><a class="source-ref" href="#source-S1">指数收盘快照（rt_idx_k broad_index_quote）</a> <a class="source-ref" href="#source-S13">午盘扫描 12-16 输入稿（11:30 基准判断）</a> <a class="source-ref" href="#source-S16">12-15 收盘技术参考（MA20）</a></td></tr><tr><td>深证成指 399001.SZ</td><td>10806.19（+34.32 点，+0.32%）</td><td>午盘 10864.15（+0.86%）；高 10909.47、低 10680.82；高于 12-15 MA20 10667.52</td><td><a class="source-ref" href="#source-S1">指数收盘快照（rt_idx_k broad_index_quote）</a> <a class="source-ref" href="#source-S13">午盘扫描 12-16 输入稿（11:30 基准判断）</a> <a class="source-ref" href="#source-S16">12-15 收盘技术参考（MA20）</a></td></tr><tr><td>创业板指 399006.SZ</td><td>2359.21（+30.05 点，+1.29%）</td><td>午盘 2373.74（+1.91%）；高 2391.05、低 2302.88；高于 12-15 MA20 2337.85</td><td><a class="source-ref" href="#source-S1">指数收盘快照（rt_idx_k broad_index_quote）</a> <a class="source-ref" href="#source-S13">午盘扫描 12-16 输入稿（11:30 基准判断）</a> <a class="source-ref" href="#source-S16">12-15 收盘技术参考（MA20）</a></td></tr><tr><td>国证A指 399317.SZ</td><td>5871.35（−4.08 点，−0.07%）</td><td>高 5917.84、低 5826.07；成分成交 13755.8 亿元</td><td><a class="source-ref" href="#source-S1">指数收盘快照（rt_idx_k broad_index_quote）</a></td></tr><tr><td>中证全指 000985.SH</td><td>4988.84（−4.23 点，−0.08%）</td><td>pre_close 4993.069；成分成交 13578.97 亿元（全指口径）</td><td><a class="source-ref" href="#source-S1">指数收盘快照（rt_idx_k broad_index_quote）</a></td></tr><tr><td>成交额</td><td>上证 6620.3 亿；深证成指口径 7397.1 亿</td><td>上证午盘半日 4225.6 亿，午后约 2394.7 亿，低于上午；口径不同不相加为全市场</td><td><a class="source-ref" href="#source-S1">指数收盘快照（rt_idx_k broad_index_quote）</a> <a class="source-ref" href="#source-S13">午盘扫描 12-16 输入稿（11:30 基准判断）</a></td></tr><tr><td>收盘涨跌家数 / 涨停 / 炸板</td><td>未取得</td><td>market_board 15:00 快照 breadth / distribution / limits 均为空，不填 0</td><td></td></tr><tr><td>净额为正板块数</td><td>197 / 576</td><td>11:30 为 214、13:00 216、14:00 203，全天收缩，资金向少数板块集中</td><td><a class="source-ref" href="#source-S6">东财板块资金 15:00 收盘采样（576 个板块）</a> <a class="source-ref" href="#source-S7">东财板块资金 14:00 采样</a> <a class="source-ref" href="#source-S8">东财板块资金 13:00 采样</a></td></tr></tbody></table></div></details><details class="approved-detail"><summary>二、资金结构</summary><div class="approved-table"><table><thead><tr><th>方向</th><th>资金证据</th><th>判断边界</th><th>核对依据</th></tr></thead><tbody><tr><td>光通信 / CPO（流入，全天单边加强）</td><td>通信技术 +103.34 亿、5G +95.13 亿、光通信模块 +92.98 亿、CPO +92.34 亿、光纤 +62.49 亿；13:00 / 14:00 / 15:00 通信技术 +82.28 / +96.18 / +103.34 亿</td><td>五块成分重叠不可相加；供应商主力净额口径不等于机构持仓；无资讯原文，原因未核</td><td><a class="source-ref" href="#source-S6">东财板块资金 15:00 收盘采样（576 个板块）</a> <a class="source-ref" href="#source-S7">东财板块资金 14:00 采样</a> <a class="source-ref" href="#source-S8">东财板块资金 13:00 采样</a></td></tr><tr><td>机器人执行件（流入，全天扩张）</td><td>机器人概念 +44.16 亿、人形机器人 +37.81 亿、机器人执行器 +26.16 亿、减速器 +11.71 亿</td><td>规模约为通信链四成；无价格扩散数据</td><td><a class="source-ref" href="#source-S6">东财板块资金 15:00 收盘采样（576 个板块）</a></td></tr><tr><td>半导体链（午后转出）</td><td>半导体概念 11:30 +28.70 → 15:00 −2.39 亿；存储芯片 −1.60 亿、先进封装 −4.23 亿、芯片概念 −21.47 亿、AI芯片 −13.41 亿</td><td>午盘修复观察失效，触发预设失效条件</td><td><a class="source-ref" href="#source-S6">东财板块资金 15:00 收盘采样（576 个板块）</a> <a class="source-ref" href="#source-S7">东财板块资金 14:00 采样</a> <a class="source-ref" href="#source-S13">午盘扫描 12-16 输入稿（11:30 基准判断）</a></td></tr><tr><td>权重与外资（流出扩大）</td><td>央国企改革 −105.29 亿、沪股通 −70.21 亿、小盘股 −49.09 亿、机构重仓 −32.50 亿</td><td>与上证午后转绿同向；缺北向明细与申赎数据</td><td><a class="source-ref" href="#source-S6">东财板块资金 15:00 收盘采样（576 个板块）</a></td></tr><tr><td>电网电力与内需消费（流出延续）</td><td>电网概念 −10.82 亿、智能电网 −10.25 亿、绿色电力 −14.85 亿、核能核电 −12.81 亿；新零售 −13.65 亿、白酒 −13.92 亿、预制菜 −7.12 亿</td><td>12-14 主线无回流迹象</td><td><a class="source-ref" href="#source-S6">东财板块资金 15:00 收盘采样（576 个板块）</a></td></tr><tr><td>密码安全与信创（流出，价格修复）</td><td>网络安全 −19.79 亿、信创 −20.28 亿、国产软件 −16.02 亿；电科网安 +0.73%</td><td>价格与资金不同向，仅 1 只样本</td><td><a class="source-ref" href="#source-S6">东财板块资金 15:00 收盘采样（576 个板块）</a> <a class="source-ref" href="#source-S12">002268 电科网安 12-16 分钟序列（241 根）</a></td></tr></tbody></table></div></details><details class="approved-detail"><summary>三、主线拆解</summary><div class="approved-table"><table><thead><tr><th>主线</th><th>阶段</th><th>盘面依据</th><th>核对依据</th></tr></thead><tbody><tr><td>光通信与 CPO</td><td>加强·待验证</td><td>资金五块同向且午后持续扩大（通信技术 +103.34 亿全天首位区间）；创业板 +1.29% 强于上证 −0.15%，但指数低于午盘与盘中高点；宽度与产业原文缺失。</td><td><a class="source-ref" href="#source-S6">东财板块资金 15:00 收盘采样（576 个板块）</a> <a class="source-ref" href="#source-S7">东财板块资金 14:00 采样</a> <a class="source-ref" href="#source-S8">东财板块资金 13:00 采样</a> <a class="source-ref" href="#source-S1">指数收盘快照（rt_idx_k broad_index_quote）</a></td></tr><tr><td>机器人执行件</td><td>延续验证</td><td>四块全天同向扩大（机器人概念 +7.58 → +44.16 亿）；缺价格扩散与产业证据。</td><td><a class="source-ref" href="#source-S6">东财板块资金 15:00 收盘采样（576 个板块）</a> <a class="source-ref" href="#source-S7">东财板块资金 14:00 采样</a> <a class="source-ref" href="#source-S13">午盘扫描 12-16 输入稿（11:30 基准判断）</a></td></tr><tr><td>内需消费</td><td>退潮</td><td>全链净流出且扩大；西安饮食全天封跌停、会稽山 −5.37%、电科网安价格修复但资金仍负。</td><td><a class="source-ref" href="#source-S6">东财板块资金 15:00 收盘采样（576 个板块）</a> <a class="source-ref" href="#source-S10">000721 西安饮食 12-16 分钟序列（241 根）</a> <a class="source-ref" href="#source-S11">601579 会稽山 12-16 分钟序列（241 根）</a> <a class="source-ref" href="#source-S12">002268 电科网安 12-16 分钟序列（241 根）</a></td></tr></tbody></table></div></details><details class="approved-detail"><summary>四、情绪周期</summary><p>宽度数据全天未取得：market_board 15:00 的 breadth.points、distribution、limits 全为空，收盘涨跌家数与涨停/炸板无法给出，情绪只能用间接指标描述。 <a class="source-ref" href="#source-S15">market_board 15:00 收盘快照（breadth/distribution/amount/limits 为空）</a></p><p>间接指标偏冷：净额为正板块数 214（11:30）→ 216（13:00）→ 203（14:00）→ 197（15:00），资金集中度上升而不是铺开。 <a class="source-ref" href="#source-S6">东财板块资金 15:00 收盘采样（576 个板块）</a> <a class="source-ref" href="#source-S8">东财板块资金 13:00 采样</a> <a class="source-ref" href="#source-S7">东财板块资金 14:00 采样</a></p><p>指数形态：三大指数均低于午盘与盘中高点，上证由红转绿；创业板从高点 2391.05 回落 1.33% 但仍 +1.29%。 <a class="source-ref" href="#source-S1">指数收盘快照（rt_idx_k broad_index_quote）</a> <a class="source-ref" href="#source-S4">创业板指 12-16 1 分钟序列（241 根）</a></p><p>关注池高位股：西安饮食全天封跌停，会稽山跌停价开盘后修复至 −5.37%，电科网安收盘 +0.73%，高位筹码压力集中在消费票。 <a class="source-ref" href="#source-S10">000721 西安饮食 12-16 分钟序列（241 根）</a> <a class="source-ref" href="#source-S11">601579 会稽山 12-16 分钟序列（241 根）</a> <a class="source-ref" href="#source-S12">002268 电科网安 12-16 分钟序列（241 根）</a></p></details><details class="approved-detail"><summary>本轮已知风险证据</summary><p>宽度缺失是最大反证：无法证明光通信资金集中伴随个股扩散，也无法排除少数龙头拉动。 <a class="source-ref" href="#source-S15">market_board 15:00 收盘快照（breadth/distribution/amount/limits 为空）</a></p><p>权重与外资方向午后同步扩大流出：央国企改革 −105.29 亿、沪股通 −70.21 亿、小盘股 −49.09 亿、机构重仓 −32.50 亿，上证收绿。 <a class="source-ref" href="#source-S6">东财板块资金 15:00 收盘采样（576 个板块）</a> <a class="source-ref" href="#source-S1">指数收盘快照（rt_idx_k broad_index_quote）</a></p><p>通信类五块成分高度重叠，净额不可相加；单看资金容易把同一笔钱算成多份增量。 <a class="source-ref" href="#source-S6">东财板块资金 15:00 收盘采样（576 个板块）</a></p><p>触发原因未核：本轮无资讯检索，无公告/订单/外盘原文。 <a class="source-ref" href="#source-S15">market_board 15:00 收盘快照（breadth/distribution/amount/limits 为空）</a></p><p>板块资金雷达 12-16 收盘日榜未生成，无法用波段净额、金额名次与进攻/撤离天数验证跨日延续。 <a class="source-ref" href="#source-S15">market_board 15:00 收盘快照（breadth/distribution/amount/limits 为空）</a></p></details><details class="approved-detail"><summary>六、下一交易日分级验证清单</summary><div class="approved-table"><table><thead><tr><th>指标</th><th>复查时点</th><th>验证条件</th><th>核对依据</th></tr></thead><tbody><tr><td>通信技术 / CPO 净额</td><td>2026-12-17 09:40—10:00、11:30</td><td>通信技术 ≥+50 亿、CPO ≥+45 亿仍为正 → 光通信升为延续验证；任一转负 → 降级单日脉冲</td><td><a class="source-ref" href="#source-S6">东财板块资金 15:00 收盘采样（576 个板块）</a></td></tr><tr><td>上证与 3627.56 / 3606.47</td><td>2026-12-17 10:00、15:00</td><td>收复 3627.56 并站上 3638.81 → 午后回吐被修复；跌破 3606.47 → 确认反弹被否定</td><td><a class="source-ref" href="#source-S1">指数收盘快照（rt_idx_k broad_index_quote）</a></td></tr><tr><td>创业板指与 MA20 2337.85</td><td>2026-12-17 15:00</td><td>守住 2337.85 且取得上涨占比 ≥50% 或板块中位为正 → 扩散证据补齐；跌破 2337.85 → 成长风格转弱</td><td><a class="source-ref" href="#source-S4">创业板指 12-16 1 分钟序列（241 根）</a> <a class="source-ref" href="#source-S16">12-15 收盘技术参考（MA20）</a></td></tr><tr><td>半导体概念净额</td><td>2026-12-17 09:40</td><td>重新转正并超过 +10 亿 → 回到修复观察；继续为负 → 维持退潮</td><td><a class="source-ref" href="#source-S6">东财板块资金 15:00 收盘采样（576 个板块）</a></td></tr><tr><td>机器人四块净额</td><td>2026-12-17 09:40</td><td>四块全部维持正净额且板块中位为正 → 升为加强·待验证；人形机器人或执行器转负 → 回到启动·待确认</td><td><a class="source-ref" href="#source-S6">东财板块资金 15:00 收盘采样（576 个板块）</a></td></tr><tr><td>西安饮食 000721</td><td>2026-12-17 09:30 竞价、09:40</td><td>打开跌停或反包 → 内需退潮缓和；继续跌停 → 退潮深化</td><td><a class="source-ref" href="#source-S10">000721 西安饮食 12-16 分钟序列（241 根）</a></td></tr></tbody></table></div></details><details class="approved-detail"><summary>七、行动结论</summary><p>今日资金证据最明确的方向是光通信/CPO 与机器人执行件，但价格扩散与产业原文都缺失，只列为研究优先级，不写成主线确认。 <a class="source-ref" href="#source-S6">东财板块资金 15:00 收盘采样（576 个板块）</a> <a class="source-ref" href="#source-S15">market_board 15:00 收盘快照（breadth/distribution/amount/limits 为空）</a></p><p>半导体链的午盘修复观察已失效，收起。 <a class="source-ref" href="#source-S6">东财板块资金 15:00 收盘采样（576 个板块）</a> <a class="source-ref" href="#source-S7">东财板块资金 14:00 采样</a></p><p>指数层面等待下一交易日：上证是否收复 3627.56、宽度数据是否补齐，是两件决定是否上调光通信阶段的事。 <a class="source-ref" href="#source-S1">指数收盘快照（rt_idx_k broad_index_quote）</a> <a class="source-ref" href="#source-S15">market_board 15:00 收盘快照（breadth/distribution/amount/limits 为空）</a></p><p>留给晚间的一个核心问题：光通信全天百亿级净额集中的触发因素是什么？晚间深研请核对当日公告、订单/招标、外盘映射与板块内成分股的涨幅与资金分布，判断它是「资金换方向」还是「单日集中回补」。 <a class="source-ref" href="#source-S6">东财板块资金 15:00 收盘采样（576 个板块）</a> <a class="source-ref" href="#source-S15">market_board 15:00 收盘快照（breadth/distribution/amount/limits 为空）</a></p></details><details class="approved-detail"><summary>口径与缺口说明</summary><p>指数取 Tushare rt_idx_k 收盘快照（pre_close 同源）与 rt_idx_min_daily 分钟序列（各 241 根，末值 15:00:00）；涨跌点与涨跌幅均用同源 pre_close 计算。板块资金为东财 bkzj 五个时点（09:40 引自午盘稿、11:30、13:00、14:00、15:00）的同源同分类采样，单位亿元，属供应商主力净额口径，不等于机构实际持仓，多个重叠板块的净额不相加。 <a class="source-ref" href="#source-S1">指数收盘快照（rt_idx_k broad_index_quote）</a> <a class="source-ref" href="#source-S2">上证指数 12-16 1 分钟序列（241 根）</a> <a class="source-ref" href="#source-S6">东财板块资金 15:00 收盘采样（576 个板块）</a> <a class="source-ref" href="#source-S7">东财板块资金 14:00 采样</a> <a class="source-ref" href="#source-S8">东财板块资金 13:00 采样</a> <a class="source-ref" href="#source-S13">午盘扫描 12-16 输入稿（11:30 基准判断）</a></p><p>未取得项：收盘涨跌家数、涨跌分布、涨停/炸板（market_board 15:00 快照对应字段为空）；板块中位与上涨占比；全市场成交额曲线；板块资金雷达 2026-12-16 收盘日榜（data_em/aligned/daily_reports 最新为 12-15，aligned/latest.json 的 date 为 12-09），因此波段净额、波段金额名次、近30日进攻/撤离天数缺失。以上均不填 0，不用 09:40 或午盘数值替代收盘值。 <a class="source-ref" href="#source-S15">market_board 15:00 收盘快照（breadth/distribution/amount/limits 为空）</a> <a class="source-ref" href="#source-S9">收盘采集回执 close capture</a></p><p>本轮未做事后资讯检索，正文没有引用 15:00 之后的任何信息，也不对资金集中的成因作因果断言；所有「支持/不支持」仅为价格与资金两侧的对照。 <a class="source-ref" href="#source-S15">market_board 15:00 收盘快照（breadth/distribution/amount/limits 为空）</a> <a class="source-ref" href="#source-S13">午盘扫描 12-16 输入稿（11:30 基准判断）</a></p></details><details class="approved-detail"><summary>竞价与盘中量价补充验证</summary><p>本来源当日返回5578只股票竞价记录，上市股票基准5582只；可计算涨跌5437只，高开607只、低开4449只、平开381只。竞价成交额属于成交统计，不是主力净流入。 <a class="source-ref" href="#source-TushareIntraday1500">Tushare竞价与闭合分钟核验</a></p><p>西安饮食（000721.SZ）分钟来源Tushare，截至15:00，收于8.970，取得241根分钟记录。较竞价成交价-9.39%。09:40闭合分钟收盘8.970。 <a class="source-ref" href="#source-TushareIntraday1500">Tushare竞价与闭合分钟核验</a></p><p>会稽山（601579.SH）分钟来源Tushare，截至15:00，收于23.960，取得241根分钟记录。较竞价成交价+5.09%。09:40闭合分钟收盘23.570。 <a class="source-ref" href="#source-TushareIntraday1500">Tushare竞价与闭合分钟核验</a></p><p>电科网安（002268.SZ）分钟来源Tushare，截至15:00，收于23.470，取得241根分钟记录。较竞价成交价+6.39%。09:40闭合分钟收盘21.820。 <a class="source-ref" href="#source-TushareIntraday1500">Tushare竞价与闭合分钟核验</a></p><p>上证指数（000001.SH）分钟来源Tushare，截至15:00，收于3622.139，取得241根分钟记录。09:40闭合分钟收盘3616.799。 <a class="source-ref" href="#source-TushareIntraday1500">Tushare竞价与闭合分钟核验</a></p><p>深证成指（399001.SZ）分钟来源Tushare，截至15:00，收于10806.192，取得241根分钟记录。09:40闭合分钟收盘10734.381。 <a class="source-ref" href="#source-TushareIntraday1500">Tushare竞价与闭合分钟核验</a></p><p>创业板指（399006.SZ）分钟来源Tushare，截至15:00，收于2359.213，取得241根分钟记录。09:40闭合分钟收盘2315.355。 <a class="source-ref" href="#source-TushareIntraday1500">Tushare竞价与闭合分钟核验</a></p><p>国证A指（399317.SZ）分钟来源Tushare，截至15:00，收于5871.346，取得241根分钟记录。09:40闭合分钟收盘5852.973。 <a class="source-ref" href="#source-TushareIntraday1500">Tushare竞价与闭合分钟核验</a></p><p>中证全指（000985.SH）分钟来源Tushare，截至15:00，收于4989.181，取得241根分钟记录。09:40闭合分钟收盘4974.100。 <a class="source-ref" href="#source-TushareIntraday1500">Tushare竞价与闭合分钟核验</a></p></details></section><section class="concept-tracker" id="concept-tracker"><h2>主线持续追踪 · 盘前 / 午盘 / 收盘</h2><p class="ct-note">仅追加记录；价格/资金/产业分别核验；历史后补不作预测命中；阶段及共识由证据支持，不自动按涨停数升级。</p><div class="ct-grid"><article class="ct-card" data-topic="electronic-gases"><h3>电子特气</h3><span class="ct-badge">本轮：待确认</span><span class="ct-badge">价格：待确认</span><span class="ct-badge">资金：待确认</span><span class="ct-badge">产业：待确认</span><p><b>更新影响</b> L1</p><p><b>生命周期</b> 待确认　<b>共识</b> 待确认</p><p><b>当前变化</b> 东财 15:00：工业气体 BK0981 −1.57 亿，由 11:30 的 +0.15 亿转为小幅净流出；无价格与产业证据。</p><p><b>下一次验证</b> 2026-12-17 09:40 看工业气体净额能否随半导体链转正。</p><p class="ct-gap"><b>尚未确认</b> 缺板块价格中位与上涨占比；无公告。</p><details><summary>原始逻辑、催化与失效条件</summary><p><b>催化</b> 市场可能从泛化工事件热度转向有实际制造需求的材料分支。电子特气与半导体制造有关，海外半导体走强可增强情绪映射；但本页没有新增订单或价格上涨原文，景气兑现仍待核。 原文/订单等仍需逐项核定。</p><p><b>原判断</b> 优先观察工业气体换手后资金能否继续进入；氟化工只能在第二日延续被验证后再提高级别。</p><p><b>支持条件</b> 09:40、10:00同一概念累计净额均为正，后一快照较前一快照继续增加；回踩后观察锚仍有承接，后排并非普遍回落。</p><p><b>失效条件</b> 累计净额转负，或虽仍为正但快照持续下降且观察锚回落、板块跟随失败。</p><p><b>产业链及观察股</b> 特气→晶圆厂耗材；无订单原文。<br>工业气体 BK0981 · 板块</p></details><details><summary>同口径资金轨迹 · 各概念分别看</summary><p>每日累计重置；跨日收盘净额只作对照，不相减冒充盘中新增资金。</p><p class="ct-flow"><b>工业气体</b> · 东财大小单主力口径 / BK0981 / 亿元<br>12-04 14:59 -15.71 → 12-07 11:30 -1.67 → 12-07 14:59 -4.55 → 12-08 11:30 +1.73 → 12-09 11:25 -2.17 → 12-09 14:59 -3.73</p><p class="ct-flow"><b>氟化工概念</b> · 东财大小单主力口径 / BK0690 / 亿元<br>12-04 14:59 -23.20 → 12-07 11:30 -2.84 → 12-07 14:59 -7.17 → 12-08 11:30 +3.06 → 12-09 11:25 -3.59 → 12-09 14:59 -6.06</p><p class="ct-flow"><b>工业气体</b> · 东财 / BK0538 / 亿元<br>12-10 15:00 -0.53</p><p class="ct-flow"><b>工业气体</b> · eastmoney_bkzj / BK0981 / 元<br>12-11 11:29 -557000000.00</p><p class="ct-flow"><b>工业气体</b> · 东方财富bkzj / BK0981 / 亿元<br>12-11 15:00 -4.70 → 12-14 11:29 -2.55 → 12-16 15:00 -1.57</p></details><details><summary>盘前—午盘—收盘追踪记录 · 21 条</summary><table><tr><th>时段</th><th>当时证据与变化</th><th>判定</th></tr><tr><td>2026-12-08 收盘</td><td>收盘价格继续修复、且比午盘更强：工业气体 28 只等权 +3.05%、中位 +3.51%、上涨占比 100%，氟概念 62 只等权 +3.55%、中位 +3.61%、100%（午盘为 +2.90%／+3.04% 与 +3.30%／+3.27%）。但两块 0 只涨停、龙头金宏气体仅 +6.7%，属跟随普涨、无高度。资金：东财端口整轮断连，收盘净额未取得，午盘 +1.73 亿／+3.06 亿无法顺延。</td><td>部分支持</td></tr><tr><td>2026-12-09 盘前</td><td>12-08 工业气体 28 只等权 +3.05%、中位 +3.51%、上涨占比 100%，净额 +3.10 亿元而波段 −2.35 亿元；氟概念 62 只等权 +3.55%、中位 +3.61%、占比 100%，净额 +4.31 亿元而波段 −4.63 亿元。两块涨停数均为 0，龙头金宏气体只涨 6.7%，阶段由加强转分歧。</td><td>部分支持</td></tr><tr><td>2026-12-09 午盘</td><td>盘前留的 11:30 验收是「看是否有封板与龙头涨幅」，两条都落空。价格：工业气体 28/29 只有效，等权 −1.03%、中位 −1.52%、上涨占比 17.9%、涨停 0 只（12-08 为 0 只涨停、中位 +3.51%、占比 100%）；氟概念 62/63 只 −1.34% / −1.57% / 12.9%、涨停 0 只。龙头：板块内最强为华谊集团 +3.18%，涨幅已不足以带动，金宏气体不再是榜首。资金：工业气体 −2.17 亿元、氟化工概念 −3.59 亿元（12-08 收盘分别为 +3.10 与 +4.31 亿元，同时转负）。封板 0 + 资金转负 + 龙头涨幅降到 3 个点，阶段由分歧降为退潮。</td><td>不支持</td></tr><tr><td>2026-12-09 收盘</td><td>午盘留的 15:00 验收只有一件事：工业气体当日净额能否回到 0 以上（11:30 为 -2.27 亿元）。收盘两条同时触发归档。资金端 15:00 为 -3.73 亿元，较 11:30 再流出 1.46 亿元，全天单边下行、午后没有一次回正；价格端工业气体 28/29 只：等权 -0.72%、中位 -1.04%、上涨占比 17.9%，成分中位低于 -1%。观察锚同步走坏，中船特气 -2.82%、多氟多 -2.37%。剔除板块内最强股华谊集团 +3.55% 后，工业气体 27 只等权 -0.88%、中位 -1.07%、上涨占比 14.8%，弱势不是被一两只大市值股拖累，而是成分普遍下跌。按 12-09 午盘预设条件，本线由跟踪转为退潮归档，历史判断保留不改写。</td><td>不支持</td></tr><tr><td>2026-12-10 收盘</td><td>重新登记的两个条件仍未同时达成：工业气体净额 −0.53 亿元（12-09 为 −3.73 亿元，流出收窄但仍为负），成分中位 +1.06%、上涨占比 89.3%——中位转正是全市场普涨的结果，不是本线独立修复。归档判断维持，不因一日普涨复活。</td><td>不支持</td></tr><tr><td>2026-12-11 盘前</td><td>本轮为 12-11 盘前。12-10 收盘：工业气体净额 −0.53 亿（12-09 为 −3.73 亿，流出收窄但仍为负），成分中位 +1.06%、占比 89.3%——中位转正是全市场普涨的结果，不是本线独立修复。归档判断维持，不因一日普涨复活。</td><td>待验证</td></tr><tr><td>2026-12-11 午盘</td><td>BK0981 工业气体 -5.57 亿（12-10 为 -0.53 亿），流出扩大到 10 倍；盘前设的 15:00 条件「净额转正超过 +3 亿」在上午已不可能达成。板块价格未单列（新浪 256 个板块榜中不在正涨幅前列）。按盘前约定，本线维持归档、不再逐日跟踪。</td><td>不支持</td></tr><tr><td>2026-12-11 收盘</td><td>工业气体 29 只等权 −0.67%／中位 −0.68%／占比 46.4%／gap +0.01，东财工业气体 −4.70 亿元；弱于大盘但跌幅小于半导体主链，属跟随性走弱而非独立杀跌。</td><td>不支持</td></tr><tr><td>2026-12-14 盘前</td><td>盘前无新增盘中证据。12-11 工业气体 29 只等权 −0.67%、中位 −0.68%、占比 46.4%，弱于大盘但跌幅小于半导体主链。</td><td>待验证</td></tr><tr><td>2026-12-14 午盘</td><td>东财工业气体 BK0981 −2.55 亿（11:29），较 12-11 收盘的 −4.70 亿收窄但仍为负；计算机通信电子制造业 −0.60%、软件和信息技术服务业 −0.80% 是新浪行业榜尾部，材料环节没有独立走强的迹象。</td><td>不支持</td></tr><tr><td>2026-12-14 收盘</td><td>工业气体 28 只：等权 +0.69、中位 +0.64、上涨占比 60.7%（较午盘回正）；但东财工业气体板块净额 −4.10 亿，半导体概念 −51.50 亿仍在扩大流出。</td><td>部分支持</td></tr><tr><td>2026-12-16 收盘</td><td>东财 15:00：工业气体 BK0981 −1.57 亿，由 11:30 的 +0.15 亿转为小幅净流出；无价格与产业证据。</td><td>待确认</td></tr></table><p>显示最近12条；完整记录保存在共用档案。本库首次登记：2026-12-06T10:41:44；所述事件日期不等于首次登记日期。</p></details><details><summary>本轮核对依据</summary><div class="ct-evidence"><p><b>东财板块资金 15:00 收盘采样（576 个板块）</b><br>boards[BKxxxx]=[name, net(元)]；observed / exchange_clock<br>observed 2026-12-16T15:00:01.367781+08:00、exchange_clock 20261216145900；数值换算亿元；正净额 197/576。</p></div></details></article><article class="ct-card" data-topic="password-pqc"><h3>密码安全与后量子密码（PQC）</h3><span class="ct-badge">本轮：待确认</span><span class="ct-badge">价格：部分支持</span><span class="ct-badge">资金：不支持</span><span class="ct-badge">产业：待确认</span><p><b>更新影响</b> L2</p><p><b>生命周期</b> 退潮　<b>共识</b> 待确认</p><p><b>当前变化</b> 东财 11:30 → 15:00：网络安全 −17.13 → −19.79 亿、信创 −15.59 → −20.28 亿、国产软件 −14.18 → −16.02 亿、数据安全 +0.60 → +2.05 亿。电科网安昨收 23.30，全天开 22.06、低 21.36、13:51 高 23.93，收盘 23.47（+0.73%），成交 39.29 亿，价格收复昨收但资金两块仍为负并扩大，价格与资金不同向。</p><p><b>下一次验证</b> 2026-12-17 09:40 看网络安全、信创净额能否转正，电科网安能否守住 23.30 上方。</p><p class="ct-gap"><b>尚未确认</b> 板块中位与上涨占比未取得；无个股主力净额；无订单原文；雷达收盘日榜缺失。</p><details><summary>原始逻辑、催化与失效条件</summary><p><b>催化</b> 密码升级预期可能带来安全产品改造需求，先传导到密码与安全软件，再由交易情绪扩散至量子硬件。PQC可运行于传统计算机，不等于量子通信订单。 原文/订单等仍需逐项核定。</p><p><b>原判断</b> 密码安全先看早盘资金是否重新加速；量子硬件单列，必须用自身资金和公司业务证明受益。</p><p><b>支持条件</b> 10:00前密码线有两个以上观察样本维持相对强势，板块净额较09:40继续改善；硬件方向另有自己的资金承接。</p><p><b>失效条件</b> 前排高开后回落、回封失败，板块快照净额继续衰减；或只有量子名称股脉冲，安全产品线不跟。</p><p><b>产业链及观察股</b> 密码机、商密资质、信创替换；资质与订单未取得。<br>电科网安 002268 · 价格观察点；网络安全 BK0655 · 板块</p></details><details><summary>同口径资金轨迹 · 各概念分别看</summary><p>每日累计重置；跨日收盘净额只作对照，不相减冒充盘中新增资金。</p><p class="ct-flow"><b>网络安全</b> · 东财大小单主力口径 / BK0655 / 亿元<br>12-04 11:29 +3.10 → 12-04 14:59 -12.34 → 12-07 11:30 -28.83 → 12-07 14:59 -48.43 → 12-08 11:30 -12.27 → 12-09 14:59 +3.46</p><p class="ct-flow"><b>量子科技</b> · 东财大小单主力口径 / BK0710 / 亿元<br>12-04 09:59 +8.99 → 12-04 11:29 -14.32 → 12-04 14:59 -27.65 → 12-07 11:30 -26.88 → 12-07 14:59 -40.60 → 12-08 11:30 -11.49</p><p class="ct-flow"><b>数据安全</b> · 东财大小单主力口径 / BK1047 / 亿元<br>12-07 11:30 -13.85 → 12-07 14:59 -21.37 → 12-08 11:30 -10.66 → 12-09 14:59 +20.20</p><p class="ct-flow"><b>网络安全</b> · 东财大小单主力口径 / BK0739 / 亿元<br>12-09 11:25 -11.22</p><p class="ct-flow"><b>数据安全</b> · 东财大小单主力口径 / BK1041 / 亿元<br>12-09 11:25 +0.18</p><p class="ct-flow"><b>数据安全</b> · 东财 / BK1047 / 亿元<br>12-10 15:00 +0.84</p><p class="ct-flow"><b>网络安全</b> · 东财 / BK0655 / 亿元<br>12-10 15:00 -7.62</p><p class="ct-flow"><b>数据安全</b> · eastmoney_bkzj / BK1047 / 元<br>12-11 11:29 +111000000.00</p><p class="ct-flow"><b>网络安全</b> · 东方财富bkzj / BK0655 / 亿元<br>12-14 11:29 -22.10 → 12-16 15:00 -19.79</p><p class="ct-flow"><b>信创</b> · 东方财富bkzj / BK1104 / 亿元<br>12-14 11:29 -24.54 → 12-16 15:00 -20.28</p><p class="ct-flow"><b>国产软件</b> · 东方财富bkzj / BK0696 / 亿元<br>12-16 15:00 -16.02</p></details><details><summary>盘前—午盘—收盘追踪记录 · 21 条</summary><table><tr><th>时段</th><th>当时证据与变化</th><th>判定</th></tr><tr><td>2026-12-08 收盘</td><td>收盘相对强度不成立：信息安全 209 只等权 +2.25%、中位 +2.34%、上涨占比 82.8%，全部低于全A 中位 +3.41% 与上涨占比 93.5%，是「大盘普涨、本线跑输」的组合。午盘判断为「宽度资金达成、高度未达成」，收盘进一步退化为价格也跑输，仅电科网安 4 板（计算机设备）作为最高板停留在本链外延。资金净额未取得。</td><td>不支持</td></tr><tr><td>2026-12-09 盘前</td><td>12-08 信息安全 209 只等权 +2.25%、中位 +2.34%、上涨占比 82.8%，三项全部低于全 A 的 +3.41% 与 93.5%；仅电科网安 4 板属计算机设备外延，不在密码链主线上。海外飞塔 +9.6%、思科 +5.8% 的强势未在 A 股同步体现。</td><td>不支持</td></tr><tr><td>2026-12-09 午盘</td><td>盘前留的 11:30 验收是「复核上涨占比与连板高度」，两条都不成立。占比：信息安全 209/216 只有效，上涨占比 20.1%（12-08 为 82.8%，一日之内崩塌 62.7 个百分点），等权 −1.13%、中位 −1.63%。高度：板块内涨停 6 只，但最高只有首板（中安科 +10.07%、封单 2.08 亿元），无一只 2 板以上，梯队没有形成。资金：网络安全 −11.22 亿元、数据安全 +0.18 亿元（近乎持平）、跨境支付 −11.92 亿元，密码链本身没有资金接续，量子科技的 +12.94 亿元属另一条逻辑，不能并到本条。原判断「退潮／不支持」维持。</td><td>不支持</td></tr><tr><td>2026-12-09 收盘</td><td>午盘设的 15:00 双条件是：信息安全上涨占比回到 40% 以上、且出现 2 板以上纯正密码标的，两条同时达成才从退潮改回分歧。收盘两条都成立。价格端信息安全 209/216 只：等权 +0.61%、中位 -0.29%、上涨占比 44.5%；高度端电科网安 002268 以 5 连板收在 22.51 元（8 日内 6 次涨停、首封 09:34、最后一次封板 13:43、当日开板 5 次），是密码与网络安全业务最纯正的连板标的。资金端午后大幅回补：网络安全 BK0655 由 11:30 的 -12.57 亿元转为收盘 +3.46 亿元，数据安全 BK1047 由 -0.07 亿元转为 +20.20 亿元，两块同时翻正。个股层面吉大正元 +9.99%（属软件开发行业，首板、8 日 4 板）、格尔软件 +5.67%、三未信安 +5.53%、国盾量子 +5.01%，四只同时走强。但板块整体仍是局部走强：信息安全 209 只等权仅 +0.61%、中位 -0.29%，上涨占比 44.5% 刚过半门槛，剔除飞天诚信后为 +0.52% / -0.29% / 44.2%。因此本线由退潮上调为分歧，不升级为支持。</td><td>部分支持</td></tr><tr><td>2026-12-10 收盘</td><td>一成一败：电科网安收 23.40 元（+3.95%），昨日 5 板今日断板但仍在昨收 22.51 上方，价格没走坏；资金端数据安全 +0.84 亿元、网络安全 −7.62 亿元，一正一负，未形成「连续第二日为正」的合力。信息安全价格中位 +1.00%、上涨占比 70.8%，是被全市场普涨托起来的，不是独立走强。</td><td>部分支持</td></tr><tr><td>2026-12-11 盘前</td><td>本轮为 12-11 盘前。12-10 收盘：电科网安 23.40 元（+3.95%），5 板后断板但仍在 12-09 收盘 22.51 元上方；资金端数据安全 +0.84 亿、网络安全 −7.62 亿，一正一负。信息安全中位 +1.00%、占比 70.8%，是被普涨托起。今日无新增证据，验的是能否重回涨停。</td><td>待验证</td></tr><tr><td>2026-12-11 午盘</td><td>资金一正一负、量级差 40 倍：数据安全 +1.11 亿（少数为正的科技细分）、网络安全 -46.36 亿（12-10 为 -7.62，扩大 6 倍）。价格：电科网安 24.42（+4.36%，昨收 23.40，日内低 23.12），未回涨停（25.74）。盘前设的「能否重回涨停」未达成，两块的合力仍未形成。</td><td>部分支持</td></tr><tr><td>2026-12-11 收盘</td><td>信息安全 216 只等权 −1.41%／中位 −1.40%／占比 24.9%，信创 288 只 −1.52%／−1.27%／23.8%，财税数字化 67 只 −2.06%／−1.39%／16.7%；板内最强股每日互动属数据要素，不是密码方向。板块资金无独立密码项，未单独取数。</td><td>不支持</td></tr><tr><td>2026-12-14 盘前</td><td>盘前无新增盘中证据。12-11 信息安全中位 −1.40%、占比 24.9%，信创中位 −1.27%、占比 23.8%；电科网安 11:30 报 24.42（+4.36%）但未回涨停。</td><td>待验证</td></tr><tr><td>2026-12-14 午盘</td><td>东财口径网络安全 −22.10 亿、信创 −24.54 亿、国产软件 −15.17 亿（11:29），三块同日为负；新浪行业榜软件和信息技术服务业 −0.80% 位于尾部。价格与资金同向偏弱，没有回正。</td><td>不支持</td></tr><tr><td>2026-12-14 收盘</td><td>信息安全 209 只：等权 −0.47、中位 −0.70、上涨占比 34.4%；数据中心 −6.20、网络安全 −23.49、信创 −28.84 亿元。confirm 的两条件均未满足。</td><td>不支持</td></tr><tr><td>2026-12-16 收盘</td><td>东财 11:30 → 15:00：网络安全 −17.13 → −19.79 亿、信创 −15.59 → −20.28 亿、国产软件 −14.18 → −16.02 亿、数据安全 +0.60 → +2.05 亿。电科网安昨收 23.30，全天开 22.06、低 21.36、13:51 高 23.93，收盘 23.47（+0.73%），成交 39.29 亿，价格收复昨收但资金两块仍为负并扩大，价格与资金不同向。</td><td>待确认</td></tr></table><p>显示最近12条；完整记录保存在共用档案。本库首次登记：2026-12-06T10:41:44；所述事件日期不等于首次登记日期。</p></details><details><summary>本轮核对依据</summary><div class="ct-evidence"><p><b>东财板块资金 15:00 收盘采样（576 个板块）</b><br>boards[BKxxxx]=[name, net(元)]；observed / exchange_clock<br>observed 2026-12-16T15:00:01.367781+08:00、exchange_clock 20261216145900；数值换算亿元；正净额 197/576。</p><p><b>002268 电科网安 12-16 分钟序列（241 根）</b><br>items[].time/open/close/high/low/amount<br>status=available、rows=241、retrieval_started 15:00:13；15:00 close 23.47；09:38 低 21.36、13:51 高 23.93；amount 合计 39.29 亿。</p></div></details></article><article class="ct-card" data-topic="civil-explosives"><h3>民爆概念</h3><span class="ct-badge">本轮：待确认</span><span class="ct-badge">价格：待确认</span><span class="ct-badge">资金：待确认</span><span class="ct-badge">产业：待确认</span><p><b>更新影响</b> L1</p><p><b>生命周期</b> 退潮　<b>共识</b> 待确认</p><p><b>当前变化</b> 东财 15:00：民爆概念 BK1066 −1.24 亿，较 11:30 的 −0.55 亿略有扩大；无公告、无价格证据。</p><p><b>下一次验证</b> 2026-12-17 09:40 看净额能否转正并伴随公告。</p><p class="ct-gap"><b>尚未确认</b> 金额量级小，缺价格与产业证据。</p><details><summary>原始逻辑、催化与失效条件</summary><p><b>催化</b> 直接股权安排先提高事件公司的关注度，再向同行整合预期扩散。映射范围越远，越需要独立公告，而非用同一事件覆盖全化工。 原文/订单等仍需逐项核定。</p><p><b>原判断</b> 观察直接事件股能否在可成交换手中保持承接；泛民爆跟随须验证第二日净额，不把一字板当作可执行买点。</p><p><b>支持条件</b> 开板换手后有回封和承接，民爆概念09:40与10:00净额均为正且增加；同组成员同步改善。</p><p><b>失效条件</b> 直接事件股开板后无法修复，同行补涨回落，板块第二日资金转负。</p><p><b>产业链及观察股</b> 民爆器材→矿山与基建需求；区域牌照与产能未取得。<br>民爆概念 BK1066 · 板块</p></details><details><summary>同口径资金轨迹 · 各概念分别看</summary><p>每日累计重置；跨日收盘净额只作对照，不相减冒充盘中新增资金。</p><p class="ct-flow"><b>民爆概念</b> · 东财大小单主力口径 / BK1066 / 亿元<br>12-04 09:59 -2.38 → 12-04 11:29 -3.68 → 12-04 14:59 -5.79 → 12-07 11:30 -2.56 → 12-07 14:59 -3.03 → 12-08 11:30 +1.57</p><p class="ct-flow"><b>民爆概念</b> · 东方财富bkzj / BK1066 / 亿元<br>12-11 15:00 -1.58 → 12-14 11:29 +0.84 → 12-16 15:00 -1.24</p></details><details><summary>盘前—午盘—收盘追踪记录 · 19 条</summary><table><tr><th>时段</th><th>当时证据与变化</th><th>判定</th></tr><tr><td>2026-12-07 收盘</td><td>直接事件锚全部跌停：江南化工 −10.05%、保利联合 −10.02%、北化股份 −10.00%，同属特种化工的建设工业、成飞集成同步跌停；民爆概念净额由 11:30 的 −2.56 亿扩大到 −3.03 亿，跨日仍好于 12 月 4 日的 −5.79 亿。价格已证伪&quot;开板换手后回封承接&quot;的前提，资金收窄没有换来价格修复。</td><td>不支持</td></tr><tr><td>2026-12-08 午盘</td><td>资金转正但龙头未修复，属最弱的一种部分支持。12-07 收盘 next_check：民爆净额能否回到 0 以上——达成（+1.57 亿）；江南化工、保利联合能否打开跌停并翻红——一半达成，保利联合 11:30 报 7.34（+0.96%，盘中最低 6.54 曾逼近跌停）已翻红，江南化工 6.33（−5.66%，最低 6.05）仍大跌。民爆只有东财 BK1066 单一资金口径，无通达信同名 6 位成分，无法自算中位，价格端只能以个股表述。</td><td>部分支持</td></tr><tr><td>2026-12-08 收盘</td><td>收盘确认退潮：代表股五只四涨一深跌——江南化工 −7.90%（收 6.18）、易普力 +3.95%、雅化集团 +5.26%、保利联合 +3.85%、雪峰科技 +3.02%。龙头江南化工在 93.5% 普涨日逆势重挫，同链其余个股只是跟随大盘，不符合「整合预期带动龙头」的原假设。无通达信同名民爆板块，集中度无法自算，个股公告原文未取得。</td><td>不支持</td></tr><tr><td>2026-12-09 收盘</td><td>本线 12-09 追踪库无新事件，最新记录仍是 12-08 收盘，本轮只做价格补记，不把旧资金写成新资金。12-08 收盘留的验收是「12-09 只看江南化工能否止跌（当日 -7.90%）；若继续下跌则按退潮归档」。收盘结果：江南化工 002226 收 6.28 元、+1.62%，止跌成立，归档条件未触发；但扩散没有出现，北化股份 002246 +0.15%、保利联合 002037 -3.71%，三只代表股一涨两跌，等权仍为负。资金维度本轮未取得民爆同名板块（东财 567 个板块与通达信 268 个概念板块均无该板块），按缺口处理，不用价格替代资金。结论：本线维持退潮，不归档也不升级，等一次有公告或资金证据的重新触发。</td><td>待确认</td></tr><tr><td>2026-12-10 收盘</td><td>12-09 留下的两个条件全部失败：江南化工收 6.04 元（−3.82%），跌破 6.28 元的止跌位并触发「单日 −3% 以上且无公告」的归档条款；北化股份 −2.52%、保利联合 −2.61%，两只跟涨股同步走弱。三只代表股在 4362 家上涨、83.5% 宽度的普涨日全部下跌，属独立走坏，不是被大盘拖累。民爆在东财 567 个板块与通达信 268 个概念板块中均无同名板块，资金维度仍为空。</td><td>不支持</td></tr><tr><td>2026-12-11 盘前</td><td>本轮为 12-11 盘前。12-10 收盘：江南化工 6.04 元（−3.82%），跌破 6.28 元止跌位；北化股份 −2.52%、保利联合 −2.61%，三只在 4362 家上涨的普涨日全部下跌，属独立走坏。12-09 预设的归档条款已触发，12-10 已提交「待确认修正」提案。本轮只记录提案仍待用户确认，不重复提交、不改写原阶段。</td><td>待验证</td></tr><tr><td>2026-12-11 午盘</td><td>江南化工 6.06 元（+0.33%，昨收 6.04，日内低 5.82），从低点回升但未收复 6.28 元止跌位；无同名板块，当日净额无法自算。12-10 已提交的归档提案仍待用户确认，本轮只记录状态、不重复提交、不改写原阶段结论，也不因一日微反弹复活。</td><td>待确认</td></tr><tr><td>2026-12-11 收盘</td><td>东财民爆概念 −1.58 亿元；通达信 268 块中无同名民爆板块，价格宽度无法用同一口径核对，因此只记资金项，不用其他板块替代。</td><td>待确认</td></tr><tr><td>2026-12-14 盘前</td><td>盘前无新增证据。12-11 东财民爆 −1.58 亿；通达信 268 块中无同名民爆板块，价格宽度无法同口径核对。</td><td>待验证</td></tr><tr><td>2026-12-14 午盘</td><td>东财民爆概念 BK1066 转为 +0.84 亿（11:29），从 12-11 的 −1.58 亿转正，达到「净额转正」这条确认条件的最低形式；但没有新公告、也没有同口径价格与宽度证据，金额量级不足以支撑重新激活。</td><td>待确认</td></tr><tr><td>2026-12-14 收盘</td><td>本轮民爆既不在 TQLEX 成分清单自算结果里，也不在东财 bkzj 576 个板块名单中，无同源价格与资金观测；不引用旧值。</td><td>待确认</td></tr><tr><td>2026-12-16 收盘</td><td>东财 15:00：民爆概念 BK1066 −1.24 亿，较 11:30 的 −0.55 亿略有扩大；无公告、无价格证据。</td><td>待确认</td></tr></table><p>显示最近12条；完整记录保存在共用档案。本库首次登记：2026-12-06T10:41:44；所述事件日期不等于首次登记日期。</p></details><details><summary>本轮核对依据</summary><div class="ct-evidence"><p><b>东财板块资金 15:00 收盘采样（576 个板块）</b><br>boards[BKxxxx]=[name, net(元)]；observed / exchange_clock<br>observed 2026-12-16T15:00:01.367781+08:00、exchange_clock 20261216145900；数值换算亿元；正净额 197/576。</p></div></details></article><article class="ct-card" data-topic="digital-identity"><h3>数字身份与数字货币</h3><span class="ct-badge">本轮：待确认</span><span class="ct-badge">价格：待确认</span><span class="ct-badge">资金：待确认</span><span class="ct-badge">产业：待确认</span><p><b>更新影响</b> L1</p><p><b>生命周期</b> 待确认　<b>共识</b> 待确认</p><p><b>当前变化</b> 东财 15:00：数字货币 +4.18 亿、电子身份证 +3.50 亿、数据安全 +2.05 亿，移动支付 −0.86 亿仍为负；量级都在 5 亿以下，属噪声级别，没有公告或价格扩散证据。</p><p><b>下一次验证</b> 2026-12-17 09:40 看三块能否同为正且量级扩大；否则维持归档。</p><p class="ct-gap"><b>尚未确认</b> 净额量级小；无板块价格中位与上涨占比；无公告。</p><details><summary>原始逻辑、催化与失效条件</summary><p><b>催化</b> 可能是密码安全行情向认证与数字金融的扩散，也可能是原有高标的独立博弈。概念重叠不代表催化、业务和持续性完全相同。 原文/订单等仍需逐项核定。</p><p><b>原判断</b> 先观察早盘能否提前形成合力，并与密码安全的节奏区分；未延续则继续C级。</p><p><b>支持条件</b> 早盘板块净额保持正且快照增加，资金排名提升；回踩后恢复，涨势由多个成员共同维持。</p><p><b>失效条件</b> 只有高标、板块不跟；或者早盘资金衰减，仍只靠尾盘脉冲修复。</p><p><b>产业链及观察股</b> 支付清算、银行 IT、数字人民币受理端；结算量未取得。<br>数字货币 BK0883 · 板块</p></details><details><summary>同口径资金轨迹 · 各概念分别看</summary><p>每日累计重置；跨日收盘净额只作对照，不相减冒充盘中新增资金。</p><p class="ct-flow"><b>电子身份证</b> · 东财大小单主力口径 / BK1075 / 亿元<br>12-04 11:29 -5.06 → 12-04 14:59 -5.97 → 12-07 11:30 -0.00 → 12-07 14:59 -0.29 → 12-08 11:30 -7.06 → 12-09 14:59 +6.64</p><p class="ct-flow"><b>数字货币</b> · 东财大小单主力口径 / BK0883 / 亿元<br>12-04 11:29 -0.31 → 12-04 14:59 -2.60 → 12-07 11:30 +4.93 → 12-07 14:59 +0.30 → 12-08 11:30 -10.46 → 12-09 14:59 +18.34</p><p class="ct-flow"><b>跨境支付</b> · 东财大小单主力口径 / BK1073 / 亿元<br>12-09 11:25 -11.92</p><p class="ct-flow"><b>电子身份证</b> · 东财大小单主力口径 / BK0888 / 亿元<br>12-09 11:25 -0.76</p><p class="ct-flow"><b>数字货币</b> · 东财大小单主力口径 / BK0637 / 亿元<br>12-09 11:25 +1.32</p><p class="ct-flow"><b>跨境支付</b> · 东财大小单主力口径 / BK1071 / 亿元<br>12-09 14:59 -9.09</p><p class="ct-flow"><b>跨境支付</b> · 东财 / BK1071 / 亿元<br>12-10 15:00 +15.91</p><p class="ct-flow"><b>数字货币</b> · 东财 / BK0883 / 亿元<br>12-10 15:00 +4.44</p><p class="ct-flow"><b>电子身份证</b> · 东财 / BK1075 / 亿元<br>12-10 15:00 +2.44</p><p class="ct-flow"><b>跨境支付</b> · eastmoney_bkzj / BK1071 / 元<br>12-11 11:29 -2708000000.00</p><p class="ct-flow"><b>跨境支付</b> · 东方财富bkzj / BK1071 / 亿元<br>12-11 15:00 -46.96 → 12-14 11:29 -23.76</p><p class="ct-flow"><b>数字货币</b> · 东方财富bkzj / BK0883 / 亿元<br>12-16 15:00 +4.18</p><p class="ct-flow"><b>移动支付</b> · 东方财富bkzj / BK0556 / 亿元<br>12-16 15:00 -0.86</p></details><details><summary>盘前—午盘—收盘追踪记录 · 19 条</summary><table><tr><th>时段</th><th>当时证据与变化</th><th>判定</th></tr><tr><td>2026-12-08 收盘</td><td>收盘维持退潮且是全市场最弱一档：数字货币 99 只等权 +1.62%、中位 +1.94%、占比 79.8%；电子身份证 43 只等权 +1.08%、中位 +2.08%、占比 65.1%（268 块倒数第 6）；跨境支付CIPS +0.87%／+1.16%／62.2%（倒数第 2）。三块上涨占比全部低于 80%，在 93.5% 普涨日属明显跑输。午盘记录的资金流出（数字货币 −10.46 亿、电子身份证 −7.06 亿）收盘无法复核，净额端口整轮不可用。</td><td>不支持</td></tr><tr><td>2026-12-09 盘前</td><td>12-08 数字货币 99 只等权 +1.62%、中位 +1.94%、占比 79.8%，净额 −2.27 亿元；电子身份证 43 只 +1.08%、中位 +2.08%、占比 65.1%，在 268 个板块中排倒数第 6，净额 −6.24 亿元；跨境支付 CIPS 等权 +0.87%、中位 +1.16%、占比 62.2%，排倒数第 2，净额 −24.70 亿元。三块均为净流出，阶段为退潮。</td><td>不支持</td></tr><tr><td>2026-12-09 午盘</td><td>盘前留的验收是「11:30 与 15:00 各复核一次占比与净额」，前半段已复核完成。价格：数字货币 99/100 只有效，等权 −1.48%、中位 −1.77%、上涨占比 13.1%、涨停 2 只（中科金财首板、其余为跨板块溢出）；电子身份证 43/43 只 −1.73% / −1.88% / 9.3%、涨停 0 只，在 268 个板块中属最弱一档。资金：跨境支付 −11.92 亿元、电子身份证 −0.76 亿元、数字货币 +1.32 亿元，三项里只有数字货币微正。占比继续走低、净额两负一微正，原「退潮／不支持」维持，不做下修也不做上调。</td><td>不支持</td></tr><tr><td>2026-12-09 收盘</td><td>午盘设的归档条件是：电子身份证上涨占比仍低于 15%、且跨境支付净额为负，两条同时成立才归档；三块同时转正才重新纳入跟踪。收盘是一条不达、一条达成。价格端电子身份证 43 只等权 +1.52%、中位 +0.00%、上涨占比 46.5%，远高于 15% 的门槛，归档不成立；数字货币 99 只 +0.88% / +0.00% / 47.5%，跨境支付CIPS 74 只 +0.83% / +0.17% / 54.1%，三块等权全部为正。资金端却是两块正一块负：数字货币 BK0883 +18.34 亿元、电子身份证 BK1075 +6.64 亿元、跨境支付 BK1071 -9.09 亿元，跨境支付全天没有回正，三块同时转正的条件不成立。个股神州信息 +9.98%（收 14.76 元，首板、9 日 5 板）、常山北明 +1.00%，高度集中在少数标的。剔除飞天诚信后三块中位分别落到 -0.05%、-0.02%、+0.16%，正收益主要来自单票溢出，板块中位并未真正转正。因此本线维持退潮，但由「待归档」改列「分歧观察」：价格不弱、资金未确认。</td><td>部分支持</td></tr><tr><td>2026-12-10 收盘</td><td>12-09 留下的两个条件同时成立：跨境支付 BK1071 由 −9.09 亿元转为 +15.91 亿元；三块成分中位全部站上零轴——数字货币 +1.42%（占比 81.8%）、电子身份证 +1.06%（74.4%）、跨境支付CIPS +1.09%（81.1%）。移动支付 +13.19 亿元、数字货币 +4.44 亿元、电子身份证 +2.44 亿元同步为正。按 12-09 约定，本线由退潮条件解除、回到分歧。</td><td>部分支持</td></tr><tr><td>2026-12-11 盘前</td><td>本轮为 12-11 盘前。12-10 收盘三项中位全部站上零轴：数字货币 +1.42%（占比 81.8%）、电子身份证 +1.06%（74.4%）、跨境支付CIPS +1.09%（81.1%）；跨境支付 BK1071 由 −9.09 亿转为 +15.91 亿。按 12-09 约定本线由退潮解除回到分歧。今日尚无新增证据，要看能否连续第二日。</td><td>待验证</td></tr><tr><td>2026-12-11 午盘</td><td>盘前 11:30 条件直接落空。资金：跨境支付 BK1071 -27.08 亿（12-10 为 +15.91）、数字货币 -8.57、电子身份证 -4.32、移动支付 -7.60，四块全部转负，量级远超「守住 10 亿」的门槛。价格只取到个股：东信和平 17.38（+10.00%，3 板，封单 1.79 亿）逆势封板，但所属链整体流出，属个股不属板块。</td><td>不支持</td></tr><tr><td>2026-12-11 收盘</td><td>跨境支付 CIPS 75 只等权 −1.19%／中位 −0.76%／占比 27.0%，数字货币 100 只 −1.58%／−1.54%／24.2%，电子身份证 43 只 −0.98%／−1.50%／27.9%；东财跨境支付 −46.96 亿元，是今日单板块流出最大的一项。信创 288 只中位 −1.27%、占比 23.8%，信息安全 216 只 −1.40%、24.9%，数字线整体仍在退潮，池内 IT服务 3 只涨停不足以改判。</td><td>不支持</td></tr><tr><td>2026-12-14 盘前</td><td>盘前无新增盘中证据。12-11 跨境支付 75 只中位 −0.76%、占比 27.0%；数字货币中位 −1.54%、占比 24.2%；电子身份证中位 −1.50%、占比 27.9%。</td><td>待验证</td></tr><tr><td>2026-12-14 午盘</td><td>东财跨境支付 BK1071 −23.76 亿（11:29），较 12-11 的 −46.96 亿收窄约一半，仍未达到 −20 亿门槛；区块链 −28.41 亿、大数据 −26.84 亿同步为负。价格侧软件与互联网服务在行业榜尾部。</td><td>部分支持</td></tr><tr><td>2026-12-14 收盘</td><td>跨境支付 CIPS：中位 −0.28、上涨占比 44.6%（≥40% 达标），东财跨境支付净额 −18.56 亿（收窄到 −20 亿内）；数字货币中位 −0.50、占比 39.4%，净额 −7.37 亿，仍差一线。</td><td>部分支持</td></tr><tr><td>2026-12-16 收盘</td><td>东财 15:00：数字货币 +4.18 亿、电子身份证 +3.50 亿、数据安全 +2.05 亿，移动支付 −0.86 亿仍为负；量级都在 5 亿以下，属噪声级别，没有公告或价格扩散证据。</td><td>待确认</td></tr></table><p>显示最近12条；完整记录保存在共用档案。本库首次登记：2026-12-06T10:41:44；所述事件日期不等于首次登记日期。</p></details><details><summary>本轮核对依据</summary><div class="ct-evidence"><p><b>东财板块资金 15:00 收盘采样（576 个板块）</b><br>boards[BKxxxx]=[name, net(元)]；observed / exchange_clock<br>observed 2026-12-16T15:00:01.367781+08:00、exchange_clock 20261216145900；数值换算亿元；正净额 197/576。</p></div></details></article><article class="ct-card" data-topic="hbm-semi-equipment"><h3>高带宽内存与半导体设备</h3><span class="ct-badge">本轮：不支持</span><span class="ct-badge">价格：待确认</span><span class="ct-badge">资金：不支持</span><span class="ct-badge">产业：待确认</span><p><b>更新影响</b> L2</p><p><b>生命周期</b> 退潮　<b>共识</b> 待确认</p><p><b>当前变化</b> 东财 11:30 → 14:00 → 15:00：半导体概念 +28.70 → +8.38 → −2.39 亿、存储芯片 +12.24 → +1.97 → −1.60 亿、先进封装 +8.70 → −0.36 → −4.23 亿、芯片概念 +3.83 → −13.99 → −21.47 亿、AI芯片 −9.51 → −14.90 → −13.41 亿、第三代半导体 +2.88 → +0.18 → −2.92 亿。午盘的修复观察在午后被否定，触发预设的失效条件。</p><p><b>下一次验证</b> 2026-12-17 09:40—10:00 看半导体概念净额能否重新转正并超过 +10 亿。</p><p class="ct-gap"><b>尚未确认</b> 板块中位与上涨占比未取得；无订单、招标或公告原文；雷达收盘日榜缺失。</p><details><summary>原始逻辑、催化与失效条件</summary><p><b>催化</b> 原文尚未绑定</p><p><b>原判断</b> AI 算力硬件需求推动高带宽内存与半导体设备的订单与资本开支上行，资金会先于业绩在板块层面体现。</p><p><b>支持条件</b> 高带宽内存与半导体设备的波段净额同时为正，且板块内出现 3 只以上封板、龙头换手后仍维持涨幅。</p><p><b>失效条件</b> 半导体概念波段净额继续为负，或高带宽内存当日净额转负，或龙头开板后跟风股同步回落。</p><p><b>产业链及观察股</b> 存储与设备为直接环节；先进封装、第三代半导体为延伸，本轮无订单原文。<br>半导体概念 BK0917 · 板块；存储芯片 BK1137 · 板块</p></details><details><summary>同口径资金轨迹 · 各概念分别看</summary><p>每日累计重置；跨日收盘净额只作对照，不相减冒充盘中新增资金。</p><p class="ct-flow"><b>高带宽内存</b> · 通达信 / BK1152.DC / 亿元<br>12-08 15:00 +17.84</p><p class="ct-flow"><b>半导体设备</b> · 通达信 / BK1326.DC / 亿元<br>12-08 15:00 +17.86</p><p class="ct-flow"><b>高带宽内存</b> · 东财大小单主力口径 / BK1152 / 亿元<br>12-09 11:25 -6.45 → 12-09 14:59 -3.52</p><p class="ct-flow"><b>存储芯片</b> · 东财大小单主力口径 / BK1036 / 亿元<br>12-09 11:25 -28.78</p><p class="ct-flow"><b>先进封装</b> · 东财大小单主力口径 / BK1036x / 亿元<br>12-09 11:25 -17.48</p><p class="ct-flow"><b>存储芯片</b> · 东财大小单主力口径 / BK1137 / 亿元<br>12-09 14:59 -7.98</p><p class="ct-flow"><b>先进封装</b> · 东财大小单主力口径 / BK1101 / 亿元<br>12-09 14:59 -16.22</p><p class="ct-flow"><b>半导体概念</b> · 东财大小单主力口径 / BK0917 / 亿元<br>12-09 14:59 -20.20</p><p class="ct-flow"><b>半导体概念</b> · 东财 / BK1036 / 亿元<br>12-10 15:00 +128.85</p><p class="ct-flow"><b>先进封装</b> · 东财 / BK1037 / 亿元<br>12-10 15:00 +66.51</p><p class="ct-flow"><b>半导体概念</b> · eastmoney_bkzj / BK0917 / 元<br>12-11 11:29 -12921000000.00</p><p class="ct-flow"><b>存储芯片</b> · eastmoney_bkzj / BK1137 / 元<br>12-11 11:29 -7091000000.00</p><p class="ct-flow"><b>半导体概念</b> · 东方财富bkzj / BK0917 / 亿元<br>12-11 15:00 -45.12 → 12-14 11:29 -20.26 → 12-16 15:00 -2.39</p><p class="ct-flow"><b>存储芯片</b> · 东方财富bkzj / BK1137 / 亿元<br>12-11 15:00 -40.72 → 12-16 15:00 -1.60</p><p class="ct-flow"><b>先进封装</b> · 东方财富bkzj / BK1101 / 亿元<br>12-11 15:00 -36.03 → 12-16 15:00 -4.23</p><p class="ct-flow"><b>芯片</b> · 板块资金雷达880 / 880952 / 亿元<br>12-11 15:00 -129.37</p><p class="ct-flow"><b>半导体八项合计</b> · 板块资金雷达880 / 880八项 / 亿元<br>12-11 15:00 -319.45</p><p class="ct-flow"><b>芯片概念</b> · 东方财富bkzj / BK0891 / 亿元<br>12-14 11:29 -27.83</p></details><details><summary>盘前—午盘—收盘追踪记录 · 11 条</summary><table><tr><th>时段</th><th>当时证据与变化</th><th>判定</th></tr><tr><td>2026-12-09 盘前</td><td>12-08 高带宽内存当日净额 +17.84 亿元、波段 +6.22 亿元、3 日 +15.93 亿元、5 日 +35.76 亿元，板块排名 1/406；半导体设备 +17.86 亿元、波段 +5.38 亿元、3 日 +14.83 亿元、5 日 +30.26 亿元，排名 1/337。同链的半导体概念当日 +143.68 亿元但 3 日 −124.14 亿元、5 日 −131.89 亿元，存储芯片当日 +46.37 亿元而波段 −14.28 亿元。</td><td>部分支持</td></tr><tr><td>2026-12-09 午盘</td><td>盘前留的 11:30 验收是「复核波段净额与封板数」，两项都不成立。资金：高带宽内存当日 −6.45 亿元（12-08 收盘 +17.84 亿元，由正转负），同链存储芯片 −28.78 亿元、先进封装 −17.48 亿元、第三代半导体 −23.56 亿元、半导体概念 −43.57 亿元，四块同时为负。价格：存储芯片 184 只有效成分等权 −1.47%、中位 −2.01%、上涨占比 21.2%；先进封装 161 只 −1.65% / −2.06% / 14.3%。封板：板块内封板标的是快克智能（自动化）、诚邦股份（半导体）、奥普光电（军工电子），均为跨板块溢出，本链无纯正梯队。半导体设备的当日净额未取得（该源无同名板块），记缺口，不以价格替代。原判断「分歧／部分支持」下修为不支持。</td><td>不支持</td></tr><tr><td>2026-12-09 收盘</td><td>午盘留的两级验收全部不成立。14:00 那一级要求高带宽内存净额从 -6.45 亿元收窄一半以内，实际是 -6.80 亿元，反而扩大；15:00 那一级要求全天净额维持为正，实际收盘 -3.52 亿元，仍在负值。价格端存储芯片 184/189 只：等权 -0.45%、中位 -1.00%、上涨占比 31.0%；先进封装 161/168 只：等权 -0.79%、中位 -1.17%、上涨占比 22.4%；第三代半导体 164/173 只：等权 -0.99%、中位 -1.41%、上涨占比 17.7%。唯一达标的是存储芯片中位回到 -1.00%，正好压在门槛上，不构成转强。当日最容易被误读的是科创50 收涨 +1.09%：它由海光信息 +5.72%、寒武纪 +3.03%、中芯国际 +1.24% 三只权重撑起，而芯片板块 841 只等权 -0.66%、中位 -1.14%、上涨占比 25.0%，指数与板块方向相反。结论：本线维持退潮，不因指数收红改判。</td><td>不支持</td></tr><tr><td>2026-12-10 收盘</td><td>两条验收一条成立、一条无法判定：存储芯片 184/189 只等权 +1.83%、中位 +1.60%、上涨占比 79.9%，中位远好于 −0.5% 的门槛；但高带宽内存 BK1152 本轮未被东财 bkzj 返回，净额无法判定。可旁证的是半导体概念 +128.85 亿元、存储芯片 +92.31 亿元、先进封装 +66.51 亿元同日大幅流入，路径为 09:40 +4.1 → 11:30 +143.3 → 15:00 +128.8 亿元。价格与资金同日转好，但科创50 由 +6.50% 收窄到 +0.44%，权重端在被兑现。</td><td>部分支持</td></tr><tr><td>2026-12-11 盘前</td><td>本轮为 12-11 盘前。基线是 12-10：半导体概念 +128.85 亿、存储芯片 +92.31 亿、先进封装 +66.51 亿，存储芯片 184/189 只中位 +1.60%、占比 79.9%；但科创50 从 +6.50% 收窄到 +0.44%。新增变量：美东 12-10 英伟达 −5%、英特尔 −7%、AMD −7%、存储芯片股重挫，A 股 15:00 收盘时该信息尚未产生。今日要看资金能否在外部冲击下守住，而不是继续放大。</td><td>待验证</td></tr><tr><td>2026-12-11 午盘</td><td>盘前「分歧／部分支持」今日全线证伪。资金：半导体概念 -129.21 亿（12-10 为 +128.85，全额反转）、存储芯片 -70.91（12-10 +92.31）、先进封装 -58.51（12-10 +66.51）、高带宽内存 BK1152 -22.74。价格：科创50 1336.826（-3.63%），跌破盘前设的 1380 防线，且较开再跌 0.74%，是唯一上午继续走弱的宽基。</td><td>不支持</td></tr><tr><td>2026-12-11 收盘</td><td>价格加速下行：存储芯片 189 只 −2.65%／中位 −2.82%／占比 12.0%，先进封装 168 只 −2.25%／−2.30%／13.0%，光通信 138 只 −1.86%／−1.69%／17.2%。资金：半导体 −45.12 亿（日内最深 −133.78 亿 @11:15，午后回流约 88 亿未转正）、存储芯片 −40.72、先进封装 −36.03、光通信模块 −19.49。科创50 −2.82% 收 1347.97，跌破盘前设定的 1380 界。12-08 登记的「HBM 与光刻机波段净额维持为正」已连续未兑现，阶段判断由「退潮」进一步确认，本次只追加待确认修正，不覆盖原记录。</td><td>不支持</td></tr><tr><td>2026-12-14 盘前</td><td>盘前无新增 A 股盘中证据。12-11 芯片 −129.37 亿、八项 −319.45 亿、科创50 1347.97；这是单日 272 亿元反向，不是连续多日失血。周末外部修复只构成反抽条件。</td><td>待验证</td></tr><tr><td>2026-12-14 午盘</td><td>11:30 科创50 1332.270（−1.17%），较 09:40 的 1348.856 低 1.23%，是主要指数里唯一收跌者；芯片 880952 中位 −0.07%、上涨占比 45.7%、涨停 4；东财口径芯片概念 −27.83 亿、半导体 −20.26 亿、存储芯片 −16.90 亿。外部修复没有转成 A 股价格与资金的双修复。</td><td>不支持</td></tr><tr><td>2026-12-14 收盘</td><td>存储芯片 183 只：中位 −0.84、占比 31.1%；光刻机中位 −0.80／36.2；东财存储芯片 −34.03、半导体概念 −51.50、芯片概念 −49.03 亿元；科创50 收 1333.124（−1.10%），距 MA10 3.1%。confirm 两条件均未满足。</td><td>不支持</td></tr><tr><td>2026-12-16 收盘</td><td>东财 11:30 → 14:00 → 15:00：半导体概念 +28.70 → +8.38 → −2.39 亿、存储芯片 +12.24 → +1.97 → −1.60 亿、先进封装 +8.70 → −0.36 → −4.23 亿、芯片概念 +3.83 → −13.99 → −21.47 亿、AI芯片 −9.51 → −14.90 → −13.41 亿、第三代半导体 +2.88 → +0.18 → −2.92 亿。午盘的修复观察在午后被否定，触发预设的失效条件。</td><td>不支持</td></tr></table><p>显示最近12条；完整记录保存在共用档案。本库首次登记：2026-12-09T09:04:18；所述事件日期不等于首次登记日期。</p></details><details><summary>本轮核对依据</summary><div class="ct-evidence"><p><b>东财板块资金 15:00 收盘采样（576 个板块）</b><br>boards[BKxxxx]=[name, net(元)]；observed / exchange_clock<br>observed 2026-12-16T15:00:01.367781+08:00、exchange_clock 20261216145900；数值换算亿元；正净额 197/576。</p><p><b>东财板块资金 14:00 采样</b><br>boards[BKxxxx]=[name, net(元)]<br>observed 2026-12-16T14:00:01.462739+08:00；通信技术 +96.18 亿、半导体概念 +8.38 亿、正净额 203/576。</p><p><b>午盘扫描 12-16 输入稿（11:30 基准判断）</b><br>kind=midday; market_cutoff=2026-12-16T11:30:00+08:00; overview.thesis; metrics; concept_updates; strategy_answers.next<br>market_cutoff=11:30；记录 11:30 指数 3631.87/10864.15/2373.74、板块资金 11:30 采样（通信技术 +82.37 亿等）、09:40 基线与企业升级/失效条件；用于对照验收。</p></div></details></article><article class="ct-card" data-topic="quantum-tech"><h3>量子科技</h3><span class="ct-badge">本轮：待确认</span><span class="ct-badge">价格：待确认</span><span class="ct-badge">资金：待确认</span><span class="ct-badge">产业：待确认</span><p><b>更新影响</b> L1</p><p><b>生命周期</b> 退潮　<b>共识</b> 待确认</p><p><b>当前变化</b> 东财 15:00：量子科技 BK0710 −2.28 亿，由 11:30 的 +0.19 亿转为净流出，无价格广度证据。</p><p><b>下一次验证</b> 2026-12-17 09:40 同口径复核，仍近零则维持归档。</p><p class="ct-gap"><b>尚未确认</b> 金额为噪声量级；缺中位与上涨占比。</p><details><summary>原始逻辑、催化与失效条件</summary><p><b>催化</b> 原文尚未绑定</p><p><b>原判断</b> 缩量普跌日里资金单边集中到量子科技，若次日该板块净额仍为正、且剔除最强股后成分中位不回落到负值，则确认为独立主线；若净额转负或中位转负，则判定为单票溢出，不作为主线。</p><p><b>支持条件</b> 待核</p><p><b>失效条件</b> 待核</p><p><b>产业链及观察股</b> 量子通信设备、量子计算整机；商业化项目未取得。<br>量子科技 BK0710 · 板块</p></details><details><summary>同口径资金轨迹 · 各概念分别看</summary><p>每日累计重置；跨日收盘净额只作对照，不相减冒充盘中新增资金。</p><p class="ct-flow"><b>量子科技</b> · 东财大小单主力口径 / BK0710 / 亿元<br>12-09 14:59 +38.45</p><p class="ct-flow"><b>量子科技</b> · 东财 / BK0710 / 亿元<br>12-10 15:00 -3.93</p><p class="ct-flow"><b>量子科技</b> · eastmoney_bkzj / BK0710 / 元<br>12-11 11:29 -2198657024.00</p><p class="ct-flow"><b>量子科技</b> · 东方财富bkzj / BK0710 / 亿元<br>12-11 15:00 -25.34 → 12-14 11:29 -7.73 → 12-16 15:00 -2.28</p></details><details><summary>盘前—午盘—收盘追踪记录 · 9 条</summary><table><tr><th>时段</th><th>当时证据与变化</th><th>判定</th></tr><tr><td>2026-12-09 收盘</td><td>本条为本轮首次知悉并登记，不替换原有 5 条关注池。事实：量子科技 105/111 只：等权 +1.59%、中位 +0.40%、上涨占比 52.4%，是 268 个概念板块中唯一成分中位站上 +0.4% 的板块；资金端 +38.45 亿元，全天单边流入、午后加速，午后增量 +25.63 亿元，是当日净流入最大的概念板块。但集中度必须扣减：板块内最强股飞天诚信 300386 收 14.12 元、+19.97%，同时是 16 个通达信概念板块的第一强股，其中量子科技、电子身份证、数字货币、跨境支付CIPS、信息安全、操作系统、MCU芯片 七块属数字安全与支付方向，属单票跨板块溢出。剔除它后量子科技 104 只等权 +1.42%、中位 +0.32%、上涨占比 51.9%，仍为正但强度明显下降。产业端本轮未取得量子通信/量子计算的订单或政策原文，只有板块价格与供应商主力净额。因此登记为分歧，不认定主线启动。</td><td>部分支持</td></tr><tr><td>2026-12-10 收盘</td><td>三条验收两成一败：① 量子科技 BK0710 全天净额为 −3.93 亿元（09:40 −1.6、10:00 −8.4、11:30 −0.2、15:00 −3.93），未过 +10 亿元的正向门槛且由昨日 +38.45 亿转为流出；② 剔除最强股盛邦安全后中位仍 +0.66%、上涨占比 66.3%，扩散成立；③ 板内涨停由 12-09 的 12 家降到 5 家（东信和平、恒宝股份、电子城、设计总院、盛邦安全），高度收缩。资金与高度同时退，扩散靠价格撑着。</td><td>部分支持</td></tr><tr><td>2026-12-11 盘前</td><td>本轮为 12-11 盘前。12-10 收盘：BK0710 全天净额 −3.93 亿（由 12-09 的 +38.45 亿转为流出），但剔除最强股后中位仍 +0.66%、占比 66.3%；板内涨停由 12-09 的 12 家降到 5 家（东信和平、恒宝股份、电子城、设计总院、盛邦安全），高度在收缩。今日无新增证据，资金与高度同时退的问题仍未解决。</td><td>待验证</td></tr><tr><td>2026-12-11 午盘</td><td>BK0710 净额 -21.99 亿（12-10 为 -3.93 亿），连续第二日为负且负值扩大到 5.6 倍，触发 12-10 预设条款「若今日仍为负则本线降级，不再给主线资格」。板内涨停家数与成分中位本轮未取得，故只提交降级提案、不改正式阶段。</td><td>不支持</td></tr><tr><td>2026-12-11 收盘</td><td>量子科技 111 只等权 −1.13%／中位 −1.60%／占比 21.9%，东财量子科技 −25.34 亿元；板内最强股长虹美菱属家电，不构成量子方向的产业承接。12-09 登记的「板内涨停不低于 8 家、中位不跌回零轴」两项今日均不成立，扩散度从过半降到约两成。</td><td>不支持</td></tr><tr><td>2026-12-14 盘前</td><td>盘前无新增盘中证据。12-11 板内最强股长虹美菱属家电，不构成量子方向的产业承接；12-09 登记的“涨停不低于 8 家、中位不跌回零轴”两项均未兑现。</td><td>待验证</td></tr><tr><td>2026-12-14 午盘</td><td>东财量子科技 BK0710 −7.73 亿（11:29），较 12-11 的 −25.34 亿明显收窄但仍为负；金融界 11:33 午评记「量子科技板块震荡调整」。资金有一半回流、价格没有跟上，属分歧而非修复。</td><td>待确认</td></tr><tr><td>2026-12-14 收盘</td><td>量子科技 105 只：等权 −0.85、中位 −0.44、上涨占比 41.9%；东财量子科技净额 −5.56 亿；格尔软件跌停、兴图新科与吉大正元下挫（财联社收评）。</td><td>不支持</td></tr><tr><td>2026-12-16 收盘</td><td>东财 15:00：量子科技 BK0710 −2.28 亿，由 11:30 的 +0.19 亿转为净流出，无价格广度证据。</td><td>待确认</td></tr></table><p>显示最近12条；完整记录保存在共用档案。本库首次登记：2026-12-09T17:06:12；所述事件日期不等于首次登记日期。</p></details><details><summary>本轮核对依据</summary><div class="ct-evidence"><p><b>东财板块资金 15:00 收盘采样（576 个板块）</b><br>boards[BKxxxx]=[name, net(元)]；observed / exchange_clock<br>observed 2026-12-16T15:00:01.367781+08:00、exchange_clock 20261216145900；数值换算亿元；正净额 197/576。</p></div></details></article><article class="ct-card" data-topic="consumer-spending"><h3>内需消费（新零售·预制菜·白酒·旅游·免税）</h3><span class="ct-badge">本轮：不支持</span><span class="ct-badge">价格：不支持</span><span class="ct-badge">资金：不支持</span><span class="ct-badge">产业：待确认</span><p><b>更新影响</b> L2</p><p><b>生命周期</b> 退潮　<b>共识</b> 待确认</p><p><b>当前变化</b> 东财 11:30 → 15:00：新零售 −10.55 → −13.65 亿、白酒 −13.49 → −13.92 亿、预制菜概念 −6.09 → −7.12 亿、零售概念 −6.43 → −6.45 亿、旅游酒店 −4.97 → −5.97 亿、免税 −3.30 → −2.82 亿，全链为负且多数扩大。关注池西安饮食收盘 8.97（−10.03%）全天封跌停、成交 4.40 亿；会稽山收盘 23.96（−5.37%），从跌停价 22.80 修复但未收复昨收。</p><p><b>下一次验证</b> 2026-12-17 09:40 看新零售净额能否回到 0 以上、西安饮食是否打开跌停。</p><p class="ct-gap"><b>尚未确认</b> 板块中位与上涨占比、跌停家数未取得；无政策与销量原文；只有 3 只看样股。</p><details><summary>原始逻辑、催化与失效条件</summary><p><b>催化</b> 12-10 大消费集体走强，旅游酒店、食品饮料方向领涨（亿信收评：西安饮食 7 天 5 板、会稽山 4 连板，峨眉山A、西藏旅游 2 连板）；本轮未取得消费刺激政策原文，催化只到媒体层面。</p><p><b>原判断</b> 若消费的价格、宽度与高度三项同时成立且持续两日，才可作为新主线登记；单日普涨只算轮动。</p><p><b>支持条件</b> 12-11 同口径：消费链中位维持正值、炸板率降至 30% 以下，且西安饮食或会稽山晋级 5 板。</p><p><b>失效条件</b> 12-11 消费链中位转负且两只 4 板同时断板。</p><p><b>产业链及观察股</b> 零售渠道、旅游景区、预制菜、白酒；终端动销数据未取得。<br>西安饮食 000721 · 价格观察点；新零售 BK0825 · 板块</p></details><details><summary>同口径资金轨迹 · 各概念分别看</summary><p>每日累计重置；跨日收盘净额只作对照，不相减冒充盘中新增资金。</p><p class="ct-flow"><b>白酒</b> · 东财 / BK0896 / 亿元<br>12-10 15:00 +12.18</p><p class="ct-flow"><b>旅游概念</b> · 东财 / BK0481 / 亿元<br>12-10 15:00 +9.24</p><p class="ct-flow"><b>新零售</b> · 东财 / BK0861 / 亿元<br>12-10 15:00 +10.89</p><p class="ct-flow"><b>新零售</b> · eastmoney_bkzj / BK0825 / 元<br>12-11 11:29 +813521632.00</p><p class="ct-flow"><b>白酒</b> · eastmoney_bkzj / BK0896 / 元<br>12-11 11:29 -1284000000.00</p><p class="ct-flow"><b>新零售</b> · 东方财富bkzj / BK0825 / 亿元<br>12-11 15:00 +18.60 → 12-14 11:29 -0.84 → 12-16 15:00 -13.65</p><p class="ct-flow"><b>预制菜概念</b> · 东方财富bkzj / BK1025 / 亿元<br>12-11 15:00 +5.96 → 12-14 11:29 +4.57 → 12-16 15:00 -7.12</p><p class="ct-flow"><b>粮食概念</b> · 东方财富bkzj / BK1086 / 亿元<br>12-11 15:00 +4.97</p><p class="ct-flow"><b>白酒</b> · 东方财富bkzj / BK0896 / 亿元<br>12-11 15:00 -11.40 → 12-16 15:00 -13.92</p><p class="ct-flow"><b>新零售</b> · 板块资金雷达880 / 880572 / 亿元<br>12-11 15:00 +22.67</p><p class="ct-flow"><b>芯片（对照）</b> · 板块资金雷达880 / 880952 / 亿元<br>12-11 15:00 -129.37</p></details><details><summary>盘前—午盘—收盘追踪记录 · 8 条</summary><table><tr><th>时段</th><th>当时证据与变化</th><th>判定</th></tr><tr><td>2026-12-10 收盘</td><td>本条为本轮首次知悉并登记，不替换原有 6 条关注池。价格：白酒概念 49/51 只等权 +3.27%、中位 +2.71%、上涨占比 93.9%、gap +0.56；免税 49/49 +3.13%／+2.79%／95.9%；预制菜 106/110 +2.99%／+2.70%／98.1%；旅游 148/150 +2.85%／+2.26%／93.2%；新零售 322/331 +2.76%／+2.57%／93.5%——五项 gap 全部 ≤0.59，宽度不是单票拉的。资金：白酒 +12.18 亿、新零售 +10.89 亿、旅游 +9.24 亿、免税 +5.17 亿元，全天稳定为正、无午后加速，规模只有半导体的十分之一。高度：西安饮食 4 板（首封 09:31、零开板）、会稽山 4 板（14:47 尾盘封），涨停池行业第一为旅游及景区 6 只。</td><td>部分支持</td></tr><tr><td>2026-12-11 盘前</td><td>本轮为 12-11 盘前，尚无今日价格与资金。基线是 12-10 收盘：白酒等权 +3.27%、免税 +3.13%、预制菜 +2.99%、旅游 +2.85%、新零售 +2.76%，占比 93%—98%、gap ≤0.59；资金白酒 +12.18 亿、新零售 +10.89 亿、旅游 +9.24 亿。今日新增变量是隔夜美股跌约 3%，消费的防御属性与外部杀估值方向相反，开盘后要看它是承接还是被一起卖出。</td><td>待验证</td></tr><tr><td>2026-12-11 午盘</td><td>11:30 只兑现为细分内需，不是全链。资金：新零售 BK0825 +8.14 亿（567 块首位）、乳业 +5.01、粮食 +4.64、农药兽药 +4.19、预制菜 +2.99；而昨日领涨的白酒 -12.84（12-10 为 +12.18）、旅游概念 -3.94（12-10 +9.24）、免税 -1.27 全部转流出。宽度：新零售 327 只中位 +0.36%、上涨占比 56.3%（差 60% 门槛 3.7 点），种业 13 只 +1.54%/100%，水产品 12 只 +1.44%/58.3%，旅游概念 149 只 -0.60%/34.9%。高度：西安饮食 5 板、峨眉山Ａ 3 板，炸板率 26.9%（12-10 为 33.7%）。</td><td>部分支持</td></tr><tr><td>2026-12-11 收盘</td><td>本轮价格换成低价载体：白酒 −0.26%／中位 −0.50%／占比 46.9%（昨日 +3.27%／93.9%），接力的是粮食 +1.88%／+1.91%／86.0%、预制菜 +2.07%／+1.91%／85.8%、新零售 +1.86%／+1.72%／78.8%、免税 +2.10%／+0.95%／71.4%。资金同步但规模小：新零售 +18.60 亿、预制菜 +5.96、粮食 +4.97、白酒 −11.40（东财 15:00）。高度上西安饮食 5 板一字未开板、会稽山断板，2 板以上 15 只，炸板率 20.8% 较昨日 33.7% 回落。</td><td>部分支持</td></tr><tr><td>2026-12-14 盘前</td><td>盘前无新增盘中证据。以 12-11 收盘为基线：新零售 +22.67 亿、剔除头名 +17.01 亿、前五占 77.9%；粮食中位 +1.91%、新零售 +1.72%、白酒 −0.50%。周末政策只有方向、没有额度。</td><td>待验证</td></tr><tr><td>2026-12-14 午盘</td><td>4 板已出现（峨眉山Ａ，旅游及景区，封单 1.85 亿；另有华新精科 4 板属电机，不算内需）；但载体扩散不足：880572 中位 +0.12%、上涨占比 51.2%、涨停 4，较 12-11 的 +1.72% 明显退坡；东财新零售 BK0825 −0.84 亿转负。价格上跟涨、资金上不再承接，属于「高度在、广度退」。</td><td>部分支持</td></tr><tr><td>2026-12-14 收盘</td><td>新零售 322 只：中位 +0.36、占比 56.8%（午盘 +0.12／51.2）；预制菜 +0.47／60.4；旅游 +0.28／54.1；免税 −0.22／53.1。东财新零售净额 −4.01 亿，由正转负；4 板缺位，最高为西安饮食 6 板（酒店餐饮，不属零售载体）。</td><td>不支持</td></tr><tr><td>2026-12-16 收盘</td><td>东财 11:30 → 15:00：新零售 −10.55 → −13.65 亿、白酒 −13.49 → −13.92 亿、预制菜概念 −6.09 → −7.12 亿、零售概念 −6.43 → −6.45 亿、旅游酒店 −4.97 → −5.97 亿、免税 −3.30 → −2.82 亿，全链为负且多数扩大。关注池西安饮食收盘 8.97（−10.03%）全天封跌停、成交 4.40 亿；会稽山收盘 23.96（−5.37%），从跌停价 22.80 修复但未收复昨收。</td><td>不支持</td></tr></table><p>显示最近12条；完整记录保存在共用档案。本库首次登记：2026-12-10T19:06:53；所述事件日期不等于首次登记日期。</p></details><details><summary>本轮核对依据</summary><div class="ct-evidence"><p><b>东财板块资金 15:00 收盘采样（576 个板块）</b><br>boards[BKxxxx]=[name, net(元)]；observed / exchange_clock<br>observed 2026-12-16T15:00:01.367781+08:00、exchange_clock 20261216145900；数值换算亿元；正净额 197/576。</p><p><b>000721 西安饮食 12-16 分钟序列（241 根）</b><br>items[].time/open/close/high/low/amount<br>status=available、rows=241、retrieval_started 15:00:06；15:00 close 8.97；全天 high 9.93（09:31）、low 8.97（09:34）；amount 合计 4.40 亿。</p><p><b>601579 会稽山 12-16 分钟序列（241 根）</b><br>items[].time/open/close/high/low/amount<br>status=available、rows=241、retrieval_started 15:00:09；15:00 close 23.96；09:30 低 22.80（跌停价）、09:55 高 24.29；amount 合计 15.44 亿。</p></div></details></article><article class="ct-card" data-topic="optical-cpo-infrastructure"><h3>光通信与 CPO（通信技术·5G·光模块·光纤）</h3><span class="ct-badge">本轮：部分支持</span><span class="ct-badge">价格：部分支持</span><span class="ct-badge">资金：支持</span><span class="ct-badge">产业：待确认</span><p><b>更新影响</b> L2</p><p><b>生命周期</b> 加强·待验证　<b>共识</b> 待确认</p><p><b>当前变化</b> 东财 11:30 → 13:00 → 14:00 → 15:00：通信技术 +82.37 → +82.28 → +96.18 → +103.34 亿、CPO +76.74 → +76.73 → +85.66 → +92.34 亿、5G +72.15 → +72.06 → +85.49 → +95.13 亿、光通信模块 +72.11 → +72.12 → +85.48 → +92.98 亿、光纤 +48.69 → +62.49 亿；09:40 五块均为净流出（−12.98 / −7.70 / −12.67 / −11.09 亿）。价格侧创业板指收 2359.21（+1.29%）但低于午盘 2373.74 与日内高点 2391.05，上证收 −0.15%。资金全天单边加强，价格未同步确认。</p><p><b>下一次验证</b> 2026-12-17 09:40—10:00 看通信技术 ≥+50 亿、CPO ≥+45 亿是否维持为正并出现扩散；11:30 复核。</p><p class="ct-gap"><b>尚未确认</b> 板块中位与上涨占比、涨停结构未取得（market_board 15:00 为空）；雷达收盘日榜未生成，波段净额/名次/进攻撤离天数缺失；无资讯原文。</p><details><summary>原始逻辑、催化与失效条件</summary><p><b>催化</b> 本轮未做事后资讯检索，无公告、订单或外盘原文；资金证据来自 09:40—15:00 东财 bkzj 采样。</p><p><b>原判断</b> 资金在硬件链上集中回补，可能成为新的主线方向。</p><p><b>支持条件</b> 通信技术、CPO概念、光通信模块净额维持为正且不衰减，并出现板块中位为正、上涨占比 ≥50% 的扩散证据。</p><p><b>失效条件</b> 两块以上净额转负，或上证跌破 3606.47（今日低点）。</p><p><b>产业链及观察股</b> 光模块、光芯片、光纤光缆、通信设备为直接环节；订单与产能数据未取得。<br>通信技术 BK1650 · 板块；CPO概念 BK1128 · 板块；创业板指 399006 · 价格锚</p></details><details><summary>同口径资金轨迹 · 各概念分别看</summary><p>每日累计重置；跨日收盘净额只作对照，不相减冒充盘中新增资金。</p><p class="ct-flow"><b>通信技术</b> · 东方财富bkzj / BK1650 / 亿元<br>12-16 15:00 +103.34</p><p class="ct-flow"><b>CPO概念</b> · 东方财富bkzj / BK1128 / 亿元<br>12-16 15:00 +92.34</p><p class="ct-flow"><b>光通信模块</b> · 东方财富bkzj / BK1136 / 亿元<br>12-16 15:00 +92.98</p></details><details><summary>盘前—午盘—收盘追踪记录 · 1 条</summary><table><tr><th>时段</th><th>当时证据与变化</th><th>判定</th></tr><tr><td>2026-12-16 收盘</td><td>东财 11:30 → 13:00 → 14:00 → 15:00：通信技术 +82.37 → +82.28 → +96.18 → +103.34 亿、CPO +76.74 → +76.73 → +85.66 → +92.34 亿、5G +72.15 → +72.06 → +85.49 → +95.13 亿、光通信模块 +72.11 → +72.12 → +85.48 → +92.98 亿、光纤 +48.69 → +62.49 亿；09:40 五块均为净流出（−12.98 / −7.70 / −12.67 / −11.09 亿）。价格侧创业板指收 2359.21（+1.29%）但低于午盘 2373.74 与日内高点 2391.05，上证收 −0.15%。资金全天单边加强，价格未同步确认。</td><td>部分支持</td></tr></table><p>显示最近12条；完整记录保存在共用档案。本库首次登记：2026-12-17T00:23:31；所述事件日期不等于首次登记日期。</p></details><details><summary>本轮核对依据</summary><div class="ct-evidence"><p><b>东财板块资金 15:00 收盘采样（576 个板块）</b><br>boards[BKxxxx]=[name, net(元)]；observed / exchange_clock<br>observed 2026-12-16T15:00:01.367781+08:00、exchange_clock 20261216145900；数值换算亿元；正净额 197/576。</p><p><b>东财板块资金 14:00 采样</b><br>boards[BKxxxx]=[name, net(元)]<br>observed 2026-12-16T14:00:01.462739+08:00；通信技术 +96.18 亿、半导体概念 +8.38 亿、正净额 203/576。</p><p><b>东财板块资金 13:00 采样</b><br>boards[BKxxxx]=[name, net(元)]<br>observed 2026-12-16T13:00:01.607123+08:00；通信技术 +82.28 亿、CPO +76.73 亿、正净额 216/576。</p><p><b>指数收盘快照（rt_idx_k broad_index_quote）</b><br>items[ts_code=000001.SH/399001.SZ/399006.SZ/399317.SZ/000985.SH].close/pre_close/high/low/amount<br>retrieved_at 2026-12-16T15:00:36，trade_time 15:00:03—15:00:06；上证 3622.139/pre 3627.5643、深成指 10806.192/pre 10771.8685、创业板 2359.213/pre 2329.1586、国证A指 5871.346/pre 5875.424、中证全指 4988.843/pre 4993.069。</p><p><b>午盘扫描 12-16 输入稿（11:30 基准判断）</b><br>kind=midday; market_cutoff=2026-12-16T11:30:00+08:00; overview.thesis; metrics; concept_updates; strategy_answers.next<br>market_cutoff=11:30；记录 11:30 指数 3631.87/10864.15/2373.74、板块资金 11:30 采样（通信技术 +82.37 亿等）、09:40 基线与企业升级/失效条件；用于对照验收。</p><p><b>market_board 15:00 收盘快照（breadth/distribution/amount/limits 为空）</b><br>date; clock; breadth.points; distribution; amount.current_total; limits; gaps[]<br>date=2026-12-16、clock=15:00、retrieved_at=15:00:37；breadth.points/distribution/limits 为空、amount.current_total 为 null；同时用于核对雷达日榜缺口。</p></div></details></article><article class="ct-card" data-topic="robot-execution"><h3>机器人执行件（人形机器人·减速器·执行器）</h3><span class="ct-badge">本轮：部分支持</span><span class="ct-badge">价格：待确认</span><span class="ct-badge">资金：支持</span><span class="ct-badge">产业：待确认</span><p><b>更新影响</b> L2</p><p><b>生命周期</b> 延续验证　<b>共识</b> 待确认</p><p><b>当前变化</b> 东财 11:30 → 14:00 → 15:00：机器人概念 +25.63 → +39.23 → +44.16 亿、人形机器人 +20.80 → +31.07 → +37.81 亿、机器人执行器 +12.14 → +23.01 → +26.16 亿、减速器 +8.90 → +11.41 → +11.71 亿；09:40 机器人概念 +7.58 亿。四块全天同向扩大，是收盘时第二个明确的正向集中区。板块价格与上涨占比未取得。</p><p><b>下一次验证</b> 2026-12-17 09:40—10:00 看四块是否仍全为正并出现板块中位为正。</p><p class="ct-gap"><b>尚未确认</b> 无板块中位与上涨占比，无个股主力净额；无订单原文；雷达收盘日榜缺失。</p><details><summary>原始逻辑、催化与失效条件</summary><p><b>催化</b> 无新增公告；本轮无资讯检索。</p><p><b>原判断</b> 12-15 人形机器人 +41.76 亿居首，视为启动·待验证。</p><p><b>支持条件</b> 机器人概念、人形机器人、机器人执行器净额同向为正，并出现板块中位与上涨占比为正的扩散证据。</p><p><b>失效条件</b> 人形机器人或机器人执行器净额转负。</p><p><b>产业链及观察股</b> 执行器、减速器、丝杠为直接环节；无订单原文。<br>人形机器人 BK1184 · 板块；机器人执行器 BK1145 · 板块</p></details><details><summary>同口径资金轨迹 · 各概念分别看</summary><p>每日累计重置；跨日收盘净额只作对照，不相减冒充盘中新增资金。</p><p class="ct-flow"><b>机器人概念</b> · 东方财富bkzj / BK1090 / 亿元<br>12-16 15:00 +44.16</p><p class="ct-flow"><b>人形机器人</b> · 东方财富bkzj / BK1184 / 亿元<br>12-16 15:00 +37.81</p><p class="ct-flow"><b>机器人执行器</b> · 东方财富bkzj / BK1145 / 亿元<br>12-16 15:00 +26.16</p></details><details><summary>盘前—午盘—收盘追踪记录 · 1 条</summary><table><tr><th>时段</th><th>当时证据与变化</th><th>判定</th></tr><tr><td>2026-12-16 收盘</td><td>东财 11:30 → 14:00 → 15:00：机器人概念 +25.63 → +39.23 → +44.16 亿、人形机器人 +20.80 → +31.07 → +37.81 亿、机器人执行器 +12.14 → +23.01 → +26.16 亿、减速器 +8.90 → +11.41 → +11.71 亿；09:40 机器人概念 +7.58 亿。四块全天同向扩大，是收盘时第二个明确的正向集中区。板块价格与上涨占比未取得。</td><td>部分支持</td></tr></table><p>显示最近12条；完整记录保存在共用档案。本库首次登记：2026-12-17T00:23:31；所述事件日期不等于首次登记日期。</p></details><details><summary>本轮核对依据</summary><div class="ct-evidence"><p><b>东财板块资金 15:00 收盘采样（576 个板块）</b><br>boards[BKxxxx]=[name, net(元)]；observed / exchange_clock<br>observed 2026-12-16T15:00:01.367781+08:00、exchange_clock 20261216145900；数值换算亿元；正净额 197/576。</p><p><b>东财板块资金 14:00 采样</b><br>boards[BKxxxx]=[name, net(元)]<br>observed 2026-12-16T14:00:01.462739+08:00；通信技术 +96.18 亿、半导体概念 +8.38 亿、正净额 203/576。</p><p><b>午盘扫描 12-16 输入稿（11:30 基准判断）</b><br>kind=midday; market_cutoff=2026-12-16T11:30:00+08:00; overview.thesis; metrics; concept_updates; strategy_answers.next<br>market_cutoff=11:30；记录 11:30 指数 3631.87/10864.15/2373.74、板块资金 11:30 采样（通信技术 +82.37 亿等）、09:40 基线与企业升级/失效条件；用于对照验收。</p><p><b>market_board 15:00 收盘快照（breadth/distribution/amount/limits 为空）</b><br>date; clock; breadth.points; distribution; amount.current_total; limits; gaps[]<br>date=2026-12-16、clock=15:00、retrieved_at=15:00:37；breadth.points/distribution/limits 为空、amount.current_total 为 null；同时用于核对雷达日榜缺口。</p></div></details></article></div></section></main><script type="application/json" id="approved-evidence">[{"id": "S1", "title": "指数收盘快照（rt_idx_k broad_index_quote）", "locator": "items[ts_code=000001.SH/399001.SZ/399006.SZ/399317.SZ/000985.SH].close/pre_close/high/low/amount", "verification": "retrieved_at 2026-12-16T15:00:36，trade_time 15:00:03—15:00:06；上证 3622.139/pre 3627.5643、深成指 10806.192/pre 10771.8685、创业板 2359.213/pre 2329.1586、国证A指 5871.346/pre 5875.424、中证全指 4988.843/pre 4993.069。"}, {"id": "S2", "title": "上证指数 12-16 1 分钟序列（241 根）", "locator": "items[].time/open/close/high/low/amount", "verification": "status=available、rows=241、retrieval_started 15:00:16；首行 15:00:00 close 3622.139，末行 09:30。"}, {"id": "S3", "title": "深证成指 12-16 1 分钟序列（241 根）", "locator": "items[].time/close", "verification": "status=available、rows=241；15:00:00 close 10806.1919。"}, {"id": "S4", "title": "创业板指 12-16 1 分钟序列（241 根）", "locator": "items[].time/close/high", "verification": "status=available、rows=241；15:00:00 close 2359.2126；rt_idx_k high 2391.049。"}, {"id": "S5", "title": "国证A指 12-16 1 分钟序列（241 根）", "locator": "items[].time/close", "verification": "status=available、rows=241；15:00:00 close 5871.3458。"}, {"id": "S6", "title": "东财板块资金 15:00 收盘采样（576 个板块）", "locator": "boards[BKxxxx]=[name, net(元)]；observed / exchange_clock", "verification": "observed 2026-12-16T15:00:01.367781+08:00、exchange_clock 20261216145900；数值换算亿元；正净额 197/576。"}, {"id": "S7", "title": "东财板块资金 14:00 采样", "locator": "boards[BKxxxx]=[name, net(元)]", "verification": "observed 2026-12-16T14:00:01.462739+08:00；通信技术 +96.18 亿、半导体概念 +8.38 亿、正净额 203/576。"}, {"id": "S8", "title": "东财板块资金 13:00 采样", "locator": "boards[BKxxxx]=[name, net(元)]", "verification": "observed 2026-12-16T13:00:01.607123+08:00；通信技术 +82.28 亿、CPO +76.73 亿、正净额 216/576。"}, {"id": "S9", "title": "收盘采集回执 close capture", "locator": "status; completed_at; focus.codes; raw_files[]; gaps; market_board.gaps[]", "verification": "stage=close、target_clock=15:00、started_at 15:00:06、completed_at 15:03:54、status=captured、gaps 空；focus.codes 为 000721.SZ/601579.SH/002268.SZ；内嵌 market_board.gaps 列出指数分时、成交额曲线、涨跌分布、股指期货等字段级缺口。"}, {"id": "S10", "title": "000721 西安饮食 12-16 分钟序列（241 根）", "locator": "items[].time/open/close/high/low/amount", "verification": "status=available、rows=241、retrieval_started 15:00:06；15:00 close 8.97；全天 high 9.93（09:31）、low 8.97（09:34）；amount 合计 4.40 亿。"}, {"id": "S11", "title": "601579 会稽山 12-16 分钟序列（241 根）", "locator": "items[].time/open/close/high/low/amount", "verification": "status=available、rows=241、retrieval_started 15:00:09；15:00 close 23.96；09:30 低 22.80（跌停价）、09:55 高 24.29；amount 合计 15.44 亿。"}, {"id": "S12", "title": "002268 电科网安 12-16 分钟序列（241 根）", "locator": "items[].time/open/close/high/low/amount", "verification": "status=available、rows=241、retrieval_started 15:00:13；15:00 close 23.47；09:38 低 21.36、13:51 高 23.93；amount 合计 39.29 亿。"}, {"id": "S13", "title": "午盘扫描 12-16 输入稿（11:30 基准判断）", "locator": "kind=midday; market_cutoff=2026-12-16T11:30:00+08:00; overview.thesis; metrics; concept_updates; strategy_answers.next", "verification": "market_cutoff=11:30；记录 11:30 指数 3631.87/10864.15/2373.74、板块资金 11:30 采样（通信技术 +82.37 亿等）、09:40 基线与企业升级/失效条件；用于对照验收。"}, {"id": "S14", "title": "主线追踪库午盘事件快照（slot=midday）", "locator": "events[].topic_id; payload.stage/hypothesis/confirm/invalidate/chain/leaders", "verification": "report_date=2026-12-16、slot=midday、market_cutoff=11:30；含 9 个活跃 topic_id 的午盘 payload，用于本轮 concept_updates 的假设、确认与失效条件原文。"}, {"id": "S15", "title": "market_board 15:00 收盘快照（breadth/distribution/amount/limits 为空）", "locator": "date; clock; breadth.points; distribution; amount.current_total; limits; gaps[]", "verification": "date=2026-12-16、clock=15:00、retrieved_at=15:00:37；breadth.points/distribution/limits 为空、amount.current_total 为 null；同时用于核对雷达日榜缺口。"}, {"id": "S16", "title": "12-15 收盘技术参考（MA20）", "locator": "indices[].name/close/ma20", "verification": "date=2026-12-15；上证 ma20 3602.09、深成指 10667.52、创业板 2337.85，仅用于位置判断。"}, {"id": "MarketBoard", "title": "市场看板：全A情绪、股指期货基差与同屏量价", "locator": "plots/full_a/limits/basis/readings；inputs为不可变证据", "verification": "同时间期现配对、同合约昨日基差、全A日线与沪深范围分列；分钟价不冒充最终结算价"}, {"id": "TushareIntraday1500", "title": "Tushare竞价与闭合分钟核验", "locator": "auction为当日竞价定盘；focus为指定股票与基准指数的截至时点闭合分钟。sources保留原始文件及真实采集时间。", "verification": "已核对取数知悉时间、交易日、标的及分钟截止；缺失不填零"}, {"id": "ConceptTracker", "title": "跨时段主线追踪 · 本轮冻结版本", "locator": "events按topic_id、slot、market_cutoff逐项定位；pending_ids为本轮待登记记录", "verification": "仅追加记录；价格/资金/产业分别核验；历史后补不作预测命中；阶段及共识由证据支持，不自动按涨停数升级。"}]</script><dialog id="approved-evidence-dialog"><button type="button">关闭</button><h3></h3><p></p></dialog><script>document.addEventListener("click",function(e){const a=e.target.closest("a");if(!a||!(a.getAttribute("href")||"").startsWith("#source-"))return;const row=JSON.parse(document.getElementById("approved-evidence").textContent).find(r=>r.id===a.hash.slice(8));if(!row)return;e.preventDefault();const box=document.getElementById("approved-evidence-dialog");box.querySelector("h3").textContent=row.title;box.querySelector("p").textContent=row.locator+"；"+row.verification;box.showModal();});document.querySelector("#approved-evidence-dialog button").onclick=()=>document.getElementById("approved-evidence-dialog").close();</script><style>
+.recap{font:14px/1.65 system-ui,'Microsoft YaHei',sans-serif;background:var(--oc-panel,#1e2830);color:var(--oc-text,#dce7ee);border:1px solid var(--oc-line,#34434e);border-radius:12px;padding:18px 20px;margin:14px auto 24px;max-width:1300px;text-align:left}
+.recap strong{font-size:17px;color:inherit}.recap small,.recap summary{color:var(--oc-muted,#9ab0bf);font-size:12px}.recap summary{cursor:pointer}.recap-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}.recap-grid div{background:var(--oc-input,#293640);padding:12px;border-radius:8px}.recap-grid b{display:block;font:600 21px/1.6 ui-monospace,monospace;color:inherit}.recap .pos{color:var(--oc-up,#ed6376)}.recap .neg{color:var(--oc-down,#37ba91)}.recap-strip{height:6px;border-radius:5px;overflow:hidden;display:flex;background:#81909a;margin:10px 0}.recap details{border-top:1px solid var(--oc-line,#34434e);padding-top:10px;margin-top:12px}.recap p{color:inherit;margin:7px 0;font-size:14px}
+@media(max-width:720px){.recap{padding:12px}.recap-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.recap-grid b{font-size:17px}}
+</style><section class="recap"><strong>收盘复盘</strong>　<small>2026-12-16　盘后补充</small>
+    <div class="recap-grid"><div><small>上涨占比</small><b class="neg">27.13%</b><small>5,576 只有效样本</small></div><div><small>涨跌幅中位数</small><b class="neg">-0.84%</b><small>全 A · 含北交所</small></div><div><small>成交额 · 亿元</small><b class="">14,108</b><small>较昨 +3.70%</small></div><div><small>One-AMV · 独立估算</small><b class="neg">-0.95%</b><small>沪深共同池 5,217 只</small></div></div>
+    <span class="pos">上涨 1,513</span>　平盘 119　<span class="neg">下跌 3,944</span>
+    <div class="recap-strip"><i style="width:27.134146341463413%;background:var(--oc-up,#ed6376)"></i><i style="margin-left:auto;width:70.73170731707317%;background:var(--oc-down,#37ba91)"></i></div><p>涨停 32　跌停 25　炸板 21　炸板率 39.62%　首板 27　连板 5　最高 3 板</p><p>成交额较前一日增加，下跌家数占优。次日核对上涨占比能否超过一半，再看活跃度与价格是否同向。</p>
+    <details><summary>交易模式复核与数据口径</summary>
+    <p>择时　记录指数与活跃度方向、计划仓位及风险预算。核对主线是多数成分股上涨，还是少数个股拉动。</p>
+    <p>入场　记录 B1、B2、B3 或单针下30 的确认时间、关键 K 和反对证据。退出时对照 S1、放飞或止损条件，写下实际执行偏差。</p>
+    <small>市场看板 19:21 · 活跃度 21:25。全 A 包括北交所，停牌等无日线标的不计。炸板率按炸板数除以涨停与炸板之和。此处为盘后核对，原稿缺口按当时可得信息保留。</small></details></section></body></html>
