@@ -1,9 +1,20 @@
 {
-  "last_updated": "2026-12-16T00:52:38",
-  "total": 542,
-  "daily_count": 453,
+  "last_updated": "2026-12-16T09:27:57",
+  "total": 543,
+  "daily_count": 454,
   "industry_count": 89,
   "reports": [
+    {
+      "relative_path": "reports/2026-12-16/竞价快报.html",
+      "id": "2026-12-16-竞价快报",
+      "display_date": "12月16日",
+      "title": "竞价快报",
+      "category": "日常复盘",
+      "type": "daily",
+      "quality": "degraded",
+      "size_kb": 156.6,
+      "date": "2026-12-16"
+    },
     {
       "relative_path": "reports/2026-12-15/竞价快报.html",
       "id": "2026-12-15-竞价快报",
@@ -2354,6 +2365,7 @@
       "title": "盘前简报",
       "category": "日常复盘",
       "type": "daily",
+      "quality": "complete",
       "size_kb": 12.0,
       "date": "2026-11-16"
     },
@@ -2430,6 +2442,7 @@
       "title": "深度复盘",
       "category": "日常复盘",
       "type": "daily",
+      "quality": "complete",
       "size_kb": 19.5,
       "date": "2026-11-15"
     },
@@ -2440,6 +2453,7 @@
       "title": "周度盘前",
       "category": "日常复盘",
       "type": "daily",
+      "quality": "complete",
       "size_kb": 10.4,
       "date": "2026-11-15"
     },
@@ -2450,6 +2464,7 @@
       "title": "研报巡逻",
       "category": "日常复盘",
       "type": "daily",
+      "quality": "complete",
       "size_kb": 16.2,
       "date": "2026-11-13"
     },
@@ -2471,6 +2486,7 @@
       "title": "深度复盘",
       "category": "日常复盘",
       "type": "daily",
+      "quality": "complete",
       "size_kb": 18.1,
       "date": "2026-11-13"
     },
@@ -2481,6 +2497,7 @@
       "title": "收盘总结",
       "category": "日常复盘",
       "type": "daily",
+      "quality": "complete",
       "size_kb": 35.8,
       "date": "2026-11-13"
     },
@@ -2513,6 +2530,7 @@
       "title": "研报巡逻",
       "category": "日常复盘",
       "type": "daily",
+      "quality": "complete",
       "size_kb": 16.2,
       "date": "2026-11-12"
     },
@@ -2523,6 +2541,7 @@
       "title": "深度复盘",
       "category": "日常复盘",
       "type": "daily",
+      "quality": "complete",
       "size_kb": 19.5,
       "date": "2026-11-12"
     },
@@ -2533,6 +2552,7 @@
       "title": "收盘总结",
       "category": "日常复盘",
       "type": "daily",
+      "quality": "complete",
       "size_kb": 17.7,
       "date": "2026-11-12"
     },
@@ -2543,6 +2563,7 @@
       "title": "研报巡逻",
       "category": "日常复盘",
       "type": "daily",
+      "quality": "complete",
       "size_kb": 16.8,
       "date": "2026-11-11"
     },
@@ -2553,6 +2574,7 @@
       "title": "深度复盘",
       "category": "日常复盘",
       "type": "daily",
+      "quality": "complete",
       "size_kb": 18.4,
       "date": "2026-11-11"
     },
@@ -2563,6 +2585,7 @@
       "title": "研报巡逻",
       "category": "日常复盘",
       "type": "daily",
+      "quality": "complete",
       "size_kb": 22.3,
       "date": "2026-11-10"
     },
@@ -2573,6 +2596,7 @@
       "title": "深度复盘",
       "category": "日常复盘",
       "type": "daily",
+      "quality": "complete",
       "size_kb": 18.3,
       "date": "2026-11-10"
     },
@@ -2583,6 +2607,7 @@
       "title": "研报巡逻",
       "category": "日常复盘",
       "type": "daily",
+      "quality": "complete",
       "size_kb": 23.7,
       "date": "2026-11-09"
     },
@@ -2593,6 +2618,7 @@
       "title": "深度复盘",
       "category": "日常复盘",
       "type": "daily",
+      "quality": "complete",
       "size_kb": 18.1,
       "date": "2026-11-09"
     },
@@ -2603,6 +2629,7 @@
       "title": "深度复盘",
       "category": "日常复盘",
       "type": "daily",
+      "quality": "complete",
       "size_kb": 19.1,
       "date": "2026-11-08"
     },
@@ -2634,6 +2661,7 @@
       "title": "研报巡逻",
       "category": "日常复盘",
       "type": "daily",
+      "quality": "complete",
       "size_kb": 24.2,
       "date": "2026-11-05"
     },
@@ -2644,6 +2672,7 @@
       "title": "深度复盘",
       "category": "日常复盘",
       "type": "daily",
+      "quality": "complete",
       "size_kb": 18.1,
       "date": "2026-11-05"
     },
@@ -2654,6 +2683,7 @@
       "title": "研报巡逻",
       "category": "日常复盘",
       "type": "daily",
+      "quality": "complete",
       "size_kb": 20.2,
       "date": "2026-11-04"
     },
@@ -2674,6 +2704,7 @@
       "title": "收盘总结",
       "category": "日常复盘",
       "type": "daily",
+      "quality": "complete",
       "size_kb": 13.9,
       "date": "2026-11-04"
     },
@@ -2684,6 +2715,7 @@
       "title": "宏观择时日报_MTIv3_20261103",
       "category": "宏观择时",
       "type": "daily",
+      "quality": "complete",
       "size_kb": 272.3,
       "date": "2026-11-03"
     },
@@ -2694,6 +2726,7 @@
       "title": "深度复盘",
       "category": "日常复盘",
       "type": "daily",
+      "quality": "complete",
       "size_kb": 36.7,
       "date": "2026-10-30"
     },
@@ -2704,6 +2737,7 @@
       "title": "深度复盘",
       "category": "日常复盘",
       "type": "daily",
+      "quality": "complete",
       "size_kb": 37.1,
       "date": "2026-10-29"
     },
@@ -2714,6 +2748,7 @@
       "title": "宏观择时日报_MTIv3_20261029",
       "category": "宏观择时",
       "type": "daily",
+      "quality": "complete",
       "size_kb": 272.2,
       "date": "2026-10-29"
     },
@@ -2724,6 +2759,7 @@
       "title": "深度复盘",
       "category": "日常复盘",
       "type": "daily",
+      "quality": "complete",
       "size_kb": 32.5,
       "date": "2026-10-28"
     },
@@ -2745,6 +2781,7 @@
       "title": "研报巡逻",
       "category": "日常复盘",
       "type": "daily",
+      "quality": "complete",
       "size_kb": 24.9,
       "date": "2026-10-27"
     },
@@ -2786,6 +2823,7 @@
       "title": "宏观择时日报_MTIv3_20261027",
       "category": "宏观择时",
       "type": "daily",
+      "quality": "complete",
       "size_kb": 271.9,
       "date": "2026-10-27"
     },
@@ -2817,6 +2855,7 @@
       "title": "研报巡逻",
       "category": "日常复盘",
       "type": "daily",
+      "quality": "complete",
       "size_kb": 37.7,
       "date": "2026-10-26"
     },
@@ -2827,6 +2866,7 @@
       "title": "深度复盘",
       "category": "日常复盘",
       "type": "daily",
+      "quality": "complete",
       "size_kb": 35.9,
       "date": "2026-10-26"
     },
@@ -2837,6 +2877,7 @@
       "title": "收盘总结",
       "category": "日常复盘",
       "type": "daily",
+      "quality": "complete",
       "size_kb": 26.3,
       "date": "2026-10-26"
     },
@@ -2858,6 +2899,7 @@
       "title": "宏观择时日报_MTIv3_20261026",
       "category": "宏观择时",
       "type": "daily",
+      "quality": "complete",
       "size_kb": 271.9,
       "date": "2026-10-26"
     },
@@ -2868,6 +2910,7 @@
       "title": "深度复盘",
       "category": "日常复盘",
       "type": "daily",
+      "quality": "complete",
       "size_kb": 17.7,
       "date": "2026-10-25"
     },
@@ -2878,6 +2921,7 @@
       "title": "周度盘前",
       "category": "日常复盘",
       "type": "daily",
+      "quality": "complete",
       "size_kb": 16.6,
       "date": "2026-10-25"
     },
@@ -2969,6 +3013,7 @@
       "title": "宏观择时日报_MTIv3_20261023",
       "category": "宏观择时",
       "type": "daily",
+      "quality": "complete",
       "size_kb": 271.8,
       "date": "2026-10-23"
     },
