@@ -1,7 +1,7 @@
 {
-  "last_updated": "2026-12-18T22:45:36",
-  "total": 563,
-  "daily_count": 474,
+  "last_updated": "2026-12-18T23:20:10",
+  "total": 565,
+  "daily_count": 476,
   "industry_count": 89,
   "reports": [
     {
@@ -13,6 +13,18 @@
       "type": "daily",
       "quality": "complete",
       "size_kb": 182.6,
+      "date": "2026-12-18"
+    },
+    {
+      "edition": "basic",
+      "relative_path": "reports/2026-12-18/研报巡逻.html",
+      "id": "2026-12-18-研报巡逻",
+      "display_date": "12月18日",
+      "title": "研报巡逻",
+      "category": "日常复盘",
+      "type": "daily",
+      "quality": "degraded",
+      "size_kb": 1.9,
       "date": "2026-12-18"
     },
     {
@@ -35,6 +47,18 @@
       "type": "daily",
       "quality": "degraded",
       "size_kb": 178.7,
+      "date": "2026-12-18"
+    },
+    {
+      "edition": "basic",
+      "relative_path": "reports/2026-12-18/深度复盘.html",
+      "id": "2026-12-18-深度复盘",
+      "display_date": "12月18日",
+      "title": "深度复盘",
+      "category": "日常复盘",
+      "type": "daily",
+      "quality": "degraded",
+      "size_kb": 3.0,
       "date": "2026-12-18"
     },
     {
