@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-22T15:32:08",
+  "last_updated": "2026-12-22T15:36:26",
   "total": 580,
   "daily_count": 491,
   "industry_count": 89,
@@ -41,7 +41,7 @@
       "date": "2026-12-22"
     },
     {
-      "edition": "basic",
+      "edition": "full",
       "relative_path": "reports/2026-12-22/收盘总结.html",
       "id": "2026-12-22-收盘总结",
       "display_date": "12月22日",
@@ -49,7 +49,7 @@
       "category": "日常复盘",
       "type": "daily",
       "quality": "degraded",
-      "size_kb": 1.9,
+      "size_kb": 313.0,
       "date": "2026-12-22"
     },
     {
