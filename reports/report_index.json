@@ -1,7 +1,7 @@
 {
-  "last_updated": "2026-12-22T15:36:26",
-  "total": 580,
-  "daily_count": 491,
+  "last_updated": "2026-12-22T16:21:17",
+  "total": 581,
+  "daily_count": 492,
   "industry_count": 89,
   "reports": [
     {
@@ -62,6 +62,18 @@
       "type": "daily",
       "quality": "complete",
       "size_kb": 149.5,
+      "date": "2026-12-22"
+    },
+    {
+      "edition": "full",
+      "relative_path": "reports/2026-12-22/宏观择时日报_MTIv3_20261222.html",
+      "id": "2026-12-22-宏观择时日报_MTIv3_20261222",
+      "display_date": "12月22日",
+      "title": "宏观择时日报_MTIv3_20261222",
+      "category": "宏观择时",
+      "type": "daily",
+      "quality": "degraded",
+      "size_kb": 77.6,
       "date": "2026-12-22"
     },
     {
