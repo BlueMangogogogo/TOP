@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-24T00:33:45",
+  "last_updated": "2026-12-24T00:35:03",
   "total": 592,
   "daily_count": 503,
   "industry_count": 89,
@@ -53,7 +53,7 @@
       "date": "2026-12-23"
     },
     {
-      "edition": "basic",
+      "edition": "full",
       "relative_path": "reports/2026-12-23/深度复盘.html",
       "id": "2026-12-23-深度复盘",
       "display_date": "12月23日",
@@ -61,7 +61,7 @@
       "category": "日常复盘",
       "type": "daily",
       "quality": "degraded",
-      "size_kb": 2.4,
+      "size_kb": 470.3,
       "date": "2026-12-23"
     },
     {
