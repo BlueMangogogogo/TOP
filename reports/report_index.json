@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-24T14:05:47",
+  "last_updated": "2026-12-24T14:57:25",
   "total": 597,
   "daily_count": 508,
   "industry_count": 89,
@@ -36,7 +36,7 @@
       "title": "盘中异动",
       "category": "日常复盘",
       "type": "daily",
-      "quality": "degraded",
+      "quality": "complete",
       "size_kb": 323.8,
       "date": "2026-12-24"
     },
@@ -60,7 +60,7 @@
       "title": "午盘扫描",
       "category": "日常复盘",
       "type": "daily",
-      "quality": "degraded",
+      "quality": "complete",
       "size_kb": 307.0,
       "date": "2026-12-24"
     },
