@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-24T22:31:17",
+  "last_updated": "2026-12-24T22:37:22",
   "total": 600,
   "daily_count": 511,
   "industry_count": 89,
@@ -17,7 +17,7 @@
       "date": "2026-12-24"
     },
     {
-      "edition": "basic",
+      "edition": "full",
       "relative_path": "reports/2026-12-24/研报巡逻.html",
       "id": "2026-12-24-研报巡逻",
       "display_date": "12月24日",
@@ -25,7 +25,7 @@
       "category": "日常复盘",
       "type": "daily",
       "quality": "degraded",
-      "size_kb": 3.0,
+      "size_kb": 437.7,
       "date": "2026-12-24"
     },
     {
