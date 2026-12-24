@@ -1,11 +1,11 @@
 {
-  "last_updated": "2026-12-24T08:01:02",
+  "last_updated": "2026-12-24T08:07:18",
   "total": 593,
   "daily_count": 504,
   "industry_count": 89,
   "reports": [
     {
-      "edition": "basic",
+      "edition": "full",
       "relative_path": "reports/2026-12-24/盘前简报.html",
       "id": "2026-12-24-盘前简报",
       "display_date": "12月24日",
@@ -13,7 +13,7 @@
       "category": "日常复盘",
       "type": "daily",
       "quality": "degraded",
-      "size_kb": 0.9,
+      "size_kb": 342.0,
       "date": "2026-12-24"
     },
     {
