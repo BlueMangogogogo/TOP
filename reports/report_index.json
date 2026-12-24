@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-24T21:05:15",
+  "last_updated": "2026-12-24T21:15:15",
   "total": 599,
   "daily_count": 510,
   "industry_count": 89,
@@ -72,8 +72,8 @@
       "title": "宏观择时日报_MTIv3_20261224",
       "category": "宏观择时",
       "type": "daily",
-      "quality": "degraded",
-      "size_kb": 77.8,
+      "quality": "complete",
+      "size_kb": 79.0,
       "date": "2026-12-24"
     },
     {
