@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-25T21:14:47",
+  "last_updated": "2026-12-25T21:15:29",
   "total": 609,
   "daily_count": 520,
   "industry_count": 89,
@@ -48,7 +48,7 @@
       "title": "收盘总结",
       "category": "日常复盘",
       "type": "daily",
-      "quality": "degraded",
+      "quality": "complete",
       "size_kb": 468.2,
       "date": "2026-12-25"
     },
@@ -3460,12 +3460,14 @@
       "date": "2026-11-04"
     },
     {
+      "edition": "full",
       "relative_path": "reports/2026-11-04/深度复盘.html",
       "id": "2026-11-04-深度复盘",
       "display_date": "11月4日",
       "title": "深度复盘",
       "category": "日常复盘",
       "type": "daily",
+      "quality": "complete",
       "size_kb": 18.7,
       "date": "2026-11-04"
     },
@@ -3558,22 +3560,26 @@
       "date": "2026-10-27"
     },
     {
+      "edition": "full",
       "relative_path": "reports/2026-10-27/深度复盘.html",
       "id": "2026-10-27-深度复盘",
       "display_date": "10月27日",
       "title": "深度复盘",
       "category": "日常复盘",
       "type": "daily",
+      "quality": "complete",
       "size_kb": 23.1,
       "date": "2026-10-27"
     },
     {
+      "edition": "full",
       "relative_path": "reports/2026-10-27/收盘总结.html",
       "id": "2026-10-27-收盘总结",
       "display_date": "10月27日",
       "title": "收盘总结",
       "category": "日常复盘",
       "type": "daily",
+      "quality": "complete",
       "size_kb": 13.8,
       "date": "2026-10-27"
     },
@@ -3600,12 +3606,14 @@
       "date": "2026-10-27"
     },
     {
+      "edition": "full",
       "relative_path": "reports/2026-10-26/行业调研_医药CRO创新药.html",
       "id": "2026-10-26-行业调研_医药CRO创新药",
       "display_date": "10月26日",
       "title": "行业调研_医药CRO创新药",
       "category": "深度研究",
       "type": "industry",
+      "quality": "complete",
       "size_kb": 31.6,
       "date": "2026-10-26"
     },
@@ -3790,12 +3798,14 @@
       "date": "2026-10-23"
     },
     {
+      "edition": "full",
       "relative_path": "reports/2026-10-23/宏观择时周报.html",
       "id": "2026-10-23-宏观择时周报",
       "display_date": "10月23日",
       "title": "宏观择时周报",
       "category": "宏观择时",
       "type": "daily",
+      "quality": "complete",
       "size_kb": 1.1,
       "date": "2026-10-23"
     },
