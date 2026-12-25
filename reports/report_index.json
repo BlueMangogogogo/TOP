@@ -1,7 +1,7 @@
 {
-  "last_updated": "2026-12-25T21:13:21",
-  "total": 608,
-  "daily_count": 519,
+  "last_updated": "2026-12-25T21:14:47",
+  "total": 609,
+  "daily_count": 520,
   "industry_count": 89,
   "reports": [
     {
@@ -74,6 +74,18 @@
       "type": "daily",
       "quality": "complete",
       "size_kb": 79.1,
+      "date": "2026-12-25"
+    },
+    {
+      "edition": "full",
+      "relative_path": "reports/2026-12-25/宏观择时周报.html",
+      "id": "2026-12-25-宏观择时周报",
+      "display_date": "12月25日",
+      "title": "宏观择时周报",
+      "category": "宏观择时",
+      "type": "daily",
+      "quality": "degraded",
+      "size_kb": 1.1,
       "date": "2026-12-25"
     },
     {
