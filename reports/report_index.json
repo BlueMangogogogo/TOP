@@ -1,7 +1,7 @@
 {
-  "last_updated": "2026-12-28T09:27:21",
-  "total": 613,
-  "daily_count": 524,
+  "last_updated": "2026-12-28T09:41:41",
+  "total": 614,
+  "daily_count": 525,
   "industry_count": 89,
   "reports": [
     {
@@ -26,6 +26,18 @@
       "type": "daily",
       "quality": "degraded",
       "size_kb": 475.7,
+      "date": "2026-12-28"
+    },
+    {
+      "edition": "full",
+      "relative_path": "reports/2026-12-28/开盘速览.html",
+      "id": "2026-12-28-开盘速览",
+      "display_date": "12月28日",
+      "title": "开盘速览",
+      "category": "日常复盘",
+      "type": "daily",
+      "quality": "complete",
+      "size_kb": 151.3,
       "date": "2026-12-28"
     },
     {
