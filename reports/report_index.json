@@ -1,7 +1,7 @@
 {
-  "last_updated": "2027-01-01T15:33:57",
-  "total": 643,
-  "daily_count": 554,
+  "last_updated": "2027-01-01T23:04:37",
+  "total": 644,
+  "daily_count": 555,
   "industry_count": 89,
   "reports": [
     {
@@ -50,6 +50,18 @@
       "type": "daily",
       "quality": "degraded",
       "size_kb": 660.7,
+      "date": "2026-12-31"
+    },
+    {
+      "edition": "full",
+      "relative_path": "reports/2026-12-31/深度复盘.html",
+      "id": "2026-12-31-深度复盘",
+      "display_date": "12月31日",
+      "title": "深度复盘",
+      "category": "日常复盘",
+      "type": "daily",
+      "quality": "degraded",
+      "size_kb": 1024.7,
       "date": "2026-12-31"
     },
     {
