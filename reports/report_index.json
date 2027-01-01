@@ -1,7 +1,7 @@
 {
-  "last_updated": "2026-12-31T22:36:50",
-  "total": 641,
-  "daily_count": 552,
+  "last_updated": "2027-01-01T08:01:45",
+  "total": 642,
+  "daily_count": 553,
   "industry_count": 89,
   "reports": [
     {
@@ -26,6 +26,18 @@
       "type": "daily",
       "quality": "complete",
       "size_kb": 1023.2,
+      "date": "2026-12-31"
+    },
+    {
+      "edition": "full",
+      "relative_path": "reports/2026-12-31/盘前简报.html",
+      "id": "2026-12-31-盘前简报",
+      "display_date": "12月31日",
+      "title": "盘前简报",
+      "category": "日常复盘",
+      "type": "daily",
+      "quality": "degraded",
+      "size_kb": 616.6,
       "date": "2026-12-31"
     },
     {
