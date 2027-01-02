@@ -1,9 +1,21 @@
 {
-  "last_updated": "2027-01-01T23:04:37",
-  "total": 644,
-  "daily_count": 555,
+  "last_updated": "2027-01-02T23:06:55",
+  "total": 645,
+  "daily_count": 556,
   "industry_count": 89,
   "reports": [
+    {
+      "edition": "full",
+      "relative_path": "reports/2027-01-02/深度复盘.html",
+      "id": "2027-01-02-深度复盘",
+      "display_date": "1月2日",
+      "title": "深度复盘",
+      "category": "日常复盘",
+      "type": "daily",
+      "quality": "degraded",
+      "size_kb": 929.9,
+      "date": "2027-01-02"
+    },
     {
       "edition": "full",
       "relative_path": "reports/2026-12-31/竞价快报.html",
